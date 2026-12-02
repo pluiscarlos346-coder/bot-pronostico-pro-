@@ -12,7 +12,6 @@
       --accent: #b4f82c;
       --accent-dim: rgba(180, 248, 44, 0.15);
       --danger: #ef4444;
-      --warning: #f59e0b;
       --text-main: #ffffff;
       --text-muted: #9ca3af;
       --border: #2a2f2a;
@@ -50,11 +49,9 @@
       cursor: pointer;
     }
 
-    /* Secciones / Pestañas */
     .tab-content { display: none; }
     .tab-content.active { display: block; }
 
-    /* Formulario */
     #form-container {
       display: none;
       background: var(--bg-card);
@@ -67,7 +64,7 @@
     .form-row { display: flex; gap: 10px; }
     .form-group { margin-bottom: 12px; flex: 1; }
     label { display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 4px; }
-    input {
+    input, select {
       width: 100%;
       padding: 10px;
       border-radius: 8px;
@@ -77,8 +74,9 @@
       font-size: 0.9rem;
     }
 
-    /* Tarjetas */
-    .section-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-main); }
+    .filter-bar { margin-bottom: 14px; }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; }
+    .count-badge { font-size: 0.75rem; background: var(--bg-input); color: var(--accent); padding: 3px 8px; border-radius: 10px; }
 
     .card {
       background-color: var(--bg-card);
@@ -99,10 +97,10 @@
     .ev-tag { background: var(--accent); color: #000; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; }
     .ev-neg { background: var(--bg-input); color: var(--text-muted); padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; }
 
-    /* Caja Matemática de Cuotas */
     .odds-box {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       background: var(--bg-input);
       padding: 8px 12px;
       border-radius: 10px;
@@ -113,7 +111,25 @@
     .odds-item strong { color: #fff; font-size: 0.9rem; }
     .odds-item strong.green { color: var(--accent); }
 
-    /* Barras */
+    .btn-edit-odds {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-edit-odds.green {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
     .stat-row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.82rem; }
     .stat-label { width: 55px; color: var(--text-muted); }
     .stat-fraction { width: 45px; font-weight: 700; }
@@ -121,7 +137,6 @@
     .bar-fill { height: 100%; background: var(--accent); border-radius: 4px; }
     .stat-pct { width: 40px; text-align: right; font-weight: 700; color: var(--accent); }
 
-    /* Botones de acción en tarjeta */
     .card-actions {
       display: flex;
       justify-content: space-between;
@@ -143,13 +158,11 @@
     .btn-loss { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
     .btn-del { background: transparent; color: var(--text-muted); }
 
-    /* Rendimiento KPIs */
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
     .kpi-card { background: var(--bg-card); border: 1px solid var(--border); padding: 16px; border-radius: 14px; text-align: center; }
     .kpi-val { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
     .kpi-lbl { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
 
-    /* Barra de navegación inferior */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -185,7 +198,6 @@
     <button class="btn-add" onclick="toggleForm()">+ Nuevo Pick</button>
   </header>
 
-  <!-- Formulario Nuevo Pick -->
   <div id="form-container">
     <div class="form-group">
       <label>Jugador o Equipo</label>
@@ -222,20 +234,36 @@
     <button class="btn-add" style="width: 100%; padding: 12px;" onclick="guardarPick()">Analizar y Guardar</button>
   </div>
 
-  <!-- PESTAÑA 1: INICIO -->
   <div id="tab-inicio" class="tab-content active">
-    <div class="section-title">Picks activos</div>
+    <div class="filter-bar">
+      <select id="filtro-liga" onchange="renderizarTodo()">
+        <option value="TODAS">Todas las ligas</option>
+        <option value="Premier League">Premier League</option>
+        <option value="La Liga">La Liga</option>
+        <option value="Serie A">Serie A</option>
+        <option value="Bundesliga">Bundesliga</option>
+        <option value="Ligue 1">Ligue 1</option>
+        <option value="Champions League">Champions League</option>
+        <option value="Europa League">Europa League</option>
+        <option value="Liga MX">Liga MX</option>
+      </select>
+    </div>
+    <div class="section-title">
+      <span>Picks activos</span>
+      <span class="count-badge" id="total-activos">0</span>
+    </div>
     <div id="lista-picks"></div>
   </div>
 
-  <!-- PESTAÑA 2: SCOUT (SOLO VALOR EV+) -->
   <div id="tab-scout" class="tab-content">
-    <div class="section-title">🔥 Oportunidades de Valor (EV+)</div>
+    <div class="section-title">
+      <span>🔥 Oportunidades de Valor (EV+)</span>
+      <span class="count-badge" id="total-scout">0</span>
+    </div>
     <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;">Picks donde tu probabilidad estadística supera la cuota de la casa.</p>
     <div id="lista-scout"></div>
   </div>
 
-  <!-- PESTAÑA 3: GOOGLE SHEETS -->
   <div id="tab-sheets" class="tab-content">
     <div class="section-title">Conectar Google Sheets</div>
     <div class="card">
@@ -247,12 +275,11 @@
       <div class="form-group">
         <input type="text" id="sheet-url" placeholder="https://google.com">
       </div>
-      <button class="btn-add" style="width: 100%; padding: 12px;" onclick="importarSheets()">Importar Datos Ahora</button>
+            <button class="btn-add" style="width: 100%; padding: 12px;" onclick="importarSheets()">Importar Datos Ahora</button>
       <p id="sheet-status" style="font-size: 0.8rem; color: var(--accent); margin-top: 10px;"></p>
     </div>
   </div>
 
-  <!-- PESTAÑA 4: RENDIMIENTO -->
   <div id="tab-rendimiento" class="tab-content">
     <div class="section-title">Tu Rendimiento</div>
     <div class="kpi-grid">
@@ -269,7 +296,6 @@
     <div id="lista-historial"></div>
   </div>
 
-  <!-- MENÚ INFERIOR -->
   <nav class="bottom-nav">
     <button class="nav-item active" onclick="cambiarTab('inicio', this)">
       <span class="nav-icon">⌂</span>
@@ -278,7 +304,8 @@
     <button class="nav-item" onclick="cambiarTab('scout', this)">
       <span class="nav-icon">❖</span>
       <span>Scout EV+</span>
-      <button class="nav-item" onclick="cambiarTab('sheets', this)">
+    </button>
+    <button class="nav-item" onclick="cambiarTab('sheets', this)">
       <span class="nav-icon">⊞</span>
       <span>Sheets</span>
     </button>
@@ -289,19 +316,7 @@
   </nav>
 
   <script>
-    let picks = JSON.parse(localStorage.getItem('scoutPicksV2')) || [
-      {
-        id: 1,
-        nombre: "Anton Stach",
-        partido: "MCI vs LEE • Mañana 15:30",
-        mercado: "+1.5 Entradas",
-        cuota: 1.72,
-        r5: 5,
-        r10: 10,
-        r20: 18,
-        estado: "pendiente"
-      }
-    ];
+    let picks = JSON.parse(localStorage.getItem('scoutPicksV2')) || [];
 
     function guardarStorage() {
       localStorage.setItem('scoutPicksV2', JSON.stringify(picks));
@@ -336,6 +351,21 @@
         evPct: evPct,
         tieneValor: ev > 0
       };
+    }
+
+    function editarCuota(id) {
+      const index = picks.findIndex(p => p.id === id);
+      if (index === -1) return;
+      const actual = picks[index].cuota;
+      const nuevaStr = prompt(`Ingresa la cuota de tu casa de apuestas para ${picks[index].nombre}:`, actual);
+      if (nuevaStr === null) return;
+      const nuevaCuota = parseFloat(nuevaStr.replace(',', '.'));
+      if (!isNaN(nuevaCuota) && nuevaCuota > 1.0) {
+        picks[index].cuota = nuevaCuota;
+        guardarStorage();
+      } else {
+        alert("Ingresa una cuota decimal válida (ej: 1.85)");
+      }
     }
 
     function guardarPick() {
@@ -413,7 +443,12 @@
           <div class="odds-box">
             <div class="odds-item"><span>Prob. Real</span><strong>${m.probReal}%</strong></div>
             <div class="odds-item"><span>Cuota Justa</span><strong>@${m.cuotaJusta}</strong></div>
-            <div class="odds-item"><span>Tu Cuota</span><strong class="${m.tieneValor ? 'green' : ''}">@${p.cuota.toFixed(2)}</strong></div>
+            <div class="odds-item">
+              <span>Cuota Casa</span>
+              <button class="btn-edit-odds ${m.tieneValor ? 'green' : ''}" onclick="editarCuota(${p.id})">
+                @${p.cuota.toFixed(2)} ✎
+              </button>
+            </div>
           </div>
 
           ${crearBarra('Últ. 5', p.r5, 5)}
@@ -432,6 +467,7 @@
       const contInicio = document.getElementById('lista-picks');
       const contScout = document.getElementById('lista-scout');
       const contHistorial = document.getElementById('lista-historial');
+      const ligaFiltro = document.getElementById('filtro-liga').value;
 
       contInicio.innerHTML = '';
       contScout.innerHTML = '';
@@ -439,13 +475,20 @@
 
       let ganados = 0;
       let perdidos = 0;
+      let countActivos = 0;
+      let countScout = 0;
 
       picks.forEach(p => {
         if (p.estado === 'pendiente') {
-          contInicio.innerHTML += generarHTMLTarjeta(p, false);
+          const coincideLiga = (ligaFiltro === 'TODAS') || p.partido.includes(ligaFiltro);
+          if (coincideLiga) {
+            contInicio.innerHTML += generarHTMLTarjeta(p, false);
+            countActivos++;
+          }
           const m = calcularMetricas(p);
           if (m.tieneValor && m.probReal >= 70) {
             contScout.innerHTML += generarHTMLTarjeta(p, false);
+            countScout++;
           }
         } else {
           if (p.estado === 'ganado') ganados++;
@@ -453,6 +496,9 @@
           contHistorial.innerHTML += generarHTMLTarjeta(p, true);
         }
       });
+
+      document.getElementById('total-activos').innerText = countActivos;
+      document.getElementById('total-scout').innerText = countScout;
 
       const totalResueltos = ganados + perdidos;
       const winrate = totalResueltos > 0 ? Math.round((ganados / totalResueltos) * 100) : 0;
@@ -496,6 +542,7 @@
         status.innerText = "Error al leer el enlace. Verifica que esté publicado como CSV.";
       }
     }
+
     fetch('picks.json?t=' + Date.now())
       .then(res => res.json())
       .then(botPicks => {
@@ -504,14 +551,12 @@
           if (!existentes.has(bp.nombre)) {
             picks.unshift(bp);
           }
-        });
+            });
         guardarStorage();
       })
       .catch(() => console.log('Cargando datos locales'));
-    
+
     renderizarTodo();
   </script>
 </body>
 </html>
-  
-
