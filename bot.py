@@ -1,5 +1,6 @@
 import json
 import urllib.request
+from datetime import datetime, timedelta
 
 BASE = "".join([
     "https://",
@@ -12,17 +13,24 @@ LIGAS = {
     "La Liga": "esp.1",
     "Serie A": "ita.1",
     "Bundesliga": "ger.1",
-    "Champions League": "uefa.champions"
+    "Ligue 1": "fra.1",
+    "Champions League": "uefa.champions",
+    "Europa League": "uefa.europa",
+    "Liga MX": "mex.1"
 }
 
 def ejecutar_bot():
     picks_generados = []
     contador_id = 100
 
+    hoy = datetime.utcnow()
+    fin = hoy + timedelta(days=7)
+    rango_fechas = f"{hoy.strftime('%Y%m%d')}-{fin.strftime('%Y%m%d')}"
+
     for nombre_liga, codigo in LIGAS.items():
         try:
-            url = BASE + f"{codigo}/scoreboard"
-            req = urllib.request.urlopen(url, timeout=10)
+            url = BASE + f"{codigo}/scoreboard?dates={rango_fechas}&limit=100"
+            req = urllib.request.urlopen(url, timeout=12)
             data = json.loads(req.read().decode('utf-8'))
             eventos = data.get('events', [])
         except Exception:
@@ -30,7 +38,7 @@ def ejecutar_bot():
 
         for ev in eventos:
             estado_juego = ev.get('status', {}).get('type', {}).get('state')
-            if estado_juego != 'pre':  # Solo partidos próximos por jugarse
+            if estado_juego != 'pre':
                 continue
 
             comp = ev.get('competitions', [{}])[0]
@@ -38,12 +46,10 @@ def ejecutar_bot():
             if len(equipos) < 2:
                 continue
 
-            local = equipos[0]
-            visita = equipos[1]
+            local, visita = equipos[0], equipos[1]
             nombre_local = local.get('team', {}).get('shortDisplayName', 'Local')
             nombre_visita = visita.get('team', {}).get('shortDisplayName', 'Visita')
 
-            # Extraer racha reciente (forma) desde ESPN si está disponible
             forma_l = local.get('form', 'WWLDW')
             forma_v = visita.get('form', 'WDLLW')
             victorias = (forma_l + forma_v).count('W')
@@ -54,12 +60,10 @@ def ejecutar_bot():
             r10 = max(2, min(10, round(pct * 10)))
             r20 = max(4, min(20, round(pct * 20)))
 
-            fecha = ev.get('date', '')[:10]
-
             picks_generados.append({
                 "id": contador_id,
                 "nombre": f"{nombre_local} vs {nombre_visita}",
-                "partido": f"{nombre_liga} • {fecha}",
+                "partido": f"{nombre_liga} • {ev.get('date', '')[:10]}",
                 "mercado": "+1.5 Goles / Rendimiento",
                 "cuota": 1.65,
                 "r5": r5,
@@ -74,4 +78,4 @@ def ejecutar_bot():
 
 if __name__ == "__main__":
     ejecutar_bot()
-    
+            
