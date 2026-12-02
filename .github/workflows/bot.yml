@@ -1,0 +1,28 @@
+name: Ejecutar Bot Pronosticos
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Correr bot de analisis
+        run: python bot.py
+      - name: Guardar picks en el repositorio
+        run: |
+          git config user.name "Bot Pronosticos"
+          git config user.email "bot@://github.com"
+          git add picks.json
+          git commit -m "Actualizacion automatica de picks" || exit 0
+          git push
