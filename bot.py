@@ -1,4 +1,4 @@
-import json
+ import json
 import math
 import urllib.request
 from datetime import datetime, timedelta
@@ -51,8 +51,7 @@ def obtener_promedios_goles(codigo):
     except Exception:
         pass
     return stats_equipos
-
-def ejecutar_bot():
+           def ejecutar_bot():
     partidos_calculados = []
     contador_id = 1
 
@@ -84,12 +83,10 @@ def ejecutar_bot():
             nom_l = local.get('team', {}).get('shortDisplayName', 'Local')
             nom_v = visita.get('team', {}).get('shortDisplayName', 'Visita')
 
-            # GF y GA reales de la tabla (o media estándar 1.35 / 1.25 si es inicio de copa)
             st_l = promedios.get(nom_l, {"gf": 1.40, "ga": 1.20})
             st_v = promedios.get(nom_v, {"gf": 1.30, "ga": 1.30})
 
-            # Cálculo de goles esperados (Poisson)
-            xg_l = round(((st_l["gf"] + st_v["ga"]) / 2) * 1.08, 2)  # +8% factor localía
+            xg_l = round(((st_l["gf"] + st_v["ga"]) / 2) * 1.08, 2)
             xg_v = round((st_v["gf"] + st_l["ga"]) / 2, 2)
             xg_total = round(xg_l + xg_v, 2)
 
@@ -117,7 +114,6 @@ def ejecutar_bot():
             do_1x = p1_pct + px_pct
             do_x2 = p2_pct + px_pct
 
-            # Pick principal recomendado
             if p1_pct >= 55:
                 pick = f"Victoria {nom_l} (1)"
                 prob_pick = p1_pct
@@ -156,4 +152,4 @@ def ejecutar_bot():
 
 if __name__ == "__main__":
     ejecutar_bot()
-                
+    
