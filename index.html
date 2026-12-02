@@ -496,7 +496,19 @@
         status.innerText = "Error al leer el enlace. Verifica que esté publicado como CSV.";
       }
     }
-
+    fetch('picks.json?t=' + Date.now())
+      .then(res => res.json())
+      .then(botPicks => {
+        const existentes = new Set(picks.map(p => p.nombre));
+        botPicks.forEach(bp => {
+          if (!existentes.has(bp.nombre)) {
+            picks.unshift(bp);
+          }
+        });
+        guardarStorage();
+      })
+      .catch(() => console.log('Cargando datos locales'));
+    
     renderizarTodo();
   </script>
 </body>
