@@ -1,4 +1,3 @@
-<
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,34 +16,44 @@
       --gold: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 800px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
-    h1 { font-size: 1.5rem; color: var(--accent); margin-bottom: 4px; }
+    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 800px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 1.45rem; color: var(--accent); margin-bottom: 4px; }
     .meta { font-size: 0.8rem; color: var(--muted); }
     .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     input, select, button {
       background: var(--card); color: var(--text); border: 1px solid var(--border);
       padding: 10px 12px; border-radius: 8px; font-size: 0.9rem;
     }
-    input { flex: 1; min-width: 160px; }
+    input { flex: 1; min-width: 150px; }
     button.active { background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent); }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; margin-bottom: 14px; transition: transform 0.15s;
+      padding: 14px; margin-bottom: 14px;
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
-    .fav-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0; color: var(--muted); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+    .fav-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0 4px; color: var(--muted); }
     .fav-btn.saved { color: var(--gold); }
-    .teams { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .xg { font-size: 0.78rem; color: var(--muted); font-weight: normal; }
+    .teams-grid {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      gap: 8px; margin-bottom: 14px; text-align: center;
+    }
+    .team-col { display: flex; flex-direction: column; gap: 3px; }
+    .team-name { font-size: 0.98rem; font-weight: 700; line-height: 1.2; word-break: break-word; }
+    .team-sub { font-size: 0.74rem; color: var(--muted); }
+    .vs-badge {
+      background: rgba(15, 23, 42, 0.8); color: var(--muted); font-size: 0.75rem;
+      font-weight: 700; padding: 4px 8px; border-radius: 6px;
+    }
     .probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; text-align: center; }
-    .prob-box { background: rgba(15, 23, 42, 0.6); padding: 8px; border-radius: 8px; font-size: 0.85rem; }
-    .prob-box span { display: block; font-weight: bold; font-size: 1rem; margin-top: 2px; }
-    .extra-stats { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; padding: 0 4px; }
+    .probs.two-cols { grid-template-columns: repeat(2, 1fr); }
+    .prob-box { background: rgba(15, 23, 42, 0.6); padding: 8px 6px; border-radius: 8px; font-size: 0.8rem; color: var(--muted); }
+    .prob-box span { display: block; color: var(--text); font-weight: bold; font-size: 0.98rem; margin-top: 2px; }
+    .extra-stats { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; padding: 0 2px; gap: 8px; }
     .pick-banner {
       background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent);
-      padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
-      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.88rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
   </style>
@@ -87,13 +96,14 @@
         renderMatches();
       } catch (err) {
         document.getElementById('matches-container').innerHTML =
-          `<div class="empty">⚠️ Aún no hay partidos cargados en <b>picks.json</b>.<br><br>Ejecuta el workflow en GitHub Actions para generar los pronósticos.</div>`;
+          `<div class="empty">⚠️ Aún no hay partidos cargados en <b>picks.json</b>.</div>`;
         document.getElementById('last-update').textContent = 'Sin datos disponibles';
       }
     }
 
     function populateLeagues(matches) {
       const select = document.getElementById('league-filter');
+      select.innerHTML = '<option value="ALL">Todas las ligas</option>';
       const leagues = [...new Set(matches.map(m => m.liga))];
       leagues.forEach(liga => {
         const opt = document.createElement('option');
@@ -133,29 +143,45 @@
       container.innerHTML = filtered.map(m => {
         const isFav = favorites.includes(m.id);
         const s = m.stats;
+        const isBasket = s.tipo === 'basketball';
+        const metricLabel = isBasket ? 'Proy' : 'xG';
+
+        const probsHtml = isBasket
+          ? `<div class="probs two-cols">
+               <div class="prob-box">Local<span>${s.prob_1}%</span></div>
+               <div class="prob-box">Visita<span>${s.prob_2}%</span></div>
+             </div>`
+          : `<div class="probs">
+               <div class="prob-box">Local (1)<span>${s.prob_1}%</span></div>
+               <div class="prob-box">Empate (X)<span>${s.prob_x}%</span></div>
+               <div class="prob-box">Visita (2)<span>${s.prob_2}%</span></div>
+             </div>`;
+
         return `
           <div class="card">
             <div class="card-header">
               <span>${m.liga} • ${m.fecha} (${m.hora})</span>
               <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">★</button>
             </div>
-            <div class="teams">
-              <div>${m.local} <span class="xg">(xG: ${s.xg_local})</span></div>
-              <div style="color:var(--muted);font-size:0.9rem;">VS</div>
-              <div>${m.visitante} <span class="xg">(xG: ${s.xg_visitante})</span></div>
+            <div class="teams-grid">
+              <div class="team-col">
+                <div class="team-name">${m.local}</div>
+                <div class="team-sub">${metricLabel}: ${s.xg_local} • (${s.rec_local || '-'})</div>
+              </div>
+              <div class="vs-badge">VS</div>
+              <div class="team-col">
+                <div class="team-name">${m.visitante}</div>
+                <div class="team-sub">${metricLabel}: ${s.xg_visitante} • (${s.rec_visitante || '-'})</div>
+              </div>
             </div>
-            <div class="probs">
-              <div class="prob-box">Local (1)<span>${s.prob_1}%</span></div>
-              <div class="prob-box">Empate (X)<span>${s.prob_x}%</span></div>
-              <div class="prob-box">Visita (2)<span>${s.prob_2}%</span></div>
-            </div>
+            ${probsHtml}
             <div class="extra-stats">
-              <span>Más de 2.5 Goles: <b>${s.over_25}%</b></span>
-              <span>Ambos Marcan: <b>${s.btts}%</b></span>
+              <span>${s.linea_nombre || 'Más de 2.5 Goles'}: <b>${s.over_val ?? s.over_25}%</b></span>
+              <span>${s.extra_nombre || 'Ambos Marcan'}: <b>${s.extra_val ?? s.btts}${typeof (s.extra_val ?? s.btts) === 'number' ? '%' : ''}</b></span>
             </div>
             <div class="pick-banner">
-              <span>🎯 Pick: ${s.pick_recomendado}</span>
-              <span>${s.confianza}% prob.</span>
+              <span>🎯 ${s.pick_recomendado}</span>
+              <span>${s.confianza}%</span>
             </div>
           </div>
         `;
