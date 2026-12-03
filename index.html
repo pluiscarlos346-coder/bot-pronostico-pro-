@@ -52,6 +52,14 @@
   <div id="matches-container"><div class="empty">Cargando pronósticos...</div></div>
   <script>
     let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false;
+    function toVenezuelaTime(fecha, hora) {
+      if (!fecha || !hora || !fecha.includes('-') || !hora.includes(':')) return `${fecha} (${hora})`;
+      const dt = new Date(`${fecha}T${hora}:00Z`);
+      if (isNaN(dt)) return `${fecha} (${hora})`;
+      const fVen = dt.toLocaleDateString('es-VE', { timeZone: 'America/Caracas', day: '2-digit', month: '2-digit' });
+      const hVen = dt.toLocaleTimeString('es-VE', { timeZone: 'America/Caracas', hour: '2-digit', minute: '2-digit', hour12: true });
+      return `${fVen} • ${hVen}`;
+    }
     async function loadPicks() {
       try {
         const res = await fetch(`./picks.json?v=${Date.now()}`);
@@ -93,7 +101,7 @@
           ? `<div class="probs two-cols"><div class="prob-box">Local<span>${s.prob_1}%</span></div><div class="prob-box">Visita<span>${s.prob_2}%</span></div></div>`
           : `<div class="probs"><div class="prob-box">Local (1)<span>${s.prob_1}%</span></div><div class="prob-box">Empate (X)<span>${s.prob_x}%</span></div><div class="prob-box">Visita (2)<span>${s.prob_2}%</span></div></div>`;
         return `<div class="card">
-          <div class="card-header"><span>${m.liga} • ${m.fecha} (${m.hora})</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">★</button></div>
+          <div class="card-header"><span>${m.liga} • ${toVenezuelaTime(m.fecha, m.hora)}</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">★</button></div>
           <div class="teams-grid">
             <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local} • (${s.rec_local || '-'})</div></div>
             <div class="score-box"><div class="score-label">Marcador</div><div class="score-val">${s.marcador_exacto || 'VS'}</div></div>
