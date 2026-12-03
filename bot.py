@@ -1,19 +1,17 @@
 import json
 import math
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 
-# Configuración de ligas en TheSportsDB (IDs oficiales gratuitos)
-LIGAS = {
-    "4335": "LaLiga (España)",
-    "4328": "Premier League (Inglaterra)",
-    "4332": "Serie A (Italia)",
-    "4331": "Bundesliga (Alemania)",
-    "4334": "Ligue 1 (Francia)",
-    "4480": "UEFA Champions League"
+# Endpoints públicos gratuitos de ESPN (sin API Key)
+LIGAS_ESPN = {
+    "esp.1": "LaLiga (España)",
+    "eng.1": "Premier League (Inglaterra)",
+    "ita.1": "Serie A (Italia)",
+    "ger.1": "Bundesliga (Alemania)",
+    "fra.1": "Ligue 1 (Francia)",
+    "uefa.champions": "UEFA Champions League"
 }
-
-API_KEY = "3"
 
 def poisson(k, lamb):
     return (lamb ** k) * math.exp(-lamb) / math.factorial(k)
@@ -75,12 +73,15 @@ def calcular_pronostico(local, visitante):
     }
 
 def obtener_partidos():
-    hoy = datetime.utcnow().strftime("%Y-%m-%d")
     resultados = []
+    # Consultar rango de hoy hasta dentro de 5 días (formato YYYYMMDD-YYYYMMDD)
+    inicio = datetime.utcnow().strftime("%Y%m%d")
+    fin = (datetime.utcnow() + timedelta(days=5)).strftime("%Y%m%d")
+    rango_fechas = f"{inicio}-{fin}"
 
-    for league_id, nombre_liga in LIGAS.items():
-        base = "https://thesportsdb.com"
-        ruta = f"/api/v1/json/{API_KEY}/eventsnextleague.php?id={league_id}"
+    for slug, nombre_liga in LIGAS_ESPN.items():
+        base = "https://espn.com"
+        ruta = f"/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={rango_fechas}"
         url = base + ruta
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -88,16 +89,26 @@ def obtener_partidos():
                 data = json.loads(resp.read().decode("utf-8"))
             eventos = data.get("events") or []
 
-            for ev in eventos[:6]:
-                local = ev.get("strHomeTeam", "Local")
-                visitante = ev.get("strAwayTeam", "Visitante")
-                fecha = ev.get("dateEvent", hoy)
-                hora = ev.get("strTime", "00:00:00")[:5]
+            for ev in eventos[:8]:
+                comp = ev.get("competitions", [{}])[0]
+                competidores = comp.get("competitors", [])
+                if len(competidores) < 2:
+                    continue
+
+                local_obj = next((c for c in competidores if c.get("homeAway") == "home"), competidores[0])
+                visit_obj = next((c for c in competidores if c.get("homeAway") == "away"), competidores[1])
+
+                local = local_obj.get("team", {}).get("displayName", "Local")
+                visitante = visit_obj.get("team", {}).get("displayName", "Visitante")
+
+                fecha_raw = ev.get("date", "")
+                fecha = fecha_raw[:10] if len(fecha_raw) >= 10 else inicio
+                hora = fecha_raw[11:16] if len(fecha_raw) >= 16 else "00:00"
 
                 stats = calcular_pronostico(local, visitante)
 
                 resultados.append({
-                    "id": ev.get("idEvent"),
+                    "id": str(ev.get("id", f"{local}-{visitante}")),
                     "liga": nombre_liga,
                     "fecha": fecha,
                     "hora": hora,
@@ -121,4 +132,4 @@ def obtener_partidos():
 
 if __name__ == "__main__":
     obtener_partidos()
-            
+    
