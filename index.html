@@ -3,323 +3,444 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bot Pronósticos Pro - Automático</title>
+  <title>⚽ Bot Pronósticos Pro - Fútbol</title>
   <style>
-    :root {
-      --bg-main: #0f172a;
-      --bg-card: #1e293b;
-      --bg-box: #0f172a;
-      --accent: #22c55e;
-      --accent-lime: #b4f82c;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --danger: #ef4444;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      padding: 14px;
-      padding-bottom: 85px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo { font-size: 1.1rem; font-weight: 800; color: #38bdf8; }
-    .badge-total { background: var(--accent); color: #000; font-weight: 800; padding: 4px 10px; border-radius: 14px; font-size: 0.8rem; }
-
-    .controls { display: flex; gap: 8px; margin-bottom: 14px; }
-    select, input {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: #fff;
-      font-size: 0.9rem;
-    }
-
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .card.ev-good { border-color: var(--accent); }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-    .match-title { font-size: 1.05rem; font-weight: 800; color: #fbbf24; }
-    .match-sub { font-size: 0.78rem; color: var(--text-muted); }
-
-    .data-line { font-size: 0.84rem; margin-bottom: 6px; line-height: 1.4; }
-    .data-line strong { color: #fff; }
-
-    .pick-box {
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      padding: 10px;
-      border-radius: 10px;
-      margin: 10px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .pick-text { font-weight: 800; color: var(--accent-lime); font-size: 0.92rem; }
-    .ev-badge { background: var(--accent); color: #000; font-weight: 800; padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; }
-    .ev-bad { background: var(--bg-box); color: var(--text-muted); padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; }
-
-    .odds-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg-box);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-    }
-
-    .btn-cuota {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-    .btn-sm { border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-    .btn-w { background: rgba(34, 197, 94, 0.2); color: var(--accent); }
-    .btn-l { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #0b1120;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 0;
-    }
-    .nav-btn { background: none; border: none; color: var(--text-muted); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .nav-btn.active { color: var(--accent-lime); }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0b1120; color: #f8fafc; margin: 0; padding: 14px; display: flex; justify-content: center; }
+    .card { background: #1e293b; width: 100%; max-width: 470px; border-radius: 16px; padding: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); border: 1px solid #334155; }
+    h1 { font-size: 1.25rem; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; color: #38bdf8; }
+    label { display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 4px; font-weight: 600; }
+    select, input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 0.92rem; margin-bottom: 8px; }
+    .top-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .btn-reset { width: 100%; background: #b91c1c; color: #fff; border: none; padding: 10px 6px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .btn-add-toggle { width: 100%; background: #7c3aed; color: #fff; border: none; padding: 10px 6px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .box-add { display: none; background: #0f172a; border: 1px solid #7c3aed; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .btn-confirm-add { width: 100%; background: #16a34a; color: #fff; border: none; padding: 9px; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; margin-top: 2px; }
+    .vs-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+    .vs-badge { background: #b45309; color: #fff; font-weight: 800; padding: 6px 9px; border-radius: 8px; font-size: 0.8rem; margin-top: 10px; }
+    .box-stats { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 12px; margin: 10px 0 12px; }
+    .box-title { font-size: 0.78rem; color: #38bdf8; font-weight: 700; margin-bottom: 8px; text-transform: uppercase; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-save { width: 100%; background: #0284c7; color: #fff; border: none; padding: 9px; border-radius: 9px; font-weight: 700; font-size: 0.85rem; cursor: pointer; margin-top: 4px; }
+    .btn-calc { width: 100%; background: #16a34a; color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 1.05rem; cursor: pointer; margin-bottom: 14px; }
+    .res-box { background: #0f172a; border: 1px solid #f59e0b; border-radius: 12px; padding: 14px; font-size: 0.9rem; line-height: 1.55; margin-bottom: 14px; white-space: pre-line; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-act { border: none; padding: 11px 6px; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; color: #fff; }
+    .btn-copy { background: #334155; }
+    .btn-clear { background: #991b1b; }
   </style>
 </head>
 <body>
+<div class="card">
+  <h1>⚽ Bot Pronósticos Pro - Fútbol</h1>
+  
+  <div class="top-btns">
+    <button class="btn-add-toggle" onclick="toggleAgregar()">➕ Agregar Equipo</button>
+    <button class="btn-reset" onclick="reiniciarBase()">🗑️ Restaurar Ligas</button>
+  </div>
 
-  <header>
-    <div class="logo">⚽ Bot Pronósticos Pro</div>
-    <span class="badge-total" id="contador">0 partidos</span>
-  </header>
-
-  <div id="tab-todos" class="tab-content active">
-    <div class="controls">
-      <select id="filtro-liga" onchange="renderizar()">
-        <option value="TODAS">🌍 Todas las Ligas</option>
-        <option value="Premier League">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
-        <option value="La Liga">🇪🇸 La Liga</option>
-        <option value="Serie A">🇮🇹 Serie A</option>
-        <option value="Bundesliga">🇩🇪 Bundesliga</option>
-        <option value="Ligue 1">🇫🇷 Ligue 1</option>
-        <option value="Champions League">🏆 Champions League</option>
-        <option value="Europa League">🏆 Europa League</option>
-        <option value="Liga MX">🇲🇽 Liga MX</option>
-      </select>
-      <input type="text" id="buscador" placeholder="🔍 Buscar equipo..." oninput="renderizar()">
+  <div class="box-add" id="panelAgregar">
+    <div class="box-title" style="color:#c4b5fd;">➕ Nuevo Equipo a la Base</div>
+    <div class="grid-2">
+      <div>
+        <label>Nombre del Equipo</label>
+        <input type="text" id="nuevoNombre" placeholder="Ej: Como / Bologna">
+      </div>
+      <div>
+        <label>Liga</label>
+        <select id="nuevaLiga">
+          <option value="UCL">🌟 Champions / Otros</option>
+          <option value="LaLiga">🇪🇸 LaLiga</option>
+          <option value="Premier">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
+          <option value="Bundesliga">🇩🇪 Bundesliga</option>
+          <option value="SerieA">🇮🇹 Serie A</option>
+          <option value="Ligue1">🇫🇷 Ligue 1</option>
+        </select>
+      </div>
     </div>
-    <div id="contenedor-partidos"></div>
+    <div class="grid-2">
+      <div>
+        <label>GF Promedio</label>
+        <input type="number" step="0.05" id="nuevoGF" value="1.50">
+      </div>
+      <div>
+        <label>GA Promedio</label>
+        <input type="number" step="0.05" id="nuevoGA" value="1.20">
+      </div>
+    </div>
+    <button class="btn-confirm-add" onclick="agregarEquipoNuevo()">✅ Guardar Equipo en Lista</button>
   </div>
 
-  <div id="tab-valor" class="tab-content">
-    <h3 style="margin-bottom:12px; color:var(--accent-lime);">🔥 Solo Picks con Valor (+EV)</h3>
-    <div id="contenedor-valor"></div>
+  <label>Competición / Liga</label>
+  <select id="ligaSelect" onchange="actualizarLista()">
+    <option value="TODAS">🌍 Todas las Ligas (Clubes)</option>
+    <option value="UCL">🌟 Champions / Europa League (Otros)</option>
+    <option value="LaLiga">🇪🇸 LaLiga (España)</option>
+    <option value="Premier">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League (Inglaterra)</option>
+    <option value="Bundesliga">🇩🇪 Bundesliga (Alemania)</option>
+    <option value="SerieA">🇮🇹 Serie A (Italia)</option>
+    <option value="Ligue1">🇫🇷 Ligue 1 (Francia)</option>
+  </select>
+
+  <div class="vs-row">
+    <div>
+      <label>Equipo Local</label>
+      <select id="localSelect" onchange="cargarDatosEquipo('local')"></select>
+    </div>
+    <div class="vs-badge">VS</div>
+    <div>
+      <label>Equipo Visitante</label>
+      <select id="visitaSelect" onchange="cargarDatosEquipo('visita')"></select>
+    </div>
   </div>
 
-  <div id="tab-historial" class="tab-content">
-    <h3 style="margin-bottom:12px;" id="resumen-kpi">Rendimiento: 0W - 0L</h3>
-    <div id="contenedor-historial"></div>
-  </div>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="verTab('todos', this)">📋 Todos los Juegos</button>
-    <button class="nav-btn" onclick="verTab('valor', this)">🔥 Valor (+EV)</button>
-    <button class="nav-btn" onclick="verTab('historial', this)">📊 Historial</button>
-  </nav>
-
-  <script>
-    let partidos = JSON.parse(localStorage.getItem('botProPoissonV1')) || [];
-
-    function guardar() {
-      localStorage.setItem('botProPoissonV1', JSON.stringify(partidos));
-      renderizar();
-    }
-
-    function verTab(id, btn) {
-      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + id).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    function ponerCuota(id) {
-      const idx = partidos.findIndex(p => p.id === id);
-      if (idx === -1) return;
-      const entrada = prompt(`Cuota de la casa para "${partidos[idx].pick}" (Decimal ej: 1.85 o Americana ej: -140 / +150):`, partidos[idx].cuota_casa);
-      if (!entrada) return;
-      const limpio = entrada.trim().replace(',', '.');
-      let val = parseFloat(limpio);
-      if (limpio.startsWith('+')) val = 1 + (Math.abs(val) / 100);
-      else if (limpio.startsWith('-') && Math.abs(val) >= 100) val = 1 + (100 / Math.abs(val));
-
-      if (!isNaN(val) && val > 1.0) {
-        partidos[idx].cuota_casa = val;
-        guardar();
-      } else {
-        alert("Cuota no válida");
-      }
-    }
-
-    function marcar(id, est) {
-      const idx = partidos.findIndex(p => p.id === id);
-      if (idx !== -1) {
-        partidos[idx].estado = est;
-        guardar();
-      }
-    }
-
-    function crearTarjeta(p, historial = false) {
-      const cuotaMin = p.prob_pick > 0 ? (100 / p.prob_pick).toFixed(2) : "9.99";
-      const ev = ((p.prob_pick / 100) * p.cuota_casa) - 1;
-      const evPct = (ev * 100).toFixed(1);
-      const tieneValor = ev > 0;
-
-      const cMin1 = p.p1 > 0 ? (100 / p.p1).toFixed(2) : "-";
-      const cMinX = p.px > 0 ? (100 / p.px).toFixed(2) : "-";
-      const cMin2 = p.p2 > 0 ? (100 / p.p2).toFixed(2) : "-";
-
-      return `
-        <div class="card ${tieneValor ? 'ev-good' : ''}">
-          <div class="card-top">
-            <div>
-              <div class="match-title">⚽ ${p.local} vs ${p.visita}</div>
-              <div class="match-sub">${p.liga} • ${p.fecha}</div>
-            </div>
-            <span class="${tieneValor ? 'ev-badge' : 'ev-bad'}">${tieneValor ? '+' + evPct + '% EV' : evPct + '% EV'}</span>
-          </div>
-
-          <div class="data-line">📊 <strong>GF/GA:</strong> ${p.local} (${p.gf_l} / ${p.ga_l}) | ${p.visita} (${p.gf_v} / ${p.ga_v})</div>
-          <div class="data-line">🎯 <strong>Goles Esperados:</strong> ${p.local} ${p.xg_l} + ${p.visita} ${p.xg_v} = <strong>${p.xg_total}</strong></div>
-          <div class="data-line">🔢 <strong>Marcador Probable:</strong> ${p.local} ${p.marcador} ${p.visita}</div>
-          <div class="data-line">🥅 <strong>Ambos Marcan:</strong> ${p.btts >= 50 ? '✅ SÍ' : '❌ NO'} (${p.btts}%) | <strong>+2.5 Goles:</strong> ${p.over25}%</div>
-          <div class="data-line">📈 <strong>1X2:</strong> 1: ${p.p1}% | X: ${p.px}% | 2: ${p.p2}%</div>
-          <div class="data-line">💰 <strong>Cuota Mín. 1X2:</strong> 1: @${cMin1} | X: @${cMinX} | 2: @${cMin2}</div>
-          <div class="data-line">🛡️ <strong>Doble Oportunidad:</strong> 1X: ${p.do_1x}% | X2: ${p.do_x2}%</div>
-
-          <div class="pick-box">
-            <span class="pick-text">🏆 ${p.pick} (${p.prob_pick}%)</span>
-            <span style="font-size:0.78rem; color:#cbd5e1;">Mín: @${cuotaMin}</span>
-          </div>
-
-          <div class="odds-bar">
-            <span>Cuota Casa: <strong>@${p.cuota_casa.toFixed(2)}</strong></span>
-            <button class="btn-cuota" onclick="ponerCuota(${p.id})">✏️ Poner Cuota</button>
-          </div>
-
-          <div class="card-footer">
-            ${historial 
-              ? `<strong style="color:${p.estado === 'ganado' ? 'var(--accent)' : 'var(--danger)'}">${p.estado.toUpperCase()}</strong>`
-              : `<div>
-                  <button class="btn-sm btn-w" onclick="marcar(${p.id}, 'ganado')">✓ Ganado</button>
-                  <button class="btn-sm btn-l" onclick="marcar(${p.id}, 'perdido')">✕ Perdido</button>
-                 </div>`
-            }
-          </div>
+  <div class="box-stats">
+    <div class="box-title">⚽ Editar Promedio GF y GA</div>
+    <div class="grid-2">
+      <div>
+        <label>Local: GF | GA</label>
+        <div class="mini-grid">
+          <input type="number" step="0.05" id="gfLocal" placeholder="GF">
+          <input type="number" step="0.05" id="gaLocal" placeholder="GA">
         </div>
-      `;
+      </div>
+      <div>
+        <label>Visita: GF | GA</label>
+        <div class="mini-grid">
+          <input type="number" step="0.05" id="gfVisita" placeholder="GF">
+          <input type="number" step="0.05" id="gaVisita" placeholder="GA">
+        </div>
+      </div>
+    </div>
+    <button class="btn-save" onclick="guardarGFGA()">💾 Guardar Cambios de GF / GA</button>
+  </div>
+
+  <button class="btn-calc" onclick="calcularPronostico()">Calcular Pronóstico Completo</button>
+  <div class="res-box" id="resultado">Elige los equipos, ajusta su GF/GA si deseas y toca <b>Calcular Pronóstico Completo</b>.</div>
+
+  <div class="actions">
+    <button class="btn-act btn-copy" onclick="copiarTexto()">📋 Copiar</button>
+    <button class="btn-act btn-clear" onclick="limpiarResultado()">🧹 Limpiar</button>
+  </div>
+</div>
+
+<script>
+const DB_KEY = "bot_futbol_gfga_v8";
+const BASE_LIGAS = {
+  "Benfica": { liga: "UCL", gf: 2.10, ga: 0.95 },
+  "Sporting CP": { liga: "UCL", gf: 2.25, ga: 0.85 },
+  "FC Porto": { liga: "UCL", gf: 1.95, ga: 0.90 },
+  "PSV Eindhoven": { liga: "UCL", gf: 2.35, ga: 1.05 },
+  "Feyenoord": { liga: "UCL", gf: 2.00, ga: 1.15 },
+  "Ajax": { liga: "UCL", gf: 1.90, ga: 1.20 },
+  "Club Brugge": { liga: "UCL", gf: 1.75, ga: 1.15 },
+  "Celtic": { liga: "UCL", gf: 2.15, ga: 1.10 },
+
+  "Real Madrid": { liga: "LaLiga", gf: 2.15, ga: 0.85 },
+  "FC Barcelona": { liga: "LaLiga", gf: 2.35, ga: 0.95 },
+  "Atlético Madrid": { liga: "LaLiga", gf: 1.75, ga: 0.80 },
+  "Athletic Bilbao": { liga: "LaLiga", gf: 1.60, ga: 0.95 },
+  "Villarreal": { liga: "LaLiga", gf: 1.80, ga: 1.40 },
+  "Real Sociedad": { liga: "LaLiga", gf: 1.35, ga: 1.05 },
+  "Real Betis": { liga: "LaLiga", gf: 1.40, ga: 1.20 },
+  "Girona": { liga: "LaLiga", gf: 1.50, ga: 1.30 },
+
+  "Manchester City": { liga: "Premier", gf: 2.30, ga: 0.90 },
+  "Liverpool": { liga: "Premier", gf: 2.25, ga: 0.85 },
+  "Arsenal": { liga: "Premier", gf: 2.10, ga: 0.80 },
+  "Chelsea": { liga: "Premier", gf: 1.95, ga: 1.20 },
+  "Aston Villa": { liga: "Premier", gf: 1.80, ga: 1.25 },
+  "Tottenham": { liga: "Premier", gf: 1.90, ga: 1.35 },
+  "Newcastle": { liga: "Premier", gf: 1.70, ga: 1.20 },
+  "Manchester Utd": { liga: "Premier", gf: 1.50, ga: 1.30 },
+
+  "Bayern Munich": { liga: "Bundesliga", gf: 2.65, ga: 0.95 },
+  "Bayer Leverkusen": { liga: "Bundesliga", gf: 2.25, ga: 1.05 },
+  "RB Leipzig": { liga: "Bundesliga", gf: 1.95, ga: 1.10 },
+  "Borussia Dortmund": { liga: "Bundesliga", gf: 2.00, ga: 1.25 },
+  "Eintracht Frankfurt": { liga: "Bundesliga", gf: 1.85, ga: 1.30 },
+  "VfB Stuttgart": { liga: "Bundesliga", gf: 1.90, ga: 1.35 },
+  "Werder Bremen": { liga: "Bundesliga", gf: 1.55, ga: 1.50 },
+  "Hamburg FC": { liga: "Bundesliga", gf: 1.45, ga: 1.45 },
+
+  "Inter Milan": { liga: "SerieA", gf: 2.20, ga: 0.85 },
+  "Napoli": { liga: "SerieA", gf: 1.85, ga: 0.80 },
+  "Atalanta": { liga: "SerieA", gf: 2.15, ga: 1.10 },
+  "Juventus": { liga: "SerieA", gf: 1.60, ga: 0.75 },
+  "AC Milan": { liga: "SerieA", gf: 1.80, ga: 1.15 },
+  "Lazio": { liga: "SerieA", gf: 1.70, ga: 1.15 },
+  "AS Roma": { liga: "SerieA", gf: 1.50, ga: 1.20 },
+
+  "Paris SG": { liga: "Ligue1", gf: 2.45, ga: 0.85 },
+  "AS Monaco": { liga: "Ligue1", gf: 1.95, ga: 1.10 },
+  "Olympique Marseille": { liga: "Ligue1", gf: 1.90, ga: 1.15 },
+  "Lille": { liga: "Ligue1", gf: 1.65, ga: 0.95 },
+  "Olympique Lyon": { liga: "Ligue1", gf: 1.75, ga: 1.30 }
+};
+
+let equipos = JSON.parse(localStorage.getItem(DB_KEY)) || JSON.parse(JSON.stringify(BASE_LIGAS));
+
+function toggleAgregar() {
+  const panel = document.getElementById("panelAgregar");
+  panel.style.display = panel.style.display === "block" ? "none" : "block";
+}
+
+function agregarEquipoNuevo() {
+  const nombre = document.getElementById("nuevoNombre").value.trim();
+  const liga = document.getElementById("nuevaLiga").value;
+  const gf = parseFloat(document.getElementById("nuevoGF").value);
+  const ga = parseFloat(document.getElementById("nuevoGA").value);
+
+  if (!nombre) {
+    alert("⚠️ Escribe el nombre del equipo.");
+    return;
+  }
+  if (isNaN(gf) || isNaN(ga)) {
+    alert("⚠️ Ingresa valores válidos para GF y GA.");
+    return;
+  }
+
+  equipos[nombre] = { liga: liga, gf: gf, ga: ga };
+  localStorage.setItem(DB_KEY, JSON.stringify(equipos));
+
+  document.getElementById("ligaSelect").value = "TODAS";
+  actualizarLista();
+  document.getElementById("localSelect").value = nombre;
+  cargarDatosEquipo("local");
+
+  document.getElementById("nuevoNombre").value = "";
+  toggleAgregar();
+  alert("✅ Equipo '" + nombre + "' agregado correctamente.");
+}
+
+function reiniciarBase() {
+  localStorage.removeItem(DB_KEY);
+  equipos = JSON.parse(JSON.stringify(BASE_LIGAS));
+  localStorage.setItem(DB_KEY, JSON.stringify(equipos));
+  actualizarLista();
+  alert("✅ Ligas limpias restauradas.");
+}
+
+function actualizarLista() {
+  const filtro = document.getElementById("ligaSelect").value;
+  const selL = document.getElementById("localSelect");
+  const selV = document.getElementById("visitaSelect");
+  selL.innerHTML = "";
+  selV.innerHTML = "";
+
+  const lista = Object.keys(equipos).filter(n => filtro === "TODAS" || equipos[n].liga === filtro).sort();
+  lista.forEach(nombre => {
+    selL.add(new Option(nombre, nombre));
+    selV.add(new Option(nombre, nombre));
+  });
+  if (lista.length > 1) selV.selectedIndex = 1;
+  cargarDatosEquipo("local");
+  cargarDatosEquipo("visita");
+}
+
+function cargarDatosEquipo(lado) {
+  const nombre = document.getElementById(lado === "local" ? "localSelect" : "visitaSelect").value;
+  const eq = equipos[nombre];
+  if (!eq) return;
+  if (lado === "local") {
+    document.getElementById("gfLocal").value = eq.gf;
+    document.getElementById("gaLocal").value = eq.ga;
+  } else {
+    document.getElementById("gfVisita").value = eq.gf;
+    document.getElementById("gaVisita").value = eq.ga;
+  }
+}
+
+function guardarGFGA() {
+  const loc = document.getElementById("localSelect").value;
+  const vis = document.getElementById("visitaSelect").value;
+  if (equipos[loc]) {
+    equipos[loc].gf = parseFloat(document.getElementById("gfLocal").value) || equipos[loc].gf;
+    equipos[loc].ga = parseFloat(document.getElementById("gaLocal").value) || equipos[loc].ga;
+  }
+  if (equipos[vis]) {
+    equipos[vis].gf = parseFloat(document.getElementById("gfVisita").value) || equipos[vis].gf;
+    equipos[vis].ga = parseFloat(document.getElementById("gaVisita").value) || equipos[vis].ga;
+  }
+  localStorage.setItem(DB_KEY, JSON.stringify(equipos));
+  alert("✅ GF y GA guardados para " + loc + " y " + vis + ".");
+}
+
+function poisson(k, lambda) {
+  let fact = 1;
+  for (let i = 2; i <= k; i++) fact *= i;
+  return (Math.pow(lambda, k) * Math.exp(-lambda)) / fact;
+}
+
+function calcularPronostico() {
+  const loc = document.getElementById("localSelect").value;
+  const vis = document.getElementById("visitaSelect").value;
+  if (!loc || !vis || loc === vis) {
+    alert("Selecciona dos equipos diferentes.");
+    return;
+  }
+
+  const gfL = parseFloat(document.getElementById("gfLocal").value) || equipos[loc].gf;
+  const gaL = parseFloat(document.getElementById("gaLocal").value) || equipos[loc].ga;
+  const gfV = parseFloat(document.getElementById("gfVisita").value) || equipos[vis].gf;
+  const gaV = parseFloat(document.getElementById("gaVisita").value) || equipos[vis].ga;
+
+  const xgLoc = +Math.max(0.35, ((gfL + gaV) / 2) * 1.12).toFixed(2);
+  const xgVis = +Math.max(0.25, ((gfV + gaL) / 2) * 0.92).toFixed(2);
+  const totalGoles = xgLoc + xgVis;
+
+  let p1 = 0, pX = 0, p2 = 0, pAmbos = 0;
+  let marcadores = [];
+
+  for (let i = 0; i <= 6; i++) {
+    for (let j = 0; j <= 6; j++) {
+      const prob = poisson(i, xgLoc) * poisson(j, xgVis);
+      if (i > j) p1 += prob;
+      else if (i === j) pX += prob;
+      else p2 += prob;
+
+      if (i > 0 && j > 0) pAmbos += prob;
+      marcadores.push({ i, j, prob });
     }
+  }
 
-    function renderizar() {
-      const cTodos = document.getElementById('contenedor-partidos');
-      const cValor = document.getElementById('contenedor-valor');
-      const cHist = document.getElementById('contenedor-historial');
-      const liga = document.getElementById('filtro-liga').value;
-      const texto = document.getElementById('buscador').value.toLowerCase();
+  const esOver25 = totalGoles >= 2.5;
+  const ganaLoc = p1 >= p2 && p1 > pX;
+  const ganaVis = p2 > p1 && p2 > pX;
 
-      cTodos.innerHTML = ''; cValor.innerHTML = ''; cHist.innerHTML = '';
-      let activos = 0, w = 0, l = 0;
+  let coherentes = marcadores.filter(m => {
+    const cumpleOver = esOver25 ? (m.i + m.j >= 3) : (m.i + m.j <= 2);
+    const cumple1X2 = ganaLoc ? (m.i > m.j) : (ganaVis ? (m.j > m.i) : (m.i === m.j));
+    return cumpleOver && cumple1X2;
+  });
 
-      partidos.forEach(p => {
-        if (p.estado === 'pendiente') {
-          const okLiga = (liga === 'TODAS') || (p.liga === liga);
-          const okTexto = p.local.toLowerCase().includes(texto) || p.visita.toLowerCase().includes(texto);
-          if (okLiga && okTexto) {
-            cTodos.innerHTML += crearTarjeta(p, false);
-            activos++;
-          }
-          const ev = ((p.prob_pick / 100) * p.cuota_casa) - 1;
-          if (ev > 0) cValor.innerHTML += crearTarjeta(p, false);
-        } else {
-          if (p.estado === 'ganado') w++; else l++;
-          cHist.innerHTML += crearTarjeta(p, true);
-        }
-      });
+  if (coherentes.length === 0) {
+    coherentes = marcadores.filter(m => ganaLoc ? (m.i > m.j) : (ganaVis ? (m.j > m.i) : (m.i === m.j)));
+  }
 
-      document.getElementById('contador').innerText = `${activos} partidos`;
-      const wr = (w + l) > 0 ? Math.round((w / (w + l)) * 100) : 0;
-      document.getElementById('resumen-kpi').innerText = `Rendimiento: ${w}W - ${l}L (${wr}%)`;
+  coherentes.sort((a, b) => b.prob - a.prob);
+  const golExactoL = coherentes[0].i;
+  const golExactoV = coherentes[0].j;
+
+
+  const suma1X2 = p1 + pX + p2;
+  const prob1 = Math.round((p1 / suma1X2) * 100);
+  const probX = Math.round((pX / suma1X2) * 100);
+  const prob2 = 100 - prob1 - probX;
+  const probAmbos = Math.round(pAmbos * 100);
+
+  let victoriaDirecta = "Empate (X)";
+  let dobleOp = "12 (Cualquiera gana)";
+  if (prob1 >= prob2 && prob1 > probX) {
+    victoriaDirecta = "Victoria " + loc + " (1)";
+    dobleOp = "1X (" + loc + " o Empate)";
+  } else if (prob2 > prob1 && prob2 > probX) {
+    victoriaDirecta = "Victoria " + vis + " (2)";
+    dobleOp = "X2 (Empate o " + vis + ")";
+  }
+
+  const ambosTxt = (xgLoc >= 1.05 && xgVis >= 1.00 && probAmbos >= 55)
+    ? "✅ SÍ (" + probAmbos + "%)"
+    : "❌ NO (" + (100 - probAmbos) + "%)";
+
+  const prob1X = prob1 + probX;
+  const prob12 = prob1 + prob2;
+  const probX2 = probX + prob2;
+
+  window.ultimasProbs = {
+    p1: prob1, pX: probX, p2: prob2,
+    p1X: prob1X, p12: prob12, pX2: probX2,
+    loc: loc, vis: vis
+  };
+
+  const cJusta1 = aCuotaJusta(prob1);
+  const cJustaX = aCuotaJusta(probX);
+  const cJusta2 = aCuotaJusta(prob2);
+
+  const cJusta1X = aCuotaJusta(prob1X);
+  const cJusta12 = aCuotaJusta(prob12);
+  const cJustaX2 = aCuotaJusta(probX2);
+
+  document.getElementById("resultado").innerHTML =
+    "⚽ <b>" + loc + " vs " + vis + "</b>\n" +
+    "━━━━━━━━━━━━━━━━━━━━━━\n" +
+    "📋 GF/GA Usados: " + loc + " (" + gfL + " / " + gaL + ") | " + vis + " (" + gfV + " / " + gaV + ")\n" +
+    "🎯 Goles Exactos: " + loc + " " + xgLoc.toFixed(2) + " + " + vis + " " + xgVis.toFixed(2) + " = " + totalGoles.toFixed(2) + " (" + (totalGoles >= 2.5 ? "+2.5" : "-2.5") + ")\n" +
+    "🔢 Marcador Probable: " + loc + " " + golExactoL + " - " + golExactoV + " " + vis + "\n" +
+    "🥅 Ambos Marcan: " + ambosTxt + "\n" +
+    "📊 1X2: 1: " + prob1 + "% | X: " + probX + "% | 2: " + prob2 + "%\n" +
+    "💰 Cuota Mínima 1X2: 1: " + cJusta1 + " | X: " + cJustaX + " | 2: " + cJusta2 + "\n" +
+    "🛡️ Doble Oportunidad: 1X: " + prob1X + "% | 12: " + prob12 + "% | X2: " + probX2 + "%\n" +
+    "💵 Cuota Mínima DO: 1X: " + cJusta1X + " | 12: " + cJusta12 + " | X2: " + cJustaX2 + "\n" +
+    "🏆 Pick: " + victoriaDirecta + " (" + dobleOp + ")" +
+    `<div style="margin-top:12px; padding-top:10px; border-top:1px dashed #475569;">
+      <div style="font-size:0.78rem; color:#38bdf8; font-weight:700; margin-bottom:6px;">📈 COMPARAR CUOTA CASA 1X2 (AMERICANA)</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:8px;">
+        <input type="text" id="inCuota1" placeholder="1 (+100)" oninput="calcularEV()" style="margin:0; padding:7px; font-size:0.82rem;">
+        <input type="text" id="inCuotaX" placeholder="X (+260)" oninput="calcularEV()" style="margin:0; padding:7px; font-size:0.82rem;">
+        <input type="text" id="inCuota2" placeholder="2 (+226)" oninput="calcularEV()" style="margin:0; padding:7px; font-size:0.82rem;">
+      </div>
+      <div style="font-size:0.78rem; color:#a78bfa; font-weight:700; margin-bottom:6px;">🛡️ COMPARAR DOBLE OPORTUNIDAD</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+        <input type="text" id="inCuota1X" placeholder="1X (-350)" oninput="calcularEV()" style="margin:0; padding:7px; font-size:0.82rem;">
+        <input type="text" id="inCuota12" placeholder="12 (-300)" oninput="calcularEV()" style="margin:0; padding:7px; font-size:0.82rem;">
+        <input type="text" id="inCuotaX2" placeholder="X2 (-120)" oninput="calcularEV()" style="margin:0; padding:7px; font-size:0.82rem;">
+      </div>
+      <div id="salidaEV" style="margin-top:8px; font-size:0.84rem; color:#e2e8f0;"></div>
+    </div>`;
+}
+
+function aCuotaJusta(pct) {
+  if (!pct || pct <= 0) return "N/A";
+  const dec = 100 / pct;
+  const am = dec >= 2 ? "+" + Math.round((dec - 1) * 100) : "-" + Math.round(100 / (dec - 1));
+  return dec.toFixed(2) + " (" + am + ")";
+}
+
+function americanaADecimal(c) {
+  if (isNaN(c) || c === 0) return null;
+  return c > 0 ? (c / 100) + 1 : (100 / Math.abs(c)) + 1;
+}
+
+function calcularEV() {
+  if (!window.ultimasProbs) return;
+  const { p1, pX, p2, p1X, p12, pX2 } = window.ultimasProbs;
+  const items = [
+    { label: "1 (Local)", prob: p1 / 100, val: parseFloat(document.getElementById("inCuota1").value) },
+    { label: "X (Empate)", prob: pX / 100, val: parseFloat(document.getElementById("inCuotaX").value) },
+    { label: "2 (Visita)", prob: p2 / 100, val: parseFloat(document.getElementById("inCuota2").value) },
+    { label: "1X (Doble)", prob: p1X / 100, val: parseFloat(document.getElementById("inCuota1X").value) },
+    { label: "12 (Doble)", prob: p12 / 100, val: parseFloat(document.getElementById("inCuota12").value) },
+    { label: "X2 (Doble)", prob: pX2 / 100, val: parseFloat(document.getElementById("inCuotaX2").value) }
+  ];
+
+  let html = "";
+  items.forEach(it => {
+    const dec = americanaADecimal(it.val);
+    if (dec && dec > 1) {
+      const ev = ((it.prob * dec) - 1) * 100;
+      const kelly = (((it.prob * dec) - 1) / (dec - 1)) * 0.25 * 100;
+      const stake = kelly > 0 ? kelly.toFixed(2) + "%" : "0%";
+      const color = ev > 0 ? "#4ade80" : "#f87171";
+      const signo = ev > 0 ? "+" : "";
+      html += `<div>• <b>${it.label}</b> [${dec.toFixed(2)}]: <span style="color:${color}; font-weight:700;">EV ${signo}${ev.toFixed(1)}%</span> | Stake: <b>${stake}</b></div>`;
     }
+  });
+  document.getElementById("salidaEV").innerHTML = html;
+}
 
-    fetch('picks.json?t=' + Date.now())
-      .then(r => r.json())
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0 && data[0].gf_l !== undefined) {
-          const mapaCuotas = {};
-          const mapaEstados = {};
-          partidos.forEach(old => {
-            const k = old.local + '|' + old.visita;
-            mapaCuotas[k] = old.cuota_casa;
-            mapaEstados[k] = old.estado;
-          });
-          partidos = data.map(nuevo => {
-            const k = nuevo.local + '|' + nuevo.visita;
-            if (mapaCuotas[k]) nuevo.cuota_casa = mapaCuotas[k];
-            if (mapaEstados[k]) nuevo.estado = mapaEstados[k];
-            return nuevo;
-          });
-          guardar();
-        }
-      })
-      .catch(() => {});
+function copiarTexto() {
+  const partes = document.getElementById("resultado").innerText.split("📈 COMPARAR CUOTA CASA 1X2");
+  navigator.clipboard.writeText(partes[0].trim());
+  alert("Pronóstico copiado");
+}
 
-    renderizar();
-  </script>
+function limpiarResultado() {
+  document.getElementById("resultado").innerHTML = "Elige los equipos, ajusta su GF/GA si deseas y toca <b>Calcular Pronóstico Completo</b>.";
+}
+
+actualizarLista();
+</script>
 </body>
 </html>
