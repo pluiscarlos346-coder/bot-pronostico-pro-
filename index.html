@@ -5,197 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bot Pronósticos Pro</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.15);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-      --gold: #f59e0b;
-    }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.15); --warn-soft: rgba(244, 63, 94, 0.12); --text: #f8fafc; --muted: #94a3b8; --border: #334155; --gold: #f59e0b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 14px; max-width: 800px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     h1 { font-size: 1.45rem; color: var(--accent); margin-bottom: 4px; }
     .meta { font-size: 0.8rem; color: var(--muted); }
     .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    input, select, button {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 10px 12px; border-radius: 8px; font-size: 0.9rem;
-    }
+    input, select, button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; }
     input { flex: 1; min-width: 150px; }
     button.active { background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent); }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; margin-bottom: 14px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
     .fav-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0 4px; color: var(--muted); }
     .fav-btn.saved { color: var(--gold); }
-    .teams-grid {
-      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-      gap: 8px; margin-bottom: 14px; text-align: center;
-    }
+    .teams-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-bottom: 12px; text-align: center; }
     .team-col { display: flex; flex-direction: column; gap: 3px; }
     .team-name { font-size: 0.98rem; font-weight: 700; line-height: 1.2; word-break: break-word; }
     .team-sub { font-size: 0.74rem; color: var(--muted); }
-    .vs-badge {
-      background: rgba(15, 23, 42, 0.8); color: var(--muted); font-size: 0.75rem;
-      font-weight: 700; padding: 4px 8px; border-radius: 6px;
-    }
-    .probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; text-align: center; }
+    .score-box { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border); padding: 5px 9px; border-radius: 8px; text-align: center; }
+    .score-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .score-val { font-size: 0.95rem; font-weight: 800; color: var(--accent); }
+    .injuries-box { background: var(--warn-soft); border: 1px solid rgba(244, 63, 94, 0.35); border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; font-size: 0.75rem; color: #fecdd3; line-height: 1.35; }
+    .injuries-box strong { color: #fda4af; }
+    .probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; text-align: center; }
     .probs.two-cols { grid-template-columns: repeat(2, 1fr); }
-    .prob-box { background: rgba(15, 23, 42, 0.6); padding: 8px 6px; border-radius: 8px; font-size: 0.8rem; color: var(--muted); }
-    .prob-box span { display: block; color: var(--text); font-weight: bold; font-size: 0.98rem; margin-top: 2px; }
-    .extra-stats { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; padding: 0 2px; gap: 8px; }
-    .pick-banner {
-      background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent);
-      padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.88rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
+    .prob-box { background: rgba(15, 23, 42, 0.6); padding: 7px 6px; border-radius: 8px; font-size: 0.78rem; color: var(--muted); }
+    .prob-box span { display: block; color: var(--text); font-weight: bold; font-size: 0.95rem; margin-top: 2px; }
+    .markets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; background: rgba(15, 23, 42, 0.45); padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+    .markets-grid b { color: var(--text); }
+    .pick-banner { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
   </style>
 </head>
 <body>
-
   <header>
     <h1>⚽ Bot Pronósticos Pro</h1>
     <div class="meta" id="last-update">Cargando datos...</div>
   </header>
-
   <div class="controls">
     <input type="text" id="search" placeholder="Buscar equipo..." />
-    <select id="league-filter">
-      <option value="ALL">Todas las ligas</option>
-    </select>
+    <select id="league-filter"><option value="ALL">Todas las ligas</option></select>
     <button id="fav-filter">★ Favoritos</button>
+    <button id="safe-filter">🔥 +70% Conf.</button>
   </div>
-
-  <div id="matches-container">
-    <div class="empty">Cargando pronósticos...</div>
-  </div>
-
+  <div id="matches-container"><div class="empty">Cargando pronósticos...</div></div>
   <script>
-    let allMatches = [];
-    let favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]');
-    let onlyFavs = false;
-
+    let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false;
     async function loadPicks() {
       try {
         const res = await fetch(`./picks.json?v=${Date.now()}`);
-        if (!res.ok) throw new Error('No se pudo leer picks.json');
         const data = await res.json();
-
-        document.getElementById('last-update').textContent =
-          `Actualizado: ${data.actualizado || 'Reciente'} • ${data.total_partidos || 0} partidos`;
-
+        document.getElementById('last-update').textContent = `Actualizado: ${data.actualizado || 'Reciente'} • ${data.total_partidos || 0} partidos`;
         allMatches = data.partidos || [];
-        populateLeagues(allMatches);
+        const select = document.getElementById('league-filter');
+        select.innerHTML = '<option value="ALL">Todas las ligas</option>';
+        [...new Set(allMatches.map(m => m.liga))].forEach(l => {
+          const opt = document.createElement('option'); opt.value = l; opt.textContent = l; select.appendChild(opt);
+        });
         renderMatches();
-      } catch (err) {
-        document.getElementById('matches-container').innerHTML =
-          `<div class="empty">⚠️ Aún no hay partidos cargados en <b>picks.json</b>.</div>`;
-        document.getElementById('last-update').textContent = 'Sin datos disponibles';
+      } catch (e) {
+        document.getElementById('matches-container').innerHTML = `<div class="empty">⚠️ Error cargando picks.json</div>`;
       }
     }
-
-    function populateLeagues(matches) {
-      const select = document.getElementById('league-filter');
-      select.innerHTML = '<option value="ALL">Todas las ligas</option>';
-      const leagues = [...new Set(matches.map(m => m.liga))];
-      leagues.forEach(liga => {
-        const opt = document.createElement('option');
-        opt.value = liga;
-        opt.textContent = liga;
-        select.appendChild(opt);
-      });
-    }
-
     function toggleFav(id) {
-      if (favorites.includes(id)) {
-        favorites = favorites.filter(f => f !== id);
-      } else {
-        favorites.push(id);
-      }
+      favorites = favorites.includes(id) ? favorites.filter(f => f !== id) : [...favorites, id];
       localStorage.setItem('bot_favs', JSON.stringify(favorites));
       renderMatches();
     }
-
     function renderMatches() {
       const container = document.getElementById('matches-container');
       const query = document.getElementById('search').value.toLowerCase();
       const league = document.getElementById('league-filter').value;
-
-      const filtered = allMatches.filter(m => {
-        const matchText = `${m.local} ${m.visitante}`.toLowerCase().includes(query);
-        const matchLeague = league === 'ALL' || m.liga === league;
-        const matchFav = !onlyFavs || favorites.includes(m.id);
-        return matchText && matchLeague && matchFav;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty">No se encontraron partidos con esos filtros.</div>`;
-        return;
-      }
-
+      const filtered = allMatches.filter(m =>
+        `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
+        (league === 'ALL' || m.liga === league) &&
+        (!onlyFavs || favorites.includes(m.id)) &&
+        (!onlySafe || (m.stats.confianza >= 70))
+      );
+      if (!filtered.length) { container.innerHTML = `<div class="empty">No se encontraron partidos con esos filtros.</div>`; return; }
       container.innerHTML = filtered.map(m => {
-        const isFav = favorites.includes(m.id);
-        const s = m.stats;
-        const isBasket = s.tipo === 'basketball';
-        const metricLabel = isBasket ? 'Proy' : 'xG';
-
-        const probsHtml = isBasket
-          ? `<div class="probs two-cols">
-               <div class="prob-box">Local<span>${s.prob_1}%</span></div>
-               <div class="prob-box">Visita<span>${s.prob_2}%</span></div>
-             </div>`
-          : `<div class="probs">
-               <div class="prob-box">Local (1)<span>${s.prob_1}%</span></div>
-               <div class="prob-box">Empate (X)<span>${s.prob_x}%</span></div>
-               <div class="prob-box">Visita (2)<span>${s.prob_2}%</span></div>
-             </div>`;
-
-        return `
-          <div class="card">
-            <div class="card-header">
-              <span>${m.liga} • ${m.fecha} (${m.hora})</span>
-              <button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">★</button>
-            </div>
-            <div class="teams-grid">
-              <div class="team-col">
-                <div class="team-name">${m.local}</div>
-                <div class="team-sub">${metricLabel}: ${s.xg_local} • (${s.rec_local || '-'})</div>
-              </div>
-              <div class="vs-badge">VS</div>
-              <div class="team-col">
-                <div class="team-name">${m.visitante}</div>
-                <div class="team-sub">${metricLabel}: ${s.xg_visitante} • (${s.rec_visitante || '-'})</div>
-              </div>
-            </div>
-            ${probsHtml}
-            <div class="extra-stats">
-              <span>${s.linea_nombre || 'Más de 2.5 Goles'}: <b>${s.over_val ?? s.over_25}%</b></span>
-              <span>${s.extra_nombre || 'Ambos Marcan'}: <b>${s.extra_val ?? s.btts}${typeof (s.extra_val ?? s.btts) === 'number' ? '%' : ''}</b></span>
-            </div>
-            <div class="pick-banner">
-              <span>🎯 ${s.pick_recomendado}</span>
-              <span>${s.confianza}%</span>
-            </div>
+        const isFav = favorites.includes(m.id), s = m.stats, isBasket = s.tipo === 'basketball', lbl = isBasket ? 'Proy' : 'xG';
+        const bL = (s.bajas_local && s.bajas_local.length) ? s.bajas_local.join(', ') : '';
+        const bV = (s.bajas_visitante && s.bajas_visitante.length) ? s.bajas_visitante.join(', ') : '';
+        const inj = (bL || bV) ? `<div class="injuries-box">🚑 <strong>Bajas reportadas:</strong><br>${bL ? `• <b>${m.local}:</b> ${bL}<br>` : ''}${bV ? `• <b>${m.visitante}:</b> ${bV}` : ''}</div>` : '';
+        const probs = isBasket
+          ? `<div class="probs two-cols"><div class="prob-box">Local<span>${s.prob_1}%</span></div><div class="prob-box">Visita<span>${s.prob_2}%</span></div></div>`
+          : `<div class="probs"><div class="prob-box">Local (1)<span>${s.prob_1}%</span></div><div class="prob-box">Empate (X)<span>${s.prob_x}%</span></div><div class="prob-box">Visita (2)<span>${s.prob_2}%</span></div></div>`;
+        return `<div class="card">
+          <div class="card-header"><span>${m.liga} • ${m.fecha} (${m.hora})</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">★</button></div>
+          <div class="teams-grid">
+            <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local} • (${s.rec_local || '-'})</div></div>
+            <div class="score-box"><div class="score-label">Marcador</div><div class="score-val">${s.marcador_exacto || 'VS'}</div></div>
+            <div class="team-col"><div class="team-name">${m.visitante}</div><div class="team-sub">${lbl}: ${s.xg_visitante} • (${s.rec_visitante || '-'})</div></div>
+          </div>${inj}${probs}
+          <div class="markets-grid">
+            <div>Más 1.5 Goles: <b>${s.over_15}%</b></div>
+            <div>${s.linea_nombre}: <b>${s.over_val}%</b></div>
+            <div>${s.extra_nombre}: <b>${s.extra_val}${typeof s.extra_val === 'number' ? '%' : ''}</b></div>
+            <div><b>${s.gana_btts_txt || ''}</b></div>
           </div>
-        `;
+          <div class="pick-banner"><span>🎯 ${s.pick_recomendado}</span><span>${s.confianza}%</span></div>
+        </div>`;
       }).join('');
     }
-
     document.getElementById('search').addEventListener('input', renderMatches);
     document.getElementById('league-filter').addEventListener('change', renderMatches);
-    document.getElementById('fav-filter').addEventListener('click', (e) => {
-      onlyFavs = !onlyFavs;
-      e.target.classList.toggle('active', onlyFavs);
-      renderMatches();
-    });
-
+    document.getElementById('fav-filter').addEventListener('click', (e) => { onlyFavs = !onlyFavs; e.target.classList.toggle('active', onlyFavs); renderMatches(); });
+    document.getElementById('safe-filter').addEventListener('click', (e) => { onlySafe = !onlySafe; e.target.classList.toggle('active', onlySafe); renderMatches(); });
     loadPicks();
   </script>
 </body>
