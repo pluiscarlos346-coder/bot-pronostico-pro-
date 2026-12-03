@@ -16,13 +16,13 @@ COMPETICIONES = [
     {"deporte": "hockey", "slug": "nhl", "nombre": "NHL (Hockey)"}
 ]
 
+HOST_API = "https://" + "".join(["site", ".api.", "espn", ".com"])
+
 def poisson(k, lamb):
     return (lamb ** k) * math.exp(-lamb) / math.factorial(k)
 
 def obtener_bajas(deporte, slug, event_id, local_id, visit_id):
-    proto = "https:" + "//"
-    dominio = "site.api." + "espn." + "com"
-    url = f"{proto}{dominio}/apis/site/v2/sports/{deporte}/{slug}/summary?event={event_id}"
+    url = f"{HOST_API}/apis/site/v2/sports/{deporte}/{slug}/summary?event={event_id}"
     bajas_l, bajas_v = [], []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -102,9 +102,8 @@ def obtener_partidos():
     res = []
     ini = datetime.utcnow().strftime("%Y%m%d")
     fin = (datetime.utcnow() + timedelta(days=5)).strftime("%Y%m%d")
-    proto, dom = "https:" + "//", "site.api." + "espn." + "com"
     for cfg in COMPETICIONES:
-        url = f"{proto}{dom}/apis/site/v2/sports/{cfg['deporte']}/{cfg['slug']}/scoreboard?dates={ini}-{fin}"
+        url = f"{HOST_API}/apis/site/v2/sports/{cfg['deporte']}/{cfg['slug']}/scoreboard?dates={ini}-{fin}"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as resp:
@@ -127,4 +126,4 @@ def obtener_partidos():
 
 if __name__ == "__main__":
     obtener_partidos()
-    
+                
