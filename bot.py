@@ -1,7 +1,7 @@
 import json
 import math
+import urllib.request
 from datetime import datetime
-import requests
 
 # Configuración de ligas en TheSportsDB (IDs oficiales gratuitos)
 LIGAS = {
@@ -83,8 +83,9 @@ def obtener_partidos():
         ruta = f"/api/v1/json/{API_KEY}/eventsnextleague.php?id={league_id}"
         url = base + ruta
         try:
-            resp = requests.get(url, timeout=15)
-            data = resp.json()
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
             eventos = data.get("events") or []
 
             for ev in eventos[:6]:
@@ -120,4 +121,4 @@ def obtener_partidos():
 
 if __name__ == "__main__":
     obtener_partidos()
-  
+            
