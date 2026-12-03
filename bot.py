@@ -80,7 +80,8 @@ def obtener_partidos():
     rango_fechas = f"{inicio}-{fin}"
 
     for slug, nombre_liga in LIGAS_ESPN.items():
-        base = "https://espn.com"
+  base = "https://espn.com"
+
         ruta = f"/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={rango_fechas}"
         url = base + ruta
         try:
