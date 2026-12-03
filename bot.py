@@ -60,7 +60,6 @@ def extraer_fuerza_real(competidor, es_local, deporte, num_bajas):
         if total > 0:
             win_rate = (partes[0] + (0.5 * partes[1] if len(partes) == 3 else 0)) / total
 
-    # Penalización por bajas confirmadas (hasta -12% si hay varias ausencias)
     factor_bajas = max(0.88, 1.0 - (num_bajas * 0.025))
 
     if deporte == "soccer":
@@ -131,17 +130,15 @@ def calcular_pronostico(local_obj, visit_obj, local, visitante, deporte, bajas_l
         p1_btts = round(prob_1_btts * 100, 1)
         p2_btts = round(prob_2_btts * 100, 1)
 
-        # Evaluar mejor pick principal y mejor combinada
         opciones = [
             (f"Gana {local} + Más 1.5 Goles", round(min(92.0, (p1 * over15) / 100 + 8), 1)),
             (f"Gana {visitante} + Más 1.5 Goles", round(min(92.0, (p2 * over15) / 100 + 8), 1)),
-            (f"Más de 1.5 Goles", over15),
-            (f"Ambos Marcan + Más 1.5", round(min(btts, over15), 1)),
+            ("Más de 1.5 Goles", over15),
+            ("Ambos Marcan + Más 1.5", round(min(btts, over15), 1)),
             (f"Gana {local} y Ambos Marcan", p1_btts),
             (f"Gana {visitante} y Ambos Marcan", p2_btts)
         ]
 
-        # Priorizar el pick más sólido con buena probabilidad
         candidatos_fuertes = [op for op in opciones if op[1] >= 55.0]
         if candidatos_fuertes:
             mejor_pick, confianza = max(candidatos_fuertes, key=lambda x: x[1])
@@ -248,4 +245,9 @@ def obtener_partidos():
                 fecha = fecha_raw[:10] if len(fecha_raw) >= 10 else inicio
                 hora = fecha_raw[11:16] if len(fecha_raw) >= 16 else "00:00"
 
-                        
+                stats = calcular_pronostico(local_obj, visit_obj, local, visitante, deporte, bajas_l, bajas_v)
+
+                resultados.append({
+                    "id": event_id or f"{local}-{visitante}",
+                    "liga": nombre_liga,
+                    
