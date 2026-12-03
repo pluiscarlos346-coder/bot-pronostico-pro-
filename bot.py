@@ -26,7 +26,7 @@ def obtener_bajas(deporte, slug, event_id, local_id, visit_id):
     bajas_l, bajas_v = [], []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         for grupo in data.get("injuries", []):
             tid = str(grupo.get("team", {}).get("id", ""))
@@ -99,27 +99,33 @@ def calcular(l_obj, v_obj, local, visit, deporte, bajas_l, bajas_v):
     return {"tipo": "basketball", "rec_local": rec_l, "rec_visitante": rec_v, "bajas_local": bajas_l, "bajas_visitante": bajas_v, "xg_local": xg_l, "xg_visitante": xg_v, "marcador_exacto": f"{round(xg_l)} - {round(xg_v)}", "prob_1": p1, "prob_x": 0.0, "prob_2": p2, "over_15": ov, "linea_nombre": f"Total Proyectado: {tot_p} pts", "over_val": ov, "extra_nombre": "Hándicap Est.", "extra_val": f"{'+' if diff < 0 else '-'}{abs(round(diff, 1))}", "gana_btts_txt": f"Proyección: {round(xg_l)}-{round(xg_v)}", "pick_recomendado": pick, "confianza": conf}
 
 def obtener_partidos():
-    res = []
-    ini = datetime.utcnow().strftime("%Y%m%d")
-    fin = (datetime.utcnow() + timedelta(days=5)).strftime("%Y%m%d")
+    res, vistos = [], set()
+    dias = [(datetime.utcnow() + timedelta(days=d)).strftime("%Y%m%d") for d in range(4)]
     for cfg in COMPETICIONES:
-        url = f"{HOST_API}/apis/site/v2/sports/{cfg['deporte']}/{cfg['slug']}/scoreboard?dates={ini}-{fin}"
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            for ev in (data.get("events") or [])[:8]:
-                comps = ev.get("competitions", [{}])[0].get("competitors", [])
-                if len(comps) < 2: continue
-                l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
-                v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
-                loc, vis = l_obj.get("team", {}).get("displayName", "Local"), v_obj.get("team", {}).get("displayName", "Visita")
-                eid = str(ev.get("id", ""))
-                bl, bv = obtener_bajas(cfg["deporte"], cfg["slug"], eid, l_obj.get("team", {}).get("id", ""), v_obj.get("team", {}).get("id", ""))
-                f_raw = ev.get("date", "")
-                res.append({"id": eid or f"{loc}-{vis}", "liga": cfg["nombre"], "fecha": f_raw[:10] if len(f_raw) >= 10 else ini, "hora": f_raw[11:16] if len(f_raw) >= 16 else "00:00", "local": loc, "visitante": vis, "stats": calcular(l_obj, v_obj, loc, vis, cfg["deporte"], bl, bv)})
-        except Exception as e:
-            print(f"Error {cfg['nombre']}: {e}")
+        agregados = 0
+        for dia in dias:
+            if agregados >= 6: break
+            url = f"{HOST_API}/apis/site/v2/sports/{cfg['deporte']}/{cfg['slug']}/scoreboard?dates={dia}"
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                for ev in (data.get("events") or []):
+                    if agregados >= 6: break
+                    eid = str(ev.get("id", ""))
+                    if eid in vistos: continue
+                    comps = ev.get("competitions", [{}])[0].get("competitors", [])
+                    if len(comps) < 2: continue
+                    vistos.add(eid)
+                    l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
+                    v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
+                    loc, vis = l_obj.get("team", {}).get("displayName", "Local"), v_obj.get("team", {}).get("displayName", "Visita")
+                    bl, bv = obtener_bajas(cfg["deporte"], cfg["slug"], eid, l_obj.get("team", {}).get("id", ""), v_obj.get("team", {}).get("id", ""))
+                    f_raw = ev.get("date", "")
+                    res.append({"id": eid or f"{loc}-{vis}", "liga": cfg["nombre"], "fecha": f_raw[:10] if len(f_raw) >= 10 else dia, "hora": f_raw[11:16] if len(f_raw) >= 16 else "00:00", "local": loc, "visitante": vis, "stats": calcular(l_obj, v_obj, loc, vis, cfg["deporte"], bl, bv)})
+                    agregados += 1
+            except Exception as e:
+                print(f"Aviso {cfg['nombre']} ({dia}): {e}")
     with open("picks.json", "w", encoding="utf-8") as f:
         json.dump({"actualizado": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "total_partidos": len(res), "partidos": res}, f, ensure_ascii=False, indent=2)
     print(f"Listo: {len(res)} partidos.")
