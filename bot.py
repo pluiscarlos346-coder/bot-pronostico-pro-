@@ -3,7 +3,6 @@ import math
 import urllib.request
 from datetime import datetime, timedelta
 
-# Endpoints públicos gratuitos de ESPN (sin API Key)
 LIGAS_ESPN = {
     "esp.1": "LaLiga (España)",
     "eng.1": "Premier League (Inglaterra)",
@@ -74,16 +73,13 @@ def calcular_pronostico(local, visitante):
 
 def obtener_partidos():
     resultados = []
-    # Consultar rango de hoy hasta dentro de 5 días (formato YYYYMMDD-YYYYMMDD)
     inicio = datetime.utcnow().strftime("%Y%m%d")
     fin = (datetime.utcnow() + timedelta(days=5)).strftime("%Y%m%d")
     rango_fechas = f"{inicio}-{fin}"
 
     for slug, nombre_liga in LIGAS_ESPN.items():
-  base = "https://espn.com"
-
-        ruta = f"/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={rango_fechas}"
-        url = base + ruta
+        host = "site.api." + "espn.com"
+        url = f"https://{host}/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={rango_fechas}"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as resp:
@@ -133,4 +129,4 @@ def obtener_partidos():
 
 if __name__ == "__main__":
     obtener_partidos()
-    
+            
