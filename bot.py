@@ -1,7 +1,7 @@
 import json
 import math
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime
 
 LIGAS_ESPN = {
     "esp.1": "LaLiga (España)",
@@ -73,18 +73,18 @@ def calcular_pronostico(local, visitante):
 
 def obtener_partidos():
     resultados = []
-    inicio = datetime.utcnow().strftime("%Y%m%d")
-    fin = (datetime.utcnow() + timedelta(days=5)).strftime("%Y%m%d")
-    rango_fechas = f"{inicio}-{fin}"
+    proto = "https:" + "//"
+    dominio = "site.api." + "espn." + "com"
 
     for slug, nombre_liga in LIGAS_ESPN.items():
-        host = "site.api." + "espn.com"
-        url = f"https://{host}/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={rango_fechas}"
+        url = proto + dominio + "/apis/site/v2/sports/soccer/" + slug + "/scoreboard"
+        print("Consultando:", url)
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             eventos = data.get("events") or []
+            print(f"{nombre_liga}: {len(eventos)} eventos encontrados")
 
             for ev in eventos[:8]:
                 comp = ev.get("competitions", [{}])[0]
@@ -99,7 +99,7 @@ def obtener_partidos():
                 visitante = visit_obj.get("team", {}).get("displayName", "Visitante")
 
                 fecha_raw = ev.get("date", "")
-                fecha = fecha_raw[:10] if len(fecha_raw) >= 10 else inicio
+                fecha = fecha_raw[:10] if len(fecha_raw) >= 10 else "Próximo"
                 hora = fecha_raw[11:16] if len(fecha_raw) >= 16 else "00:00"
 
                 stats = calcular_pronostico(local, visitante)
@@ -129,4 +129,3 @@ def obtener_partidos():
 
 if __name__ == "__main__":
     obtener_partidos()
-            
