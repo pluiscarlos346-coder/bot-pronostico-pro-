@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04 13:02 UTC",
+  "actualizado": "2026-12-04 20:35 UTC",
   "total_partidos": 68,
   "partidos": [
     {
@@ -1451,8 +1451,8 @@
           "Dereck Lively II (Out)"
         ],
         "bajas_visitante": [
-          "Jayden Quaintance (Out)",
-          "Tobias Harris (Out)"
+          "Tobias Harris (Out)",
+          "Jayden Quaintance (Out)"
         ],
         "xg_local": 100.0,
         "xg_visitante": 110.5,
@@ -1668,9 +1668,9 @@
         "rec_local": "12-10",
         "rec_visitante": "7-15",
         "bajas_local": [
+          "Andre Drummond (Out)",
           "Karl-Anthony Towns (Day-To-Day)",
-          "Jordan Clarkson (Day-To-Day)",
-          "Andre Drummond (Out)"
+          "Jordan Clarkson (Day-To-Day)"
         ],
         "bajas_visitante": [
           "Tristan Vukcevic (Out)",
@@ -1784,31 +1784,30 @@
         "rec_local": "14-9-5",
         "rec_visitante": "12-17-2",
         "bajas_local": [
+          "Ryan Pulock (Out)",
           "Anthony Duclair (Injured Reserve)",
           "Kyle Palmieri (Injured Reserve)",
-          "Ryan Pulock (Out)",
           "Alexander Romanov (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Kiefer Sherwood (Injured Reserve)",
           "Igor Chernyshov (Injured Reserve)",
           "Quentin Musty (Injured Reserve)",
           "Kyle Keyser (Injured Reserve)"
         ],
         "xg_local": 3.55,
-        "xg_visitante": 2.05,
+        "xg_visitante": 2.11,
         "marcador_exacto": "3 - 2",
-        "prob_1": 66.2,
-        "prob_x": 14.4,
-        "prob_2": 19.4,
-        "over_15": 97.5,
+        "prob_1": 65.2,
+        "prob_x": 14.5,
+        "prob_2": 20.3,
+        "over_15": 97.6,
         "linea_nombre": "Más de 5.5 Goles",
-        "over_val": 48.8,
+        "over_val": 49.8,
         "extra_nombre": "Ambos Marcan",
-        "extra_val": 84.6,
-        "gana_btts_txt": "1+AM: 53.7% | 2+AM: 16.9%",
+        "extra_val": 85.3,
+        "gana_btts_txt": "1+AM: 53.4% | 2+AM: 17.8%",
         "pick_recomendado": "Más de 1.5 Goles",
-        "confianza": 97.5
+        "confianza": 97.6
       }
     },
     {
@@ -1900,30 +1899,28 @@
         "rec_visitante": "13-11-2",
         "bajas_local": [
           "Roger McQueen (Day-To-Day)",
-          "Leo Carlsson (Injured Reserve)",
           "A.J. Greer (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Berkly Catton (Injured Reserve)",
           "Bobby McMann (Injured Reserve)",
           "Philipp Grubauer (Injured Reserve)",
-          "Jake O'Brien (Injured Reserve)",
           "Jared McCann (Injured Reserve)"
         ],
-        "xg_local": 3.8,
-        "xg_visitante": 3.12,
+        "xg_local": 3.93,
+        "xg_visitante": 3.2,
         "marcador_exacto": "3 - 3",
-        "prob_1": 52.5,
-        "prob_x": 15.0,
-        "prob_2": 32.5,
-        "over_15": 99.1,
+        "prob_1": 53.2,
+        "prob_x": 14.7,
+        "prob_2": 32.1,
+        "over_15": 99.3,
         "linea_nombre": "Más de 5.5 Goles",
-        "over_val": 68.8,
+        "over_val": 71.5,
         "extra_nombre": "Ambos Marcan",
-        "extra_val": 93.4,
-        "gana_btts_txt": "1+AM: 48.2% | 2+AM: 30.3%",
+        "extra_val": 94.0,
+        "gana_btts_txt": "1+AM: 49.2% | 2+AM: 30.2%",
         "pick_recomendado": "Más de 1.5 Goles",
-        "confianza": 99.1
+        "confianza": 99.3
       }
     },
     {
@@ -1939,14 +1936,14 @@
         "rec_visitante": "10-15-3",
         "bajas_local": [
           "Casey Mittelstadt (Day-To-Day)",
-          "Elias Lindholm (Injured Reserve)",
-          "David Pastrnak (Injured Reserve)"
+          "David Pastrnak (Injured Reserve)",
+          "Elias Lindholm (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Michael Rasmussen (Day-To-Day)",
+          "Michael Rasmussen (Out)",
+          "William Wallinder (Day-To-Day)",
+          "Mason Appleton (Day-To-Day)",
           "Simon Edvinsson (Injured Reserve)",
-          "William Wallinder (Out)",
-          "Mason Appleton (Out)",
           "Sam Montembeault (Injured Reserve)"
         ],
         "xg_local": 3.07,
@@ -1977,7 +1974,7 @@
         "rec_local": "14-10-5",
         "rec_visitante": "17-9-3",
         "bajas_local": [
-          "Kaiden Guhle (Day-To-Day)",
+          "Kaiden Guhle (Out)",
           "Zack Bolduc (Day-To-Day)",
           "Mike Matheson (Injured Reserve)",
           "Chris Kreider (Injured Reserve)"
@@ -2015,7 +2012,7 @@
         "rec_visitante": "11-14-1",
         "bajas_local": [],
         "bajas_visitante": [
-          "Denton Mateychuk (Out)"
+          "Denton Mateychuk (Day-To-Day)"
         ],
         "xg_local": 3.35,
         "xg_visitante": 2.14,
@@ -2045,33 +2042,31 @@
         "rec_local": "10-16-2",
         "rec_visitante": "21-8-0",
         "bajas_local": [
-          "Connor Dewar (Day-To-Day)",
+          "Elmer Soderblom (Injured Reserve)",
           "Egor Chinakhov (Injured Reserve)",
           "Nick Robertson (Injured Reserve)",
-          "Elmer Soderblom (Injured Reserve)",
           "Ryan Graves (Injured Reserve)"
         ],
         "bajas_visitante": [
+          "Jesper Bratt (Injured Reserve)",
+          "Johnathan Kovacevic (Injured Reserve)",
           "Amadeus Lombardi (Out)",
-          "Jesper Bratt (Out)",
-          "Brenden Dillon (Suspension)",
-          "Anthony Mantha (Injured Reserve)",
-          "Johnathan Kovacevic (Injured Reserve)"
+          "Anthony Mantha (Injured Reserve)"
         ],
-        "xg_local": 2.53,
-        "xg_visitante": 3.49,
+        "xg_local": 2.59,
+        "xg_visitante": 3.57,
         "marcador_exacto": "2 - 3",
         "prob_1": 27.3,
-        "prob_x": 15.5,
-        "prob_2": 57.2,
-        "over_15": 98.3,
+        "prob_x": 15.3,
+        "prob_2": 57.4,
+        "over_15": 98.5,
         "linea_nombre": "Más de 5.5 Goles",
-        "over_val": 55.7,
+        "over_val": 57.9,
         "extra_nombre": "Ambos Marcan",
-        "extra_val": 89.2,
-        "gana_btts_txt": "1+AM: 24.5% | 2+AM: 49.4%",
+        "extra_val": 89.9,
+        "gana_btts_txt": "1+AM: 24.7% | 2+AM: 50.1%",
         "pick_recomendado": "Más de 1.5 Goles",
-        "confianza": 98.3
+        "confianza": 98.5
       }
     },
     {
@@ -2086,7 +2081,7 @@
         "rec_local": "12-16-2",
         "rec_visitante": "13-13-0",
         "bajas_local": [
-          "Brennan Othmann (Out)",
+          "Brennan Othmann (Day-To-Day)",
           "Jonathan Huberdeau (Injured Reserve)",
           "Kevin Bahl (Injured Reserve)"
         ],
