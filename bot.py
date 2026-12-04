@@ -21,6 +21,29 @@ HOST_API = "https://" + chr(115)+chr(105)+chr(116)+chr(101)+"."+chr(97)+chr(112)
 def poisson(k, lamb):
     return (lamb ** k) * math.exp(-lamb) / math.factorial(k)
 
+def obtener_tabla_liga(deporte, slug):
+    url = f"{HOST_API}/apis/v2/sports/{deporte}/{slug}/standings"
+    tabla = {}
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for grupo in data.get("children", []):
+            for entrada in grupo.get("standings", {}).get("entries", []):
+                tid = str(entrada.get("team", {}).get("id", ""))
+                stats_map = {}
+                for st in entrada.get("stats", []):
+                    stats_map[st.get("name", "")] = float(st.get("value", 0))
+                pj = stats_map.get("gamesPlayed", 0)
+                gf = stats_map.get("pointsFor", 0)
+                ga = stats_map.get("pointsAgainst", 0)
+                pts = stats_map.get("points", 0)
+                if tid and pj > 0:
+                    tabla[tid] = {"pj": pj, "gf": gf, "ga": ga, "pts": pts}
+    except Exception:
+        pass
+    return tabla
+
 def obtener_bajas(deporte, slug, event_id, local_id, visit_id):
     url = f"{HOST_API}/apis/site/v2/sports/{deporte}/{slug}/summary?event={event_id}"
     bajas_l, bajas_v = [], []
@@ -31,34 +54,66 @@ def obtener_bajas(deporte, slug, event_id, local_id, visit_id):
         for grupo in data.get("injuries", []):
             tid = str(grupo.get("team", {}).get("id", ""))
             lista = [f"{i.get('athlete', {}).get('displayName', '')} ({i.get('status', '')})" for i in grupo.get("injuries", []) if i.get("athlete", {}).get("displayName")]
-            if tid == str(local_id):
-                bajas_l = lista[:5]
-            elif tid == str(visit_id):
-                bajas_v = lista[:5]
+            if tid == str(local_id): bajas_l = lista[:5]
+            elif tid == str(visit_id): bajas_v = lista[:5]
     except Exception:
         pass
     return bajas_l, bajas_v
 
-def extraer_fuerza(comp, es_local, deporte, num_bajas):
-    recs = comp.get("records", [])
-    res = recs[0].get("summary", "") if recs else ""
-    pts = [int(x) for x in res.split("-") if x.isdigit()]
-    wr = (pts[0] + (0.5 * pts[1] if len(pts) == 3 else 0)) / sum(pts) if len(pts) >= 2 and sum(pts) > 0 else 0.5
-    pen = max(0.88, 1.0 - (num_bajas * 0.025))
-    if deporte == "soccer":
-        return round((1.38 if es_local else 1.08) * (0.75 + wr * 0.65) * pen, 2), res or "Sin récord"
-    if deporte == "hockey":
-        return round((3.10 if es_local else 2.75) * (0.80 + wr * 0.45) * pen, 2), res or "Sin récord"
-    return round((114.5 if es_local else 111.0) * (0.92 + wr * 0.16) * pen, 1), res or "Sin récord"
+def calcular_fuerzas_reales(l_obj, v_obj, tabla, deporte, bajas_l, bajas_v):
+    lid = str(l_obj.get("team", {}).get("id", ""))
+    vid = str(v_obj.get("team", {}).get("id", ""))
+    rec_l = (l_obj.get("records") or [{}])[0].get("summary", "Sin récord")
+    rec_v = (v_obj.get("records") or [{}])[0].get("summary", "Sin récord")
+    pen_l = max(0.86, 1.0 - (len(bajas_l) * 0.03))
+    pen_v = max(0.86, 1.0 - (len(bajas_v) * 0.03))
 
-def calcular(l_obj, v_obj, local, visit, deporte, bajas_l, bajas_v):
-    xg_l, rec_l = extraer_fuerza(l_obj, True, deporte, len(bajas_l))
-    xg_v, rec_v = extraer_fuerza(v_obj, False, deporte, len(bajas_v))
+    if lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3:
+        tl, tv = tabla[lid], tabla[vid]
+        avg_gf = sum(x["gf"] / x["pj"] for x in tabla.values()) / max(1, len(tabla))
+        avg_gf = max(1.0, avg_gf)
+        atk_l = (tl["gf"] / tl["pj"]) / avg_gf
+        def_l = (tl["ga"] / tl["pj"]) / avg_gf
+        atk_v = (tv["gf"] / tv["pj"]) / avg_gf
+        def_v = (tv["ga"] / tv["pj"]) / avg_gf
+
+        if deporte == "soccer":
+            xg_l = round(max(0.35, min(3.8, atk_l * def_v * avg_gf * 1.12 * pen_l)), 2)
+            xg_v = round(max(0.25, min(3.4, atk_v * def_l * avg_gf * 0.92 * pen_v)), 2)
+            return xg_l, xg_v, f"{rec_l} | GF:{int(tl['gf'])} GA:{int(tl['ga'])}", f"{rec_v} | GF:{int(tv['gf'])} GA:{int(tv['ga'])}"
+        elif deporte == "hockey":
+            xg_l = round(max(1.5, min(4.8, atk_l * def_v * avg_gf * 1.06 * pen_l)), 2)
+            xg_v = round(max(1.3, min(4.5, atk_v * def_l * avg_gf * 0.95 * pen_v)), 2)
+            return xg_l, xg_v, rec_l, rec_v
+        else:
+            xg_l = round(atk_l * def_v * avg_gf * 1.02 * pen_l, 1)
+            xg_v = round(atk_v * def_l * avg_gf * 0.98 * pen_v, 1)
+            return xg_l, xg_v, rec_l, rec_v
+
+    # Respaldo calibrado por récord cuando la copa no tiene tabla única
+    def wr_from_rec(r):
+        pts = [int(x) for x in r.split("-") if x.isdigit()]
+        return (pts[0] + (0.5 * pts[1] if len(pts) == 3 else 0)) / sum(pts) if len(pts) >= 2 and sum(pts) > 0 else 0.5
+
+    wrl, wrv = wr_from_rec(rec_l), wr_from_rec(rec_v)
+    if deporte == "soccer":
+        xg_l = round(max(0.45, (0.75 + wrl * 1.65) * (1.35 - wrv * 0.65) * 1.12 * pen_l), 2)
+        xg_v = round(max(0.35, (0.70 + wrv * 1.60) * (1.35 - wrl * 0.65) * 0.92 * pen_v), 2)
+    elif deporte == "hockey":
+        xg_l = round((2.2 + wrl * 1.8) * pen_l, 2)
+        xg_v = round((2.0 + wrv * 1.8) * pen_v, 2)
+    else:
+        xg_l = round((106.0 + wrl * 18.0) * pen_l, 1)
+        xg_v = round((103.5 + wrv * 18.0) * pen_v, 1)
+    return xg_l, xg_v, rec_l, rec_v
+
+def calcular(l_obj, v_obj, local, visit, deporte, bajas_l, bajas_v, tabla):
+    xg_l, xg_v, rec_l, rec_v = calcular_fuerzas_reales(l_obj, v_obj, tabla, deporte, bajas_l, bajas_v)
     if deporte in ("soccer", "hockey"):
-        mx = 8 if deporte == "soccer" else 11
+        mx = 9 if deporte == "soccer" else 12
         lin = 2.5 if deporte == "soccer" else 5.5
         p_l = p_x = p_v = o15 = o25 = btts = p1_am = p2_am = 0.0
-        marc, max_p = "1 - 1", -1.0
+        marc, max_p = "1 - 0", -1.0
         for i in range(mx):
             for j in range(mx):
                 p = poisson(i, xg_l) * poisson(j, xg_v)
@@ -80,14 +135,16 @@ def calcular(l_obj, v_obj, local, visit, deporte, bajas_l, bajas_v):
         ov15, ov25, bt = round(o15 * 100, 1), round(o25 * 100, 1), round(btts * 100, 1)
         am1, am2 = round(p1_am * 100, 1), round(p2_am * 100, 1)
         ops = [
-            (f"Gana {local} + Más 1.5 Goles", round(min(92.0, (p1 * ov15) / 100 + 8), 1)),
-            (f"Gana {visit} + Más 1.5 Goles", round(min(92.0, (p2 * ov15) / 100 + 8), 1)),
+            (f"Gana {local} + Más 1.5 Goles", round(min(93.0, (p1 * ov15) / 100 + 6), 1)),
+            (f"Gana {visit} + Más 1.5 Goles", round(min(93.0, (p2 * ov15) / 100 + 6), 1)),
+            (f"Gana {local}", p1),
+            (f"Gana {visit}", p2),
             ("Más de 1.5 Goles", ov15),
             ("Ambos Marcan + Más 1.5", round(min(bt, ov15), 1)),
             (f"Gana {local} y Ambos Marcan", am1),
             (f"Gana {visit} y Ambos Marcan", am2)
         ]
-        fuertes = [op for op in ops if op[1] >= 55.0]
+        fuertes = [op for op in ops if op[1] >= 60.0]
         pick, conf = max(fuertes or ops, key=lambda x: x[1])
         return {"tipo": deporte, "rec_local": rec_l, "rec_visitante": rec_v, "bajas_local": bajas_l, "bajas_visitante": bajas_v, "xg_local": xg_l, "xg_visitante": xg_v, "marcador_exacto": marc, "prob_1": p1, "prob_x": px, "prob_2": p2, "over_15": ov15, "linea_nombre": f"Más de {lin} Goles", "over_val": ov25, "extra_nombre": "Ambos Marcan", "extra_val": bt, "gana_btts_txt": f"1+AM: {am1}% | 2+AM: {am2}%", "pick_recomendado": pick, "confianza": conf}
     diff = xg_l - xg_v
@@ -102,33 +159,21 @@ def obtener_partidos():
     res, vistos = [], set()
     dias = [(datetime.utcnow() + timedelta(days=d)).strftime("%Y%m%d") for d in range(4)]
     for cfg in COMPETICIONES:
+        tabla = obtener_tabla_liga(cfg["deporte"], cfg["slug"])
         agregados = 0
         for dia in dias:
-            if agregados >= 6: break
+            if agregados >= 10: break
             url = f"{HOST_API}/apis/site/v2/sports/{cfg['deporte']}/{cfg['slug']}/scoreboard?dates={dia}"
             try:
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req, timeout=12) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 for ev in (data.get("events") or []):
-                    if agregados >= 6: break
+                    if agregados >= 10: break
                     eid = str(ev.get("id", ""))
                     if eid in vistos: continue
                     comps = ev.get("competitions", [{}])[0].get("competitors", [])
                     if len(comps) < 2: continue
                     vistos.add(eid)
                     l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
-                    v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
-                    loc, vis = l_obj.get("team", {}).get("displayName", "Local"), v_obj.get("team", {}).get("displayName", "Visita")
-                    bl, bv = obtener_bajas(cfg["deporte"], cfg["slug"], eid, l_obj.get("team", {}).get("id", ""), v_obj.get("team", {}).get("id", ""))
-                    f_raw = ev.get("date", "")
-                    res.append({"id": eid or f"{loc}-{vis}", "liga": cfg["nombre"], "fecha": f_raw[:10] if len(f_raw) >= 10 else dia, "hora": f_raw[11:16] if len(f_raw) >= 16 else "00:00", "local": loc, "visitante": vis, "stats": calcular(l_obj, v_obj, loc, vis, cfg["deporte"], bl, bv)})
-                    agregados += 1
-            except Exception as e:
-                print(f"Aviso {cfg['nombre']} ({dia}): {e}")
-    with open("picks.json", "w", encoding="utf-8") as f:
-        json.dump({"actualizado": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "total_partidos": len(res), "partidos": res}, f, ensure_ascii=False, indent=2)
-    print(f"Listo: {len(res)} partidos.")
-
-if __name__ == "__main__":
-    obtener_partidos()
+                    
