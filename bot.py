@@ -221,4 +221,23 @@ def ejecutar():
                     l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
                     v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
                     loc = l_obj.get("team", {}).get("displayName", "Local")
-                
+                    vis = v_obj.get("team", {}).get("displayName", "Visita")
+                    lid = l_obj.get("team", {}).get("id", "")
+                    vid = v_obj.get("team", {}).get("id", "")
+                    bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
+                    f_raw = ev.get("date", "")
+                    fecha = f_raw[:10] if len(f_raw) >= 10 else dia
+                    hora = f_raw[11:16] if len(f_raw) >= 16 else "00:00"
+                    st = calcular(l_obj, v_obj, loc, vis, dep, bl, bv, tabla)
+                    res.append({"id": eid or f"{loc}-{vis}", "liga": nombre, "fecha": fecha, "hora": hora, "local": loc, "visitante": vis, "stats": st})
+                    ag += 1
+            except Exception as e:
+                print(f"Aviso {nombre} ({dia}): {e}")
+
+    salida = {"actualizado": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "total_partidos": len(res), "partidos": res}
+    with open("picks.json", "w", encoding="utf-8") as f:
+        json.dump(salida, f, ensure_ascii=False, indent=2)
+    print(f"Listo: {len(res)} partidos.")
+
+ejecutar()
+
