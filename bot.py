@@ -176,4 +176,3 @@ def obtener_partidos():
                     if len(comps) < 2: continue
                     vistos.add(eid)
                     l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
-                    
