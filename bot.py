@@ -1,164 +1,231 @@
-import json, math, urllib.request
+import json
+import math
+import urllib.request
 from datetime import datetime, timedelta
 
 COMPETICIONES = [
-    {"deporte": "soccer", "slug": "esp.1", "nombre": "LaLiga (España)"},
-    {"deporte": "soccer", "slug": "eng.1", "nombre": "Premier League (Inglaterra)"},
-    {"deporte": "soccer", "slug": "ita.1", "nombre": "Serie A (Italia)"},
-    {"deporte": "soccer", "slug": "ger.1", "nombre": "Bundesliga (Alemania)"},
-    {"deporte": "soccer", "slug": "fra.1", "nombre": "Ligue 1 (Francia)"},
-    {"deporte": "soccer", "slug": "uefa.champions", "nombre": "UEFA Champions League"},
-    {"deporte": "soccer", "slug": "uefa.europa", "nombre": "UEFA Europa League"},
-    {"deporte": "soccer", "slug": "conmebol.libertadores", "nombre": "Copa Libertadores"},
-    {"deporte": "basketball", "slug": "nba", "nombre": "NBA (Baloncesto)"},
-    {"deporte": "hockey", "slug": "nhl", "nombre": "NHL (Hockey)"}
+    ("soccer", "esp.1", "LaLiga (España)"),
+    ("soccer", "eng.1", "Premier League (Inglaterra)"),
+    ("soccer", "ita.1", "Serie A (Italia)"),
+    ("soccer", "ger.1", "Bundesliga (Alemania)"),
+    ("soccer", "fra.1", "Ligue 1 (Francia)"),
+    ("soccer", "uefa.champions", "UEFA Champions League"),
+    ("soccer", "uefa.europa", "UEFA Europa League"),
+    ("soccer", "conmebol.libertadores", "Copa Libertadores"),
+    ("basketball", "nba", "NBA (Baloncesto)"),
+    ("hockey", "nhl", "NHL (Hockey)")
 ]
-HOST_API = "https://" + chr(115)+chr(105)+chr(116)+chr(101)+"."+chr(97)+chr(112)+chr(105)+"."+chr(101)+chr(115)+chr(112)+chr(110)+"."+chr(99)+chr(111)+chr(109)
+
+HOST = "https://site.api." + "espn." + "com"
+HDR = {"User-Agent": "Mozilla/5.0"}
 
 def poisson(k, lamb):
     return (lamb ** k) * math.exp(-lamb) / math.factorial(k)
 
-def obtener_tabla(deporte, slug):
-    url = f"{HOST_API}/apis/v2/sports/{deporte}/{slug}/standings"
+def leer_json(url, t=10):
+    req = urllib.request.Request(url, headers=HDR)
+    with urllib.request.urlopen(req, timeout=t) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+def obtener_tabla(dep, slug):
     tabla = {}
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        data = leer_json(f"{HOST}/apis/v2/sports/{dep}/{slug}/standings")
         for g in data.get("children", []):
             for ent in g.get("standings", {}).get("entries", []):
                 tid = str(ent.get("team", {}).get("id", ""))
-                sm = {st.get("name", ""): float(st.get("value", 0)) for st in ent.get("stats", [])}
+                sm = {s.get("name", ""): float(s.get("value", 0)) for s in ent.get("stats", [])}
                 pj = sm.get("gamesPlayed", 0)
-                gf = sm.get("pointsFor", sm.get("goalsFor", 0))
-                ga = sm.get("pointsAgainst", sm.get("goalsAgainst", 0))
                 if tid and pj > 0:
+                    gf = sm.get("pointsFor", sm.get("goalsFor", 0))
+                    ga = sm.get("pointsAgainst", sm.get("goalsAgainst", 0))
                     tabla[tid] = {"pj": pj, "gf": gf, "ga": ga}
     except Exception:
         pass
     return tabla
 
-def obtener_bajas(deporte, slug, eid, lid, vid):
+def extraer_lista_bajas(items):
+    res = []
+    for i in items:
+        nom = i.get("athlete", {}).get("displayName", "")
+        est = i.get("status", "")
+        if nom:
+            res.append(f"{nom} ({est})" if est else nom)
+    return res[:5]
+
+def obtener_bajas(dep, slug, eid, lid, vid):
     bl, bv = [], []
-    headers = {"User-Agent": "Mozilla/5.0"}
     try:
-        url = f"{HOST_API}/apis/site/v2/sports/{deporte}/{slug}/summary?event={eid}"
-        req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=8) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        data = leer_json(f"{HOST}/apis/site/v2/sports/{dep}/{slug}/summary?event={eid}", 8)
         for g in data.get("injuries", []):
             tid = str(g.get("team", {}).get("id", ""))
-            lst = [f"{i.get('athlete', {}).get('displayName', '')} ({i.get('status', '')})" for i in g.get("injuries", []) if i.get("athlete", {}).get("displayName")]
-            if tid == str(lid): bl = lst[:5]
-            elif tid == str(vid): bv = lst[:5]
+            lst = extraer_lista_bajas(g.get("injuries", []))
+            if tid == str(lid):
+                bl = lst
+            elif tid == str(vid):
+                bv = lst
     except Exception:
         pass
+
     for tid, dest in [(lid, "L"), (vid, "V")]:
         if (dest == "L" and bl) or (dest == "V" and bv) or not tid:
             continue
         try:
-            url_t = f"{HOST_API}/apis/site/v2/sports/{deporte}/{slug}/teams/{tid}?enable=injuries"
-            req_t = urllib.request.Request(url_t, headers=headers)
-            with urllib.request.urlopen(req_t, timeout=8) as resp_t:
-                tdata = json.loads(resp_t.read().decode("utf-8"))
-            lst = [f"{i.get('athlete', {}).get('displayName', '')} ({i.get('status', '')})" for i in tdata.get("team", {}).get("injuries", []) if i.get("athlete", {}).get("displayName")]
-            if dest == "L": bl = lst[:5]
-            else: bv = lst[:5]
+            tdata = leer_json(f"{HOST}/apis/site/v2/sports/{dep}/{slug}/teams/{tid}?enable=injuries", 8)
+            lst = extraer_lista_bajas(tdata.get("team", {}).get("injuries", []))
+            if dest == "L":
+                bl = lst
+            else:
+                bv = lst
         except Exception:
             pass
     return bl, bv
 
-def calcular_fuerzas(l_obj, v_obj, tabla, deporte, bl, bv):
-    lid, vid = str(l_obj.get("team", {}).get("id", "")), str(v_obj.get("team", {}).get("id", ""))
+def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv):
+    lid = str(l_obj.get("team", {}).get("id", ""))
+    vid = str(v_obj.get("team", {}).get("id", ""))
     rec_l = (l_obj.get("records") or [{}])[0].get("summary", "Sin récord")
     rec_v = (v_obj.get("records") or [{}])[0].get("summary", "Sin récord")
-    pen_l, pen_v = max(0.86, 1.0 - len(bl) * 0.03), max(0.86, 1.0 - len(bv) * 0.03)
+    pen_l = max(0.86, 1.0 - len(bl) * 0.03)
+    pen_v = max(0.86, 1.0 - len(bv) * 0.03)
+
     if lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3:
         tl, tv = tabla[lid], tabla[vid]
         avg = max(1.0, sum(x["gf"] / x["pj"] for x in tabla.values()) / len(tabla))
         al, dl = (tl["gf"] / tl["pj"]) / avg, (tl["ga"] / tl["pj"]) / avg
         av, dv = (tv["gf"] / tv["pj"]) / avg, (tv["ga"] / tv["pj"]) / avg
-        if deporte == "soccer":
-            return round(max(0.35, min(3.8, al * dv * avg * 1.12 * pen_l)), 2), round(max(0.25, min(3.4, av * dl * avg * 0.92 * pen_v)), 2), f"{rec_l} | GF:{int(tl['gf'])} GA:{int(tl['ga'])}", f"{rec_v} | GF:{int(tv['gf'])} GA:{int(tv['ga'])}"
-        if deporte == "hockey":
-            return round(max(1.5, min(4.8, al * dv * avg * 1.06 * pen_l)), 2), round(max(1.3, min(4.5, av * dl * avg * 0.95 * pen_v)), 2), rec_l, rec_v
+        if dep == "soccer":
+            xgl = round(max(0.35, min(3.8, al * dv * avg * 1.12 * pen_l)), 2)
+            xgv = round(max(0.25, min(3.4, av * dl * avg * 0.92 * pen_v)), 2)
+            rl_txt = f"{rec_l} | GF:{int(tl['gf'])} GA:{int(tl['ga'])}"
+            rv_txt = f"{rec_v} | GF:{int(tv['gf'])} GA:{int(tv['ga'])}"
+            return xgl, xgv, rl_txt, rv_txt
+        if dep == "hockey":
+            xgl = round(max(1.5, min(4.8, al * dv * avg * 1.06 * pen_l)), 2)
+            xgv = round(max(1.3, min(4.5, av * dl * avg * 0.95 * pen_v)), 2)
+            return xgl, xgv, rec_l, rec_v
         return round(al * dv * avg * 1.02 * pen_l, 1), round(av * dl * avg * 0.98 * pen_v, 1), rec_l, rec_v
+
     def wr(r):
         p = [int(x) for x in r.split("-") if x.isdigit()]
         return (p[0] + (0.5 * p[1] if len(p) == 3 else 0)) / sum(p) if len(p) >= 2 and sum(p) > 0 else 0.5
+
     wrl, wrv = wr(rec_l), wr(rec_v)
-    if deporte == "soccer":
-        return round(max(0.45, (0.75 + wrl * 1.65) * (1.35 - wrv * 0.65) * 1.12 * pen_l), 2), round(max(0.35, (0.70 + wrv * 1.60) * (1.35 - wrl * 0.65) * 0.92 * pen_v), 2), rec_l, rec_v
-    if deporte == "hockey":
+    if dep == "soccer":
+        xgl = round(max(0.45, (0.75 + wrl * 1.65) * (1.35 - wrv * 0.65) * 1.12 * pen_l), 2)
+        xgv = round(max(0.35, (0.70 + wrv * 1.60) * (1.35 - wrl * 0.65) * 0.92 * pen_v), 2)
+        return xgl, xgv, rec_l, rec_v
+    if dep == "hockey":
         return round((2.2 + wrl * 1.8) * pen_l, 2), round((2.0 + wrv * 1.8) * pen_v, 2), rec_l, rec_v
     return round((106.0 + wrl * 18.0) * pen_l, 1), round((103.5 + wrv * 18.0) * pen_v, 1), rec_l, rec_v
 
-def calcular(l_obj, v_obj, local, visit, deporte, bl, bv, tabla):
-    xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, deporte, bl, bv)
-    if deporte in ("soccer", "hockey"):
-        mx, lin = (9, 2.5) if deporte == "soccer" else (12, 5.5)
+def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
+    xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv)
+    if dep in ("soccer", "hockey"):
+        mx, lin = (9, 2.5) if dep == "soccer" else (12, 5.5)
         p_l = p_x = p_v = o15 = o25 = btts = p1_am = p2_am = 0.0
         marc, max_p = "1 - 0", -1.0
         for i in range(mx):
             for j in range(mx):
                 p = poisson(i, xg_l) * poisson(j, xg_v)
-                if p > max_p: max_p, marc = p, f"{i} - {j}"
+                if p > max_p:
+                    max_p, marc = p, f"{i} - {j}"
                 if i > j:
                     p_l += p
-                    if j > 0: p1_am += p
-                elif i == j: p_x += p
+                    if j > 0:
+                        p1_am += p
+                elif i == j:
+                    p_x += p
                 else:
                     p_v += p
-                    if i > 0: p2_am += p
-                if (i + j) > 1.5: o15 += p
-                if (i + j) > lin: o25 += p
-                if i > 0 and j > 0: btts += p
+                    if i > 0:
+                        p2_am += p
+                if (i + j) > 1.5:
+                    o15 += p
+                if (i + j) > lin:
+                    o25 += p
+                if i > 0 and j > 0:
+                    btts += p
         tot = p_l + p_x + p_v
         p1, px, p2 = round((p_l / tot) * 100, 1), round((p_x / tot) * 100, 1), round((p_v / tot) * 100, 1)
         ov15, ov25, bt = round(o15 * 100, 1), round(o25 * 100, 1), round(btts * 100, 1)
         am1, am2 = round(p1_am * 100, 1), round(p2_am * 100, 1)
-        ops = [(f"Gana {local} + Más 1.5 Goles", round(min(93.0, (p1 * ov15) / 100 + 6), 1)), (f"Gana {visit} + Más 1.5 Goles", round(min(93.0, (p2 * ov15) / 100 + 6), 1)), (f"Gana {local}", p1), (f"Gana {visit}", p2), ("Más de 1.5 Goles", ov15), ("Ambos Marcan + Más 1.5", round(min(bt, ov15), 1)), (f"Gana {local} y Ambos Marcan", am1), (f"Gana {visit} y Ambos Marcan", am2)]
+        ops = [
+            (f"Gana {local} + Más 1.5 Goles", round(min(93.0, (p1 * ov15) / 100 + 6), 1)),
+            (f"Gana {visit} + Más 1.5 Goles", round(min(93.0, (p2 * ov15) / 100 + 6), 1)),
+            (f"Gana {local}", p1),
+            (f"Gana {visit}", p2),
+            ("Más de 1.5 Goles", ov15),
+            ("Ambos Marcan + Más 1.5", round(min(bt, ov15), 1)),
+            (f"Gana {local} y Ambos Marcan", am1),
+            (f"Gana {visit} y Ambos Marcan", am2)
+        ]
         pick, conf = max([o for o in ops if o[1] >= 60.0] or ops, key=lambda x: x[1])
-        return {"tipo": deporte, "rec_local": rec_l, "rec_visitante": rec_v, "bajas_local": bl, "bajas_visitante": bv, "xg_local": xg_l, "xg_visitante": xg_v, "marcador_exacto": marc, "prob_1": p1, "prob_x": px, "prob_2": p2, "over_15": ov15, "linea_nombre": f"Más de {lin} Goles", "over_val": ov25, "extra_nombre": "Ambos Marcan", "extra_val": bt, "gana_btts_txt": f"1+AM: {am1}% | 2+AM: {am2}%", "pick_recomendado": pick, "confianza": conf}
+        return {
+            "tipo": dep, "rec_local": rec_l, "rec_visitante": rec_v,
+            "bajas_local": bl, "bajas_visitante": bv,
+            "xg_local": xg_l, "xg_visitante": xg_v, "marcador_exacto": marc,
+            "prob_1": p1, "prob_x": px, "prob_2": p2, "over_15": ov15,
+            "linea_nombre": f"Más de {lin} Goles", "over_val": ov25,
+            "extra_nombre": "Ambos Marcan", "extra_val": bt,
+            "gana_btts_txt": f"1+AM: {am1}% | 2+AM: {am2}%",
+            "pick_recomendado": pick, "confianza": conf
+        }
+
     diff = xg_l - xg_v
     p1 = round(100 / (1 + math.exp(-diff / 6.5)), 1)
     p2, tot_p = round(100 - p1, 1), round(xg_l + xg_v, 1)
     ov = max(25.0, min(78.0, round(50 + (tot_p - 225.5) * 1.8, 1)))
     pick, conf = max([(f"Gana {local}", p1), (f"Gana {visit}", p2), (f"Más de {round(tot_p - 3.5, 1)} Pts", ov)], key=lambda x: x[1])
-    return {"tipo": "basketball", "rec_local": rec_l, "rec_visitante": rec_v, "bajas_local": bl, "bajas_visitante": bv, "xg_local": xg_l, "xg_visitante": xg_v, "marcador_exacto": f"{round(xg_l)} - {round(xg_v)}", "prob_1": p1, "prob_x": 0.0, "prob_2": p2, "over_15": ov, "linea_nombre": f"Total Proyectado: {tot_p} pts", "over_val": ov, "extra_nombre": "Hándicap Est.", "extra_val": f"{'+' if diff < 0 else '-'}{abs(round(diff, 1))}", "gana_btts_txt": f"Proyección: {round(xg_l)}-{round(xg_v)}", "pick_recomendado": pick, "confianza": conf}
+    return {
+        "tipo": "basketball", "rec_local": rec_l, "rec_visitante": rec_v,
+        "bajas_local": bl, "bajas_visitante": bv,
+        "xg_local": xg_l, "xg_visitante": xg_v, "marcador_exacto": f"{round(xg_l)} - {round(xg_v)}",
+        "prob_1": p1, "prob_x": 0.0, "prob_2": p2, "over_15": ov,
+        "linea_nombre": f"Total Proyectado: {tot_p} pts", "over_val": ov,
+        "extra_nombre": "Hándicap Est.", "extra_val": f"{'+' if diff < 0 else '-'}{abs(round(diff, 1))}",
+        "gana_btts_txt": f"Proyección: {round(xg_l)}-{round(xg_v)}",
+        "pick_recomendado": pick, "confianza": conf
+    }
 
-def obtener_partidos():
+def ejecutar():
     res, vistos = [], set()
     dias = [(datetime.utcnow() + timedelta(days=d)).strftime("%Y%m%d") for d in range(4)]
-    for cfg in COMPETICIONES:
-        tabla = obtener_tabla(cfg["deporte"], cfg["slug"])
-        agregados = 0
+    for dep, slug, nombre in COMPETICIONES:
+        tabla = obtener_tabla(dep, slug)
+        ag = 0
         for dia in dias:
-            if agregados >= 10: break
-            url = f"{HOST_API}/apis/site/v2/sports/{cfg['deporte']}/{cfg['slug']}/scoreboard?dates={dia}"
+            if ag >= 10:
+                break
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=12) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
+                data = leer_json(f"{HOST}/apis/site/v2/sports/{dep}/{slug}/scoreboard?dates={dia}", 12)
                 for ev in (data.get("events") or []):
-                    if agregados >= 10: break
                     eid = str(ev.get("id", ""))
-                    if eid in vistos: continue
+                    if ag >= 10 or eid in vistos:
+                        continue
                     comps = ev.get("competitions", [{}])[0].get("competitors", [])
-                    if len(comps) < 2: continue
+                    if len(comps) < 2:
+                        continue
                     vistos.add(eid)
                     l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
                     v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
-                    loc, vis = l_obj.get("team", {}).get("displayName", "Local"), v_obj.get("team", {}).get("displayName", "Visita")
-                           bl, bv = obtener_bajas(cfg["deporte"], cfg["slug"], eid, l_obj.get("team", {}).get("id", ""), v_obj.get("team", {}).get("id", ""))
+                    loc = l_obj.get("team", {}).get("displayName", "Local")
+                    vis = v_obj.get("team", {}).get("displayName", "Visita")
+                    lid = l_obj.get("team", {}).get("id", "")
+                    vid = v_obj.get("team", {}).get("id", "")
+                    bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
                     f_raw = ev.get("date", "")
-                    res.append({"id": eid or f"{loc}-{vis}", "liga": cfg["nombre"], "fecha": f_raw[:10] if len(f_raw) >= 10 else dia, "hora": f_raw[11:16] if len(f_raw) >= 16 else "00:00", "local": loc, "visitante": vis, "stats": calcular(l_obj, v_obj, loc, vis, cfg["deporte"], bl, bv, tabla)})
-                    agregados += 1
+                    fecha = f_raw[:10] if len(f_raw) >= 10 else dia
+                    hora = f_raw[11:16] if len(f_raw) >= 16 else "00:00"
+                    st = calcular(l_obj, v_obj, loc, vis, dep, bl, bv, tabla)
+                    res.append({"id": eid or f"{loc}-{vis}", "liga": nombre, "fecha": fecha, "hora": hora, "local": loc, "visitante": vis, "stats": st})
+                    ag += 1
             except Exception as e:
-                print(f"Aviso {cfg['nombre']} ({dia}): {e}")
+                print(f"Aviso {nombre} ({dia}): {e}")
+
+    salida = {"actualizado": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "total_partidos": len(res), "partidos": res}
     with open("picks.json", "w", encoding="utf-8") as f:
-        json.dump({"actualizado": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "total_partidos": len(res), "partidos": res}, f, ensure_ascii=False, indent=2)
+        json.dump(salida, f, ensure_ascii=False, indent=2)
     print(f"Listo: {len(res)} partidos.")
 
-obtener_partidos()
-                    
+ejecutar()
