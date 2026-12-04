@@ -29,17 +29,21 @@ def obtener_tabla(deporte, slug):
             for ent in g.get("standings", {}).get("entries", []):
                 tid = str(ent.get("team", {}).get("id", ""))
                 sm = {st.get("name", ""): float(st.get("value", 0)) for st in ent.get("stats", [])}
-                if tid and sm.get("gamesPlayed", 0) > 0:
-                    tabla[tid] = {"pj": sm["gamesPlayed"], "gf": sm.get("pointsFor", 0), "ga": sm.get("pointsAgainst", 0)}
+                pj = sm.get("gamesPlayed", 0)
+                gf = sm.get("pointsFor", sm.get("goalsFor", 0))
+                ga = sm.get("pointsAgainst", sm.get("goalsAgainst", 0))
+                if tid and pj > 0:
+                    tabla[tid] = {"pj": pj, "gf": gf, "ga": ga}
     except Exception:
         pass
     return tabla
 
 def obtener_bajas(deporte, slug, eid, lid, vid):
-    url = f"{HOST_API}/apis/site/v2/sports/{deporte}/{slug}/summary?event={eid}"
     bl, bv = [], []
+    headers = {"User-Agent": "Mozilla/5.0"}
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        url = f"{HOST_API}/apis/site/v2/sports/{deporte}/{slug}/summary?event={eid}"
+        req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         for g in data.get("injuries", []):
@@ -49,6 +53,19 @@ def obtener_bajas(deporte, slug, eid, lid, vid):
             elif tid == str(vid): bv = lst[:5]
     except Exception:
         pass
+    for tid, dest in [(lid, "L"), (vid, "V")]:
+        if (dest == "L" and bl) or (dest == "V" and bv) or not tid:
+            continue
+        try:
+            url_t = f"{HOST_API}/apis/site/v2/sports/{deporte}/{slug}/teams/{tid}?enable=injuries"
+            req_t = urllib.request.Request(url_t, headers=headers)
+            with urllib.request.urlopen(req_t, timeout=8) as resp_t:
+                tdata = json.loads(resp_t.read().decode("utf-8"))
+            lst = [f"{i.get('athlete', {}).get('displayName', '')} ({i.get('status', '')})" for i in tdata.get("team", {}).get("injuries", []) if i.get("athlete", {}).get("displayName")]
+            if dest == "L": bl = lst[:5]
+            else: bv = lst[:5]
+        except Exception:
+            pass
     return bl, bv
 
 def calcular_fuerzas(l_obj, v_obj, tabla, deporte, bl, bv):
@@ -133,15 +150,4 @@ def obtener_partidos():
                     l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
                     v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
                     loc, vis = l_obj.get("team", {}).get("displayName", "Local"), v_obj.get("team", {}).get("displayName", "Visita")
-                    bl, bv = obtener_bajas(cfg["deporte"], cfg["slug"], eid, l_obj.get("team", {}).get("id", ""), v_obj.get("team", {}).get("id", ""))
-                    f_raw = ev.get("date", "")
-                    res.append({"id": eid or f"{loc}-{vis}", "liga": cfg["nombre"], "fecha": f_raw[:10] if len(f_raw) >= 10 else dia, "hora": f_raw[11:16] if len(f_raw) >= 16 else "00:00", "local": loc, "visitante": vis, "stats": calcular(l_obj, v_obj, loc, vis, cfg["deporte"], bl, bv, tabla)})
-                    agregados += 1
-            except Exception as e:
-                print(f"Aviso {cfg['nombre']} ({dia}): {e}")
-    with open("picks.json", "w", encoding="utf-8") as f:
-        json.dump({"actualizado": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "total_partidos": len(res), "partidos": res}, f, ensure_ascii=False, indent=2)
-    print(f"Listo: {len(res)} partidos.")
-
-obtener_partidos()
-                  
+        
