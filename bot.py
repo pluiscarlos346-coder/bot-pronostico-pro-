@@ -150,4 +150,15 @@ def obtener_partidos():
                     l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
                     v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
                     loc, vis = l_obj.get("team", {}).get("displayName", "Local"), v_obj.get("team", {}).get("displayName", "Visita")
-        
+                           bl, bv = obtener_bajas(cfg["deporte"], cfg["slug"], eid, l_obj.get("team", {}).get("id", ""), v_obj.get("team", {}).get("id", ""))
+                    f_raw = ev.get("date", "")
+                    res.append({"id": eid or f"{loc}-{vis}", "liga": cfg["nombre"], "fecha": f_raw[:10] if len(f_raw) >= 10 else dia, "hora": f_raw[11:16] if len(f_raw) >= 16 else "00:00", "local": loc, "visitante": vis, "stats": calcular(l_obj, v_obj, loc, vis, cfg["deporte"], bl, bv, tabla)})
+                    agregados += 1
+            except Exception as e:
+                print(f"Aviso {cfg['nombre']} ({dia}): {e}")
+    with open("picks.json", "w", encoding="utf-8") as f:
+        json.dump({"actualizado": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "total_partidos": len(res), "partidos": res}, f, ensure_ascii=False, indent=2)
+    print(f"Listo: {len(res)} partidos.")
+
+obtener_partidos()
+                    
