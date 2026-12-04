@@ -1,6 +1,4 @@
-import json
-import math
-import urllib.request
+import json, math, urllib.request
 from datetime import datetime, timedelta
 
 COMPETICIONES = [
@@ -15,21 +13,20 @@ COMPETICIONES = [
     {"deporte": "basketball", "slug": "nba", "nombre": "NBA (Baloncesto)"},
     {"deporte": "hockey", "slug": "nhl", "nombre": "NHL (Hockey)"}
 ]
-
 HOST_API = "https://" + chr(115)+chr(105)+chr(116)+chr(101)+"."+chr(97)+chr(112)+chr(105)+"."+chr(101)+chr(115)+chr(112)+chr(110)+"."+chr(99)+chr(111)+chr(109)
 
 def poisson(k, lamb):
     return (lamb ** k) * math.exp(-lamb) / math.factorial(k)
 
-def obtener_tabla_liga(deporte, slug):
+def obtener_tabla(deporte, slug):
     url = f"{HOST_API}/apis/v2/sports/{deporte}/{slug}/standings"
     tabla = {}
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=12) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-        for grupo in data.get("children", []):
-            for ent in grupo.get("standings", {}).get("entries", []):
+        for g in data.get("children", []):
+            for ent in g.get("standings", {}).get("entries", []):
                 tid = str(ent.get("team", {}).get("id", ""))
                 sm = {st.get("name", ""): float(st.get("value", 0)) for st in ent.get("stats", [])}
                 if tid and sm.get("gamesPlayed", 0) > 0:
@@ -59,7 +56,6 @@ def calcular_fuerzas(l_obj, v_obj, tabla, deporte, bl, bv):
     rec_l = (l_obj.get("records") or [{}])[0].get("summary", "Sin récord")
     rec_v = (v_obj.get("records") or [{}])[0].get("summary", "Sin récord")
     pen_l, pen_v = max(0.86, 1.0 - len(bl) * 0.03), max(0.86, 1.0 - len(bv) * 0.03)
-
     if lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3:
         tl, tv = tabla[lid], tabla[vid]
         avg = max(1.0, sum(x["gf"] / x["pj"] for x in tabla.values()) / len(tabla))
@@ -70,11 +66,9 @@ def calcular_fuerzas(l_obj, v_obj, tabla, deporte, bl, bv):
         if deporte == "hockey":
             return round(max(1.5, min(4.8, al * dv * avg * 1.06 * pen_l)), 2), round(max(1.3, min(4.5, av * dl * avg * 0.95 * pen_v)), 2), rec_l, rec_v
         return round(al * dv * avg * 1.02 * pen_l, 1), round(av * dl * avg * 0.98 * pen_v, 1), rec_l, rec_v
-
     def wr(r):
         p = [int(x) for x in r.split("-") if x.isdigit()]
         return (p[0] + (0.5 * p[1] if len(p) == 3 else 0)) / sum(p) if len(p) >= 2 and sum(p) > 0 else 0.5
-
     wrl, wrv = wr(rec_l), wr(rec_v)
     if deporte == "soccer":
         return round(max(0.45, (0.75 + wrl * 1.65) * (1.35 - wrv * 0.65) * 1.12 * pen_l), 2), round(max(0.35, (0.70 + wrv * 1.60) * (1.35 - wrl * 0.65) * 0.92 * pen_v), 2), rec_l, rec_v
@@ -120,7 +114,7 @@ def obtener_partidos():
     res, vistos = [], set()
     dias = [(datetime.utcnow() + timedelta(days=d)).strftime("%Y%m%d") for d in range(4)]
     for cfg in COMPETICIONES:
-        tabla = obtener_tabla_liga(cfg["deporte"], cfg["slug"])
+        tabla = obtener_tabla(cfg["deporte"], cfg["slug"])
         agregados = 0
         for dia in dias:
             if agregados >= 10: break
@@ -149,5 +143,5 @@ def obtener_partidos():
         json.dump({"actualizado": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "total_partidos": len(res), "partidos": res}, f, ensure_ascii=False, indent=2)
     print(f"Listo: {len(res)} partidos.")
 
-if __name__ == "__main__":
-            
+obtener_partidos()
+                  
