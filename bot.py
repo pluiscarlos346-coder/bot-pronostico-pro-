@@ -123,7 +123,7 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
     xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv)
     if dep in ("soccer", "hockey"):
         mx, lin = (9, 2.5) if dep == "soccer" else (12, 5.5)
-        p_l = p_x = p_v = o15 = o25 = btts = p1_am = p2_am = 0.0
+        p_l = p_x = p_v = o15 = o25 = o35 = btts = p1_am = p2_am = 0.0
         marc, max_p = "1 - 0", -1.0
         for i in range(mx):
             for j in range(mx):
@@ -144,11 +144,16 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
                     o15 += p
                 if (i + j) > lin:
                     o25 += p
+                if (i + j) > 3.5:
+                    o35 += p
                 if i > 0 and j > 0:
                     btts += p
         tot = p_l + p_x + p_v
         p1, px, p2 = round((p_l / tot) * 100, 1), round((p_x / tot) * 100, 1), round((p_v / tot) * 100, 1)
-        ov15, ov25, bt = round(o15 * 100, 1), round(o25 * 100, 1), round(btts * 100, 1)
+        ov15, ov25, ov35 = round(o15 * 100, 1), round(o25 * 100, 1), round(o35 * 100, 1)
+        u25 = round(100 - ov25, 1)
+        bt = round(btts * 100, 1)
+        bt_no = round(100 - bt, 1)
         am1, am2 = round(p1_am * 100, 1), round(p2_am * 100, 1)
         ops = [
             (f"Gana {local} + Más 1.5 Goles", round(min(93.0, (p1 * ov15) / 100 + 6), 1)),
@@ -156,18 +161,22 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
             (f"Gana {local}", p1),
             (f"Gana {visit}", p2),
             ("Más de 1.5 Goles", ov15),
-            ("Ambos Marcan + Más 1.5", round(min(bt, ov15), 1)),
+            (f"Más de {lin} Goles", ov25),
+            (f"Menos de {lin} Goles", u25),
+            ("Ambos Marcan (Sí)", bt),
+            ("Ambos Marcan (No)", bt_no),
             (f"Gana {local} y Ambos Marcan", am1),
             (f"Gana {visit} y Ambos Marcan", am2)
         ]
-        pick, conf = max([o for o in ops if o[1] >= 60.0] or ops, key=lambda x: x[1])
+        pick, conf = max([o for o in ops if o[1] >= 62.0] or ops, key=lambda x: x[1])
         return {
             "tipo": dep, "rec_local": rec_l, "rec_visitante": rec_v,
             "bajas_local": bl, "bajas_visitante": bv,
             "xg_local": xg_l, "xg_visitante": xg_v, "marcador_exacto": marc,
-            "prob_1": p1, "prob_x": px, "prob_2": p2, "over_15": ov15,
-            "linea_nombre": f"Más de {lin} Goles", "over_val": ov25,
-            "extra_nombre": "Ambos Marcan", "extra_val": bt,
+            "prob_1": p1, "prob_x": px, "prob_2": p2,
+            "over_15": ov15, "over_35": ov35, "under_25": u25,
+            "linea_nombre": f"Over / Under {lin}", "over_val": ov25,
+            "extra_nombre": "Ambos Marcan (Sí/No)", "extra_val": f"{bt}% / {bt_no}%",
             "gana_btts_txt": f"1+AM: {am1}% | 2+AM: {am2}%",
             "pick_recomendado": pick, "confianza": conf
         }
@@ -176,15 +185,17 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
     p1 = round(100 / (1 + math.exp(-diff / 6.5)), 1)
     p2, tot_p = round(100 - p1, 1), round(xg_l + xg_v, 1)
     ov = max(25.0, min(78.0, round(50 + (tot_p - 225.5) * 1.8, 1)))
-    pick, conf = max([(f"Gana {local}", p1), (f"Gana {visit}", p2), (f"Más de {round(tot_p - 3.5, 1)} Pts", ov)], key=lambda x: x[1])
+    un = round(100 - ov, 1)
+    pick, conf = max([(f"Gana {local}", p1), (f"Gana {visit}", p2), (f"Over {round(tot_p - 3.5, 1)} Pts", ov)], key=lambda x: x[1])
     return {
         "tipo": "basketball", "rec_local": rec_l, "rec_visitante": rec_v,
         "bajas_local": bl, "bajas_visitante": bv,
         "xg_local": xg_l, "xg_visitante": xg_v, "marcador_exacto": f"{round(xg_l)} - {round(xg_v)}",
-        "prob_1": p1, "prob_x": 0.0, "prob_2": p2, "over_15": ov,
+        "prob_1": p1, "prob_x": 0.0, "prob_2": p2,
+        "over_15": ov, "over_35": un, "under_25": un,
         "linea_nombre": f"Total Proyectado: {tot_p} pts", "over_val": ov,
-        "extra_nombre": "Hándicap Est.", "extra_val": f"{'+' if diff < 0 else '-'}{abs(round(diff, 1))}",
-        "gana_btts_txt": f"Proyección: {round(xg_l)}-{round(xg_v)}",
+        "extra_nombre": "Over / Under %", "extra_val": f"{ov}% / {un}%",
+        "gana_btts_txt": f"Hándicap: {'+' if diff < 0 else '-'}{abs(round(diff, 1))}",
         "pick_recomendado": pick, "confianza": conf
     }
 
@@ -195,13 +206,13 @@ def ejecutar():
         tabla = obtener_tabla(dep, slug)
         ag = 0
         for dia in dias:
-            if ag >= 10:
+            if ag >= 12:
                 break
             try:
                 data = leer_json(f"{HOST}/apis/site/v2/sports/{dep}/{slug}/scoreboard?dates={dia}", 12)
                 for ev in (data.get("events") or []):
                     eid = str(ev.get("id", ""))
-                    if ag >= 10 or eid in vistos:
+                    if ag >= 12 or eid in vistos:
                         continue
                     comps = ev.get("competitions", [{}])[0].get("competitors", [])
                     if len(comps) < 2:
@@ -210,22 +221,4 @@ def ejecutar():
                     l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
                     v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
                     loc = l_obj.get("team", {}).get("displayName", "Local")
-                    vis = v_obj.get("team", {}).get("displayName", "Visita")
-                    lid = l_obj.get("team", {}).get("id", "")
-                    vid = v_obj.get("team", {}).get("id", "")
-                    bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
-                    f_raw = ev.get("date", "")
-                    fecha = f_raw[:10] if len(f_raw) >= 10 else dia
-                    hora = f_raw[11:16] if len(f_raw) >= 16 else "00:00"
-                    st = calcular(l_obj, v_obj, loc, vis, dep, bl, bv, tabla)
-                    res.append({"id": eid or f"{loc}-{vis}", "liga": nombre, "fecha": fecha, "hora": hora, "local": loc, "visitante": vis, "stats": st})
-                    ag += 1
-            except Exception as e:
-                print(f"Aviso {nombre} ({dia}): {e}")
-
-    salida = {"actualizado": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), "total_partidos": len(res), "partidos": res}
-    with open("picks.json", "w", encoding="utf-8") as f:
-        json.dump(salida, f, ensure_ascii=False, indent=2)
-    print(f"Listo: {len(res)} partidos.")
-
-ejecutar()
+                
