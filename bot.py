@@ -16,7 +16,7 @@ COMPETICIONES = [
     ("hockey", "nhl", "NHL (Hockey)")
 ]
 
-HOST = "https://site.api.espn.com"
+HOST = "https://espn.com"
 HDR = {"User-Agent": "Mozilla/5.0"}
 
 def poisson(k, lamb):
@@ -266,40 +266,23 @@ def main():
 
     for dep, slug, liga_nom in COMPETICIONES:
         tabla = obtener_tabla(dep, slug)
-        url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/scoreboard?dates={f_ini}-{f_fin}&limit=100"
+def main():
+    ahora = datetime.now(timezone.utc)
+    f_ini = ahora.strftime("%Y%m%d")
+    f_fin = (ahora + timedelta(days=3)).strftime("%Y%m%d")
+    partidos = []
+
+    for dep, slug, liga_nom in COMPETICIONES:
+        url = f"https://espn.com{dep}/{slug}/scoreboard?dates={f_ini}-{f_fin}"
         try:
-            data = leer_json(url)
-            for ev in data.get("events", []):
-                est = ev.get("status", {}).get("type", {}).get("name", "")
-                if est == "STATUS_FINAL":
-                    continue
-                comp = (ev.get("competitions") or [{}])[0]
-                comps = comp.get("competitors", [])
-                if len(comps) < 2:
-                    continue
-                l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
-                v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
-                local = l_obj.get("team", {}).get("displayName", "Local")
-                visit = v_obj.get("team", {}).get("displayName", "Visitante")
-                eid = str(ev.get("id", ""))
-                lid = str(l_obj.get("team", {}).get("id", ""))
-                vid = str(v_obj.get("team", {}).get("id", ""))
-
-                bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
-                calc = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla)
-
-                item = {
-                    "id": eid,
-                    "liga": liga_nom,
-                    "fecha": ev.get("date", ""),
-                    "local": local,
-                    "visitante": visit
-                }
-                item.update(calc)
-                partidos.append(item)
+            res = requests.get(url, timeout=15).json()
+            for ev in res.get("events", []):
+                # Procesa cada partido usando la función que arma el diccionario (líneas 240-259)
+                dato = procesar_evento(ev, liga_nom) 
+                if dato:
+                    partidos.append(dato)
         except Exception as e:
-            print("ERROR:", liga_nom, e)
-            continue
+            print(f"Error en {liga_nom}: {e}")
 
     salida = {
         "actualizado": ahora.strftime("%Y-%m-%d %H:%M UTC"),
@@ -309,7 +292,6 @@ def main():
 
     with open("picks.json", "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, indent=2)
-    print("OK - Partidos guardados:", len(partidos))
 
 if __name__ == "__main__":
     main()
