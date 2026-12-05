@@ -87,8 +87,8 @@ def obtener_bajas(dep, slug, eid, lid, vid):
         except Exception:
             pass
     return bl, bv
-    def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv):
-        
+
+def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv):
     lid = str(l_obj.get("team", {}).get("id", ""))
     vid = str(v_obj.get("team", {}).get("id", ""))
     rec_l = (l_obj.get("records") or [{}])[0].get("summary", "Sin récord")
@@ -140,6 +140,7 @@ def obtener_bajas(dep, slug, eid, lid, vid):
     ptl = round((106.0 + wrl * 18.0) * pen_l, 1)
     ptv = round((103.5 + wrv * 18.0) * pen_v, 1)
     return ptl, ptv, rec_l, rec_v
+
 def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
     xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv)
     if dep in ("soccer", "hockey"):
@@ -169,7 +170,7 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
                     o35 += p
                 if i > 0 and j > 0:
                     btts += p
-            tot = p_l + p_x + p_v
+        tot = p_l + p_x + p_v
         p1 = round((p_l / tot) * 100, 1)
         px = round((p_x / tot) * 100, 1)
         p2 = round((p_v / tot) * 100, 1)
@@ -218,8 +219,9 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
             "gana_btts_txt": f"1+AM: {am1}% | 2+AM: {am2}%",
             "pick_recomendado": pick,
             "confianza": conf
-             }
-            diff = xg_l - xg_v
+        }
+
+    diff = xg_l - xg_v
     p1 = round(100 / (1 + math.exp(-diff / 6.5)), 1)
     p2 = round(100 - p1, 1)
     tot_p = round(xg_l + xg_v, 1)
@@ -254,8 +256,8 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
         "gana_btts_txt": f"Proyección: {tot_p} pts",
         "pick_recomendado": pick,
         "confianza": conf
-         }
-    
+    }
+
 def main():
     ahora = datetime.now(timezone.utc)
     f_ini = ahora.strftime("%Y%m%d")
@@ -311,3 +313,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+                    
