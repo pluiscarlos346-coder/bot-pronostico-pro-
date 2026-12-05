@@ -239,8 +239,11 @@ def main():
                 }
                 item.update(calc)
                 partidos.append(item)
-        except Exception:
-            continue
+                except Exception as e:
+                print("FALLO:", liga_nom, e)
+                continue
+    
+
 
     salida = {
         "actualizado": ahora.strftime("%Y-%m-%d %H:%M UTC"),
