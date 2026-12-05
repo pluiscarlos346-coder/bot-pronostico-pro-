@@ -17,6 +17,7 @@ COMPETICIONES = [
 ]
 
 HOST = "https://site.api.espn.com"
+
 HDR = {"User-Agent": "Mozilla/5.0"}
 
 def poisson(k, lamb):
@@ -247,46 +248,50 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
 
 def main():
     ahora = datetime.now(timezone.utc)
-    f_ini = ahora.strftime("%Y%m%d")
-    f_fin = (ahora + timedelta(days=3)).strftime("%Y%m%d")
+    fechas = [(ahora + timedelta(days=d)).strftime("%Y%m%d") for d in range(3)]
     partidos = []
+    vistos = set()
 
     for dep, slug, liga_nom in COMPETICIONES:
-        url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/scoreboard?dates={f_ini}-{f_fin}"
-        try:
-            data = leer_json(url, 12)
-            tabla = obtener_tabla(dep, slug)
-            for ev in data.get("events", []):
-                estado = ev.get("status", {}).get("type", {}).get("state", "")
-                if estado == "post":
-                    continue
-                comps = (ev.get("competitions") or [{}])[0].get("competitors", [])
-                if len(comps) < 2:
-                    continue
-                l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
-                v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
-                local = l_obj.get("team", {}).get("displayName", "Local")
-                visit = v_obj.get("team", {}).get("displayName", "Visita")
-                lid = l_obj.get("team", {}).get("id", "")
-                vid = v_obj.get("team", {}).get("id", "")
-                eid = str(ev.get("id", ""))
-                dt_raw = ev.get("date", "")
-                fecha = dt_raw[:10] if len(dt_raw) >= 10 else ""
-                hora = dt_raw[11:16] if len(dt_raw) >= 16 else ""
+        tabla = obtener_tabla(dep, slug)
+        for f_str in fechas:
+            url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/scoreboard?dates={f_str}"
+            try:
+                data = leer_json(url, 12)
+                for ev in data.get("events", []):
+                    eid = str(ev.get("id", ""))
+                    if not eid or eid in vistos:
+                        continue
+                    estado = ev.get("status", {}).get("type", {}).get("state", "")
+                    if estado == "post":
+                        continue
+                    comps = (ev.get("competitions") or [{}])[0].get("competitors", [])
+                    if len(comps) < 2:
+                        continue
+                    vistos.add(eid)
+                    l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
+                    v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
+                    local = l_obj.get("team", {}).get("displayName", "Local")
+                    visit = v_obj.get("team", {}).get("displayName", "Visita")
+                    lid = l_obj.get("team", {}).get("id", "")
+                    vid = v_obj.get("team", {}).get("id", "")
+                    dt_raw = ev.get("date", "")
+                    fecha = dt_raw[:10] if len(dt_raw) >= 10 else ""
+                    hora = dt_raw[11:16] if len(dt_raw) >= 16 else ""
 
-                bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
-                stats = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla)
-                partidos.append({
-                    "id": f"{slug}_{eid}",
-                    "liga": liga_nom,
-                    "fecha": fecha,
-                    "hora": hora,
-                    "local": local,
-                    "visitante": visit,
-                    "stats": stats
-                })
-        except Exception as e:
-            print(f"ERROR: {liga_nom} {e}")
+                    bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
+                    stats = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla)
+                    partidos.append({
+                        "id": f"{slug}_{eid}",
+                        "liga": liga_nom,
+                        "fecha": fecha,
+                        "hora": hora,
+                        "local": local,
+                        "visitante": visit,
+                        "stats": stats
+                    })
+            except Exception as e:
+                print(f"ERROR: {liga_nom} ({f_str}) {e}")
 
     salida = {
         "actualizado": ahora.strftime("%Y-%m-%d %H:%M UTC"),
@@ -300,3 +305,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
