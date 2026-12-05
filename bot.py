@@ -204,4 +204,51 @@ def main():
     f_ini = ahora.strftime("%Y%m%d")
     f_fin = (ahora + timedelta(days=4)).strftime("%Y%m%d")
     partidos = []
+    for dep, slug, liga_nom in COMPETICIONES:
+        tabla = obtener_tabla(dep, slug)
+        try:
+            url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/scoreboard?dates={f_ini}-{f_fin}&limit=100"
+            data = leer_json(url)
+            for ev in data.get("events", []):
+                est = ev.get("status", {}).get("type", {}).get("name", "")
+                if est == "STATUS_FINAL":
+                    continue
+                comp = (ev.get("competitions") or [{}])[0]
+                comps = comp.get("competitors", [])
+                if len(comps) < 2:
+                    continue
+                l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
+                v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
+                local = l_obj.get("team", {}).get("displayName", "Local")
+                visit = v_obj.get("team", {}).get("displayName", "Visitante")
+                eid = str(ev.get("id", ""))
+                lid = str(l_obj.get("team", {}).get("id", ""))
+                vid = str(v_obj.get("team", {}).get("id", ""))
 
+                bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
+                calc = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla)
+
+                item = {
+                    "id": eid,
+                    "liga": liga_nom,
+                    "fecha": ev.get("date", ""),
+                    "local": local,
+                    "visitante": visit
+                }
+                item.update(calc)
+                partidos.append(item)
+        except Exception:
+            continue
+
+    salida = {
+        "actualizado": ahora.strftime("%Y-%m-%d %H:%M UTC"),
+        "total": len(partidos),
+        "partidos": partidos
+    }
+
+    with open("picks.json", "w", encoding="utf-8") as f:
+        json.dump(salida, f, ensure_ascii=False, indent=2)
+
+if __name__ == "__main__":
+    main()
+                
