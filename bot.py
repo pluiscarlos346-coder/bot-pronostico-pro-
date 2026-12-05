@@ -16,7 +16,7 @@ COMPETICIONES = [
     ("hockey", "nhl", "NHL (Hockey)")
 ]
 
-HOST = "https://espn.com"
+HOST = "https://site.api.espn.com"
 HDR = {"User-Agent": "Mozilla/5.0"}
 
 def poisson(k, lamb):
@@ -210,30 +210,24 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
             "prob_x": px,
             "prob_2": p2,
             "over_15": ov15,
-            "over_35": ov35,
+            "over_25": ov25,
             "under_25": u25,
-            "linea_nombre": f"Over / Under {lin}",
-            "over_val": ov25,
-            "extra_nombre": "Ambos Marcan (Sí/No)",
-            "extra_val": f"{bt}% / {bt_no}%",
-            "gana_btts_txt": f"1+AM: {am1}% | 2+AM: {am2}%",
+            "over_35": ov35,
+            "btts_si": bt,
+            "btts_no": bt_no,
+            "am1": am1,
+            "am2": am2,
+            "linea_goles": lin,
             "pick_recomendado": pick,
             "confianza": conf
         }
 
     diff = xg_l - xg_v
-    p1 = round(100 / (1 + math.exp(-diff / 6.5)), 1)
-    p2 = round(100 - p1, 1)
-    tot_p = round(xg_l + xg_v, 1)
-    ov = max(25.0, min(78.0, round(50 + (tot_p - 225.5) * 1.8, 1)))
-    un = round(100 - ov, 1)
-    lin_pts = round(tot_p - 3.5, 1)
-    ops_bk = [
-        (f"Gana {local}", p1),
-        (f"Gana {visit}", p2),
-        (f"Over {lin_pts} Pts", ov)
-    ]
-    pick, conf = max(ops_bk, key=lambda x: x[1])
+    p1 = round(max(12.0, min(88.0, 100 / (1 + math.exp(-diff / 7.5)))), 1)
+    p2 = round(100.0 - p1, 1)
+    total_pts = round(xg_l + xg_v, 1)
+    marc = f"{int(round(xg_l))} - {int(round(xg_v))}"
+    pick, conf = (f"Gana {local}", p1) if p1 >= p2 else (f"Gana {visit}", p2)
     return {
         "tipo": dep,
         "rec_local": rec_l,
@@ -242,18 +236,11 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
         "bajas_visitante": bv,
         "xg_local": xg_l,
         "xg_visitante": xg_v,
-        "marcador_exacto": f"{int(round(xg_l))} - {int(round(xg_v))}",
+        "marcador_exacto": marc,
         "prob_1": p1,
         "prob_x": 0.0,
         "prob_2": p2,
-        "over_15": ov,
-        "over_35": ov,
-        "under_25": un,
-        "linea_nombre": f"Total Puntos ({lin_pts})",
-        "over_val": ov,
-        "extra_nombre": "Hándicap Est.",
-        "extra_val": f"{local} {-round(diff, 1):+g}",
-        "gana_btts_txt": f"Proyección: {tot_p} pts",
+        "total_pts": total_pts,
         "pick_recomendado": pick,
         "confianza": conf
     }
@@ -261,38 +248,55 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
 def main():
     ahora = datetime.now(timezone.utc)
     f_ini = ahora.strftime("%Y%m%d")
-    f_fin = (ahora + timedelta(days=4)).strftime("%Y%m%d")
-    partidos = []
-
-    for dep, slug, liga_nom in COMPETICIONES:
-        tabla = obtener_tabla(dep, slug)
-def main():
-    ahora = datetime.now(timezone.utc)
-    f_ini = ahora.strftime("%Y%m%d")
     f_fin = (ahora + timedelta(days=3)).strftime("%Y%m%d")
     partidos = []
 
     for dep, slug, liga_nom in COMPETICIONES:
-        url = f"https://espn.com{dep}/{slug}/scoreboard?dates={f_ini}-{f_fin}"
+        url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/scoreboard?dates={f_ini}-{f_fin}"
         try:
-            res = requests.get(url, timeout=15).json()
-            for ev in res.get("events", []):
-                # Procesa cada partido usando la función que arma el diccionario (líneas 240-259)
-                dato = procesar_evento(ev, liga_nom) 
-                if dato:
-                    partidos.append(dato)
+            data = leer_json(url, 12)
+            tabla = obtener_tabla(dep, slug)
+            for ev in data.get("events", []):
+                estado = ev.get("status", {}).get("type", {}).get("state", "")
+                if estado == "post":
+                    continue
+                comps = (ev.get("competitions") or [{}])[0].get("competitors", [])
+                if len(comps) < 2:
+                    continue
+                l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
+                v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
+                local = l_obj.get("team", {}).get("displayName", "Local")
+                visit = v_obj.get("team", {}).get("displayName", "Visita")
+                lid = l_obj.get("team", {}).get("id", "")
+                vid = v_obj.get("team", {}).get("id", "")
+                eid = str(ev.get("id", ""))
+                dt_raw = ev.get("date", "")
+                fecha = dt_raw[:10] if len(dt_raw) >= 10 else ""
+                hora = dt_raw[11:16] if len(dt_raw) >= 16 else ""
+
+                bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
+                stats = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla)
+                partidos.append({
+                    "id": f"{slug}_{eid}",
+                    "liga": liga_nom,
+                    "fecha": fecha,
+                    "hora": hora,
+                    "local": local,
+                    "visitante": visit,
+                    "stats": stats
+                })
         except Exception as e:
-            print(f"Error en {liga_nom}: {e}")
+            print(f"ERROR: {liga_nom} {e}")
 
     salida = {
         "actualizado": ahora.strftime("%Y-%m-%d %H:%M UTC"),
-        "total": len(partidos),
+        "total_partidos": len(partidos),
         "partidos": partidos
     }
 
     with open("picks.json", "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, indent=2)
+    print(f"OK - Partidos guardados: {len(partidos)}")
 
 if __name__ == "__main__":
     main()
-                    
