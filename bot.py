@@ -16,7 +16,8 @@ COMPETICIONES = [
     ("hockey", "nhl", "NHL (Hockey)")
 ]
 
-HOST = "https://site.api." + "espn." + "com"
+HOST = "https://espn.com"
+
 HDR = {"User-Agent": "Mozilla/5.0"}
 
 def poisson(k, lamb):
