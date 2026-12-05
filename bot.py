@@ -87,7 +87,7 @@ def obtener_bajas(dep, slug, eid, lid, vid):
         except Exception:
             pass
     return bl, bv
-       def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv):
+    defcalcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv):
     lid = str(l_obj.get("team", {}).get("id", ""))
     vid = str(v_obj.get("team", {}).get("id", ""))
     rec_l = (l_obj.get("records") or [{}])[0].get("summary", "Sin récord")
