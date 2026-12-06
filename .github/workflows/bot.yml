@@ -2,7 +2,7 @@ name: Ejecutar Bot Pronosticos
 
 on:
   schedule:
-    - cron: '0 12 * * *'
+    - cron: '0 */4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,8 @@ jobs:
       - name: Guardar picks en el repositorio
         run: |
           git config user.name "Bot Pronosticos"
-          git config user.email "bot@://github.com"
+          git config user.email "bot@https://github.com"
           git add picks.json
           git commit -m "Actualizacion automatica de picks" || exit 0
           git push
+          
