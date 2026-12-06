@@ -16,8 +16,7 @@ COMPETICIONES = [
     ("hockey", "nhl", "NHL (Hockey)")
 ]
 
-HOST = "https://site.api.espn.com"
-
+HOST = "https://espn.com"
 HDR = {"User-Agent": "Mozilla/5.0"}
 
 def poisson(k, lamb):
@@ -145,7 +144,7 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv):
 def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
     xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv)
     if dep in ("soccer", "hockey"):
-        mx, lin = (9, 2.5) if dep == "soccer" else (12, 5.5)
+        mx, lin, lin_seg = (9, 2.5, 1.5) if dep == "soccer" else (12, 5.5, 4.5)
         p_l = p_x = p_v = o15 = o25 = o35 = btts = p1_am = p2_am = 0.0
         marc, max_p = "1 - 0", -1.0
         for i in range(mx):
@@ -163,11 +162,11 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
                     p_v += p
                     if i > 0:
                         p2_am += p
-                if (i + j) > 1.5:
+                if (i + j) > lin_seg:
                     o15 += p
                 if (i + j) > lin:
                     o25 += p
-                if (i + j) > 3.5:
+                if (i + j) > (lin + 1.0):
                     o35 += p
                 if i > 0 and j > 0:
                     btts += p
@@ -184,11 +183,11 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
         am1 = round(p1_am * 100, 1)
         am2 = round(p2_am * 100, 1)
         ops = [
-            (f"Gana {local} + Más 1.5 Goles", round(min(93.0, (p1 * ov15) / 100 + 6), 1)),
-            (f"Gana {visit} + Más 1.5 Goles", round(min(93.0, (p2 * ov15) / 100 + 6), 1)),
+            (f"Gana {local} + Más {lin_seg} Goles", round(min(93.0, (p1 * ov15) / 100 + 6), 1)),
+            (f"Gana {visit} + Más {lin_seg} Goles", round(min(93.0, (p2 * ov15) / 100 + 6), 1)),
             (f"Gana {local}", p1),
             (f"Gana {visit}", p2),
-            ("Más de 1.5 Goles", ov15),
+            (f"Más de {lin_seg} Goles", ov15),
             (f"Más de {lin} Goles", ov25),
             (f"Menos de {lin} Goles", u25),
             ("Ambos Marcan (Sí)", bt),
@@ -218,6 +217,7 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
             "btts_no": bt_no,
             "am1": am1,
             "am2": am2,
+            "linea_seg": lin_seg,
             "linea_goles": lin,
             "pick_recomendado": pick,
             "confianza": conf
@@ -227,8 +227,19 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
     p1 = round(max(12.0, min(88.0, 100 / (1 + math.exp(-diff / 7.5)))), 1)
     p2 = round(100.0 - p1, 1)
     total_pts = round(xg_l + xg_v, 1)
+    lin_over = math.floor(total_pts - 8.5) + 0.5
+    lin_under = math.ceil(total_pts + 8.5) - 0.5
+    prob_over = round(50 * (1 + math.erf((total_pts - lin_over) / (13.0 * math.sqrt(2)))), 1)
+    prob_under = round(50 * (1 + math.erf((lin_under - total_pts) / (13.0 * math.sqrt(2)))), 1)
     marc = f"{int(round(xg_l))} - {int(round(xg_v))}"
-    pick, conf = (f"Gana {local}", p1) if p1 >= p2 else (f"Gana {visit}", p2)
+
+    ops_nba = [
+        (f"Gana {local}", p1),
+        (f"Gana {visit}", p2),
+        (f"Más de {lin_over} Puntos", prob_over),
+        (f"Menos de {lin_under} Puntos", prob_under)
+    ]
+    pick, conf = max(ops_nba, key=lambda x: x[1])
     return {
         "tipo": dep,
         "rec_local": rec_l,
@@ -242,6 +253,10 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
         "prob_x": 0.0,
         "prob_2": p2,
         "total_pts": total_pts,
+        "lin_over": lin_over,
+        "prob_over": prob_over,
+        "lin_under": lin_under,
+        "prob_under": prob_under,
         "pick_recomendado": pick,
         "confianza": conf
     }
@@ -305,4 +320,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
+
