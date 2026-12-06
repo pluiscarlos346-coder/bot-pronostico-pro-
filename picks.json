@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-06 00:19 UTC",
+  "actualizado": "2026-12-06 00:56 UTC",
   "total_partidos": 61,
   "partidos": [
     {
@@ -972,8 +972,8 @@
         "rec_local": "5-18",
         "rec_visitante": "5-18",
         "bajas_local": [
-          "Josh Green (Out)",
           "Svi Mykhailiuk (Out)",
+          "Josh Green (Out)",
           "Lauri Markkanen (Out)",
           "Jaren Jackson Jr. (Out)"
         ],
@@ -1417,8 +1417,8 @@
         "am2": 26.4,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 90.3
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 73.8
       }
     },
     {
@@ -1455,8 +1455,8 @@
         "am2": 38.0,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 88.5
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 66.7
       }
     },
     {
@@ -1495,8 +1495,8 @@
         "am2": 38.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 85.5
+        "pick_recomendado": "Menos de 6.5 Goles (Under)",
+        "confianza": 73.1
       }
     },
     {
@@ -1539,8 +1539,8 @@
         "am2": 53.0,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 86.0
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 67.5
       }
     },
     {
@@ -1578,8 +1578,8 @@
         "am2": 29.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 94.2
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 84.7
       }
     },
     {
@@ -1621,8 +1621,8 @@
         "am2": 34.6,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 90.8
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 73.1
       }
     },
     {
@@ -1665,8 +1665,8 @@
         "am2": 43.9,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 86.9
+        "pick_recomendado": "Menos de 6.5 Goles (Under)",
+        "confianza": 68.6
       }
     },
     {
@@ -1704,8 +1704,8 @@
         "am2": 24.3,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 84.2
+        "pick_recomendado": "Menos de 6.5 Goles (Under)",
+        "confianza": 74.3
       }
     },
     {
@@ -1749,8 +1749,8 @@
         "am2": 39.0,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 85.9
+        "pick_recomendado": "Menos de 6.5 Goles (Under)",
+        "confianza": 72.2
       }
     },
     {
@@ -1792,8 +1792,8 @@
         "am2": 60.2,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 92.5
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 84.5
       }
     },
     {
@@ -1833,8 +1833,8 @@
         "am2": 41.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 86.8
+        "pick_recomendado": "Menos de 6.5 Goles (Under)",
+        "confianza": 69.7
       }
     },
     {
@@ -1870,8 +1870,8 @@
         "am2": 30.6,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 94.1
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 84.0
       }
     },
     {
@@ -1908,8 +1908,8 @@
         "am2": 37.5,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 89.1
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 68.1
       }
     },
     {
@@ -1950,8 +1950,8 @@
         "am2": 11.7,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 78.2
+        "pick_recomendado": "Menos de 6.5 Goles (Under)",
+        "confianza": 73.9
       }
     },
     {
@@ -1991,8 +1991,8 @@
         "am2": 23.3,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 86.2
+        "pick_recomendado": "Menos de 6.5 Goles (Under)",
+        "confianza": 68.6
       }
     },
     {
@@ -2034,8 +2034,8 @@
         "am2": 23.9,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 87.7
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 67.7
       }
     },
     {
@@ -2078,8 +2078,8 @@
         "am2": 45.5,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 89.4
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 70.7
       }
     },
     {
@@ -2115,8 +2115,8 @@
         "am2": 49.9,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 84.9
+        "pick_recomendado": "Menos de 6.5 Goles (Under)",
+        "confianza": 69.4
       }
     },
     {
@@ -2131,6 +2131,7 @@
         "rec_local": "20-5-6",
         "rec_visitante": "20-7-4",
         "bajas_local": [
+          "Yakov Trenin (Out)",
           "Olli Maatta (Injured Reserve)",
           "Danila Yurov (Injured Reserve)"
         ],
@@ -2141,24 +2142,24 @@
           "Frederik Andersen (Injured Reserve)",
           "Mattias Janmark (Injured Reserve)"
         ],
-        "xg_local": 3.39,
+        "xg_local": 3.28,
         "xg_visitante": 2.35,
         "marcador_exacto": "3 - 2",
-        "prob_1": 58.7,
-        "prob_x": 15.7,
-        "prob_2": 25.7,
-        "over_15": 67.8,
-        "over_25": 51.1,
-        "under_25": 48.9,
-        "over_35": 35.2,
-        "btts_si": 87.4,
-        "btts_no": 12.6,
-        "am1": 49.4,
-        "am2": 22.6,
+        "prob_1": 56.9,
+        "prob_x": 16.1,
+        "prob_2": 27.0,
+        "over_15": 66.2,
+        "over_25": 49.3,
+        "under_25": 50.7,
+        "over_35": 33.4,
+        "btts_si": 87.0,
+        "btts_no": 13.0,
+        "am1": 47.7,
+        "am2": 23.6,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 87.4
+        "pick_recomendado": "Menos de 6.5 Goles (Under)",
+        "confianza": 66.6
       }
     },
     {
@@ -2199,8 +2200,8 @@
         "am2": 43.3,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 90.8
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 73.6
       }
     }
   ]
