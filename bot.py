@@ -273,6 +273,9 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
         "confianza": conf
     }
 
+def main():
+    ahora = datetime.now(timezone.utc)
+    fechas = [(ahora + timedelta(days=d)).strftime("%Y%m%d") for d in range(3)]
     partidos = []
     vistos = set()
 
@@ -329,4 +332,4 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
 
 if __name__ == "__main__":
     main()
-
+                                     
