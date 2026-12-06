@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-06 04:57 UTC",
+  "actualizado": "2026-12-06 08:44 UTC",
   "total_partidos": 61,
   "partidos": [
     {
@@ -1321,8 +1321,8 @@
     {
       "id": "nba_401937079",
       "liga": "NBA (Baloncesto)",
-      "fecha": "2026-12-08",
-      "hora": "05:00",
+      "fecha": "2026-12-09",
+      "hora": "00:00",
       "local": "Atlanta Hawks",
       "visitante": "Boston Celtics",
       "stats": {
@@ -1355,32 +1355,38 @@
     {
       "id": "nba_401937080",
       "liga": "NBA (Baloncesto)",
-      "fecha": "2026-12-08",
-      "hora": "05:00",
-      "local": "TBD",
+      "fecha": "2026-12-09",
+      "hora": "02:30",
+      "local": "Memphis Grizzlies",
       "visitante": "San Antonio Spurs",
       "stats": {
         "tipo": "basketball",
-        "rec_local": "Sin récord",
+        "rec_local": "16-8",
         "rec_visitante": "19-5",
-        "bajas_local": [],
+        "bajas_local": [
+          "Scotty Pippen Jr. (Out)",
+          "Cameron Boozer (Out)",
+          "Jerami Grant (Out)",
+          "GG Jackson (Out)",
+          "Richie Saunders (Out)"
+        ],
         "bajas_visitante": [
           "Tobias Harris (Out)",
           "Jayden Quaintance (Out)"
         ],
-        "xg_local": 115.0,
+        "xg_local": 101.5,
         "xg_visitante": 110.7,
-        "marcador_exacto": "115 - 111",
-        "prob_1": 64.0,
+        "marcador_exacto": "102 - 111",
+        "prob_1": 22.7,
         "prob_x": 0.0,
-        "prob_2": 36.0,
-        "total_pts": 225.7,
-        "lin_over": 217.5,
-        "prob_over": 73.6,
-        "lin_under": 234.5,
-        "prob_under": 75.1,
-        "pick_recomendado": "Gana TBD",
-        "confianza": 64.0
+        "prob_2": 77.3,
+        "total_pts": 212.2,
+        "lin_over": 203.5,
+        "prob_over": 74.8,
+        "lin_under": 220.5,
+        "prob_under": 73.8,
+        "pick_recomendado": "Más de 212.5 Puntos (Over)",
+        "confianza": 52.5
       }
     },
     {
@@ -1610,24 +1616,24 @@
           "Tyson Kozak (Injured Reserve)",
           "Matt Grzelcyk (Injured Reserve)"
         ],
-        "xg_local": 3.17,
+        "xg_local": 3.16,
         "xg_visitante": 2.97,
         "marcador_exacto": "3 - 2",
-        "prob_1": 44.9,
+        "prob_1": 44.8,
         "prob_x": 16.4,
-        "prob_2": 38.6,
-        "over_15": 73.3,
-        "over_25": 57.6,
-        "under_25": 42.4,
-        "over_35": 41.6,
-        "btts_si": 90.9,
-        "btts_no": 9.1,
-        "am1": 40.0,
-        "am2": 34.7,
+        "prob_2": 38.8,
+        "over_15": 73.2,
+        "over_25": 57.5,
+        "under_25": 42.5,
+        "over_35": 41.4,
+        "btts_si": 90.8,
+        "btts_no": 9.2,
+        "am1": 39.9,
+        "am2": 34.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Menos de 6.5 Goles (Under)",
-        "confianza": 58.4
+        "confianza": 58.6
       }
     },
     {
@@ -1767,7 +1773,7 @@
       "visitante": "Washington Capitals",
       "stats": {
         "tipo": "hockey",
-        "rec_local": "6-23-2",
+        "rec_local": "6-24-2",
         "rec_visitante": "14-13-0",
         "bajas_local": [
           "Jake DeBrusk (Out)",
@@ -1781,24 +1787,24 @@
           "Jakob Chychrun (Injured Reserve)",
           "Jordan Kyrou (Injured Reserve)"
         ],
-        "xg_local": 2.79,
-        "xg_visitante": 4.45,
+        "xg_local": 2.77,
+        "xg_visitante": 4.47,
         "marcador_exacto": "2 - 4",
-        "prob_1": 20.8,
-        "prob_x": 12.7,
-        "prob_2": 66.5,
-        "over_15": 84.6,
+        "prob_1": 20.4,
+        "prob_x": 12.6,
+        "prob_2": 67.1,
+        "over_15": 84.5,
         "over_25": 72.7,
         "under_25": 27.3,
         "over_35": 58.3,
-        "btts_si": 92.6,
-        "btts_no": 7.4,
-        "am1": 19.7,
-        "am2": 60.3,
+        "btts_si": 92.4,
+        "btts_no": 7.6,
+        "am1": 19.3,
+        "am2": 60.7,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Gana Washington Capitals",
-        "confianza": 66.5
+        "confianza": 67.1
       }
     },
     {
@@ -1860,24 +1866,24 @@
         "bajas_visitante": [
           "A.J. Greer (Injured Reserve)"
         ],
-        "xg_local": 3.85,
+        "xg_local": 3.84,
         "xg_visitante": 3.13,
         "marcador_exacto": "3 - 3",
-        "prob_1": 53.1,
+        "prob_1": 52.9,
         "prob_x": 14.9,
-        "prob_2": 32.0,
+        "prob_2": 32.1,
         "over_15": 82.4,
-        "over_25": 69.6,
-        "under_25": 30.4,
-        "over_35": 54.7,
+        "over_25": 69.5,
+        "under_25": 30.5,
+        "over_35": 54.5,
         "btts_si": 93.5,
         "btts_no": 6.5,
-        "am1": 48.8,
-        "am2": 30.0,
+        "am1": 48.6,
+        "am2": 30.1,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Gana Ottawa Senators",
-        "confianza": 53.1
+        "confianza": 52.9
       }
     },
     {
@@ -2025,23 +2031,23 @@
           "Bowen Byram (Injured Reserve)"
         ],
         "xg_local": 3.33,
-        "xg_visitante": 2.41,
+        "xg_visitante": 2.4,
         "marcador_exacto": "3 - 2",
-        "prob_1": 56.7,
-        "prob_x": 16.0,
-        "prob_2": 27.4,
-        "over_15": 67.8,
-        "over_25": 51.2,
-        "under_25": 48.8,
-        "over_35": 35.2,
+        "prob_1": 56.9,
+        "prob_x": 15.9,
+        "prob_2": 27.2,
+        "over_15": 67.7,
+        "over_25": 51.0,
+        "under_25": 49.0,
+        "over_35": 35.0,
         "btts_si": 87.7,
         "btts_no": 12.3,
-        "am1": 48.0,
-        "am2": 24.1,
+        "am1": 48.1,
+        "am2": 23.9,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 4.5 Goles (Over)",
-        "confianza": 67.8
+        "confianza": 67.7
       }
     },
     {
