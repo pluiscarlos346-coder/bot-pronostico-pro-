@@ -182,19 +182,31 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
         bt_no = round(100 - bt, 1)
         am1 = round(p1_am * 100, 1)
         am2 = round(p2_am * 100, 1)
-        ops = [
-            (f"Gana {local} + Más {lin_seg} Goles", round(min(93.0, (p1 * ov15) / 100 + 6), 1)),
-            (f"Gana {visit} + Más {lin_seg} Goles", round(min(93.0, (p2 * ov15) / 100 + 6), 1)),
-            (f"Gana {local}", p1),
-            (f"Gana {visit}", p2),
-            (f"Más de {lin_seg} Goles", ov15),
-            (f"Más de {lin} Goles", ov25),
-            (f"Menos de {lin} Goles", u25),
-            ("Ambos Marcan (Sí)", bt),
-            ("Ambos Marcan (No)", bt_no),
-            (f"Gana {local} y Ambos Marcan", am1),
-            (f"Gana {visit} y Ambos Marcan", am2)
-        ]
+
+        if dep == "soccer":
+            ops = [
+                (f"Gana {local} + Más {lin_seg} Goles", round(min(93.0, (p1 * ov15) / 100 + 6), 1)),
+                (f"Gana {visit} + Más {lin_seg} Goles", round(min(93.0, (p2 * ov15) / 100 + 6), 1)),
+                (f"Gana {local}", p1),
+                (f"Gana {visit}", p2),
+                (f"Más de {lin_seg} Goles", ov15),
+                (f"Más de {lin} Goles", ov25),
+                (f"Menos de {lin} Goles", u25),
+                ("Ambos Marcan (Sí)", bt),
+                ("Ambos Marcan (No)", bt_no),
+                (f"Gana {local} y Ambos Marcan", am1),
+                (f"Gana {visit} y Ambos Marcan", am2)
+            ]
+        else:
+            ops = [
+                (f"Más de {lin_seg} Goles (Over)", ov15),
+                (f"Más de {lin} Goles (Over)", ov25),
+                (f"Menos de {lin} Goles (Under)", u25),
+                (f"Menos de {lin + 1.0} Goles (Under)", round(100 - ov35, 1)),
+                (f"Gana {local}", p1),
+                (f"Gana {visit}", p2)
+            ]
+
         filtradas = [o for o in ops if o[1] >= 62.0] or ops
         pick, conf = max(filtradas, key=lambda x: x[1])
         return {
@@ -261,9 +273,6 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
         "confianza": conf
     }
 
-def main():
-    ahora = datetime.now(timezone.utc)
-    fechas = [(ahora + timedelta(days=d)).strftime("%Y%m%d") for d in range(3)]
     partidos = []
     vistos = set()
 
