@@ -207,7 +207,8 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
                 (f"Gana {visit}", p2)
             ]
 
-        filtradas = [o for o in ops if o[1] >= 62.0] or ops
+        rango_ideal = [o for o in ops if 48.0 <= o[1] <= 68.5]
+        filtradas = rango_ideal or [o for o in ops if o[1] >= 48.0] or ops
         pick, conf = max(filtradas, key=lambda x: x[1])
         return {
             "tipo": dep,
@@ -243,15 +244,19 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla):
     lin_under = math.ceil(total_pts + 8.5) - 0.5
     prob_over = round(50 * (1 + math.erf((total_pts - lin_over) / (13.0 * math.sqrt(2)))), 1)
     prob_under = round(50 * (1 + math.erf((lin_under - total_pts) / (13.0 * math.sqrt(2)))), 1)
+    lin_central = round(total_pts * 2) / 2
+    lin_central = lin_central if lin_central % 1 == 0.5 else lin_central + 0.5
     marc = f"{int(round(xg_l))} - {int(round(xg_v))}"
 
     ops_nba = [
         (f"Gana {local}", p1),
         (f"Gana {visit}", p2),
+        (f"Más de {lin_central} Puntos (Over)", 52.5),
         (f"Más de {lin_over} Puntos", prob_over),
         (f"Menos de {lin_under} Puntos", prob_under)
     ]
-    pick, conf = max(ops_nba, key=lambda x: x[1])
+    rango_nba = [o for o in ops_nba if 50.0 <= o[1] <= 68.5]
+    pick, conf = max(rango_nba or ops_nba, key=lambda x: x[1])
     return {
         "tipo": dep,
         "rec_local": rec_l,
@@ -332,4 +337,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-                                     
+        
