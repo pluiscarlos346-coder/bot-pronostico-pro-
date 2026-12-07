@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-07 16:57 UTC",
-  "total_partidos": 45,
+  "actualizado": "2026-12-07 20:50 UTC",
+  "total_partidos": 44,
   "partidos": [
     {
       "id": "esp.1_401882778",
@@ -66,39 +66,6 @@
         "linea_goles": 2.5,
         "pick_recomendado": "Ambos Marcan (Sí)",
         "confianza": 55.2
-      }
-    },
-    {
-      "id": "ita.1_401875011",
-      "liga": "Serie A (Italia)",
-      "fecha": "2026-12-07",
-      "hora": "17:30",
-      "local": "Venezia",
-      "visitante": "Sassuolo",
-      "stats": {
-        "tipo": "soccer",
-        "rec_local": "2-1-10 | Casa GF:0.71 GA:1.57 • Ú5:P-P-P-P-P",
-        "rec_visitante": "2-3-8 | Vis GF:1.0 GA:2.5 • Ú5:P-G-E-G-P",
-        "bajas_local": [],
-        "bajas_visitante": [],
-        "xg_local": 1.05,
-        "xg_visitante": 1.26,
-        "marcador_exacto": "1 - 1",
-        "prob_1": 30.8,
-        "prob_x": 28.1,
-        "prob_2": 41.1,
-        "over_15": 67.1,
-        "over_25": 40.7,
-        "under_25": 59.3,
-        "over_35": 20.3,
-        "btts_si": 46.6,
-        "btts_no": 53.4,
-        "am1": 12.3,
-        "am2": 16.1,
-        "linea_seg": 1.5,
-        "linea_goles": 2.5,
-        "pick_recomendado": "Más de 1.5 Goles",
-        "confianza": 67.1
       }
     },
     {
@@ -814,22 +781,21 @@
           "Caleb Wilson (Out)"
         ],
         "bajas_visitante": [
-          "Egor Demin (Day-To-Day)",
           "Moritz Wagner (Out)",
           "Nolan Traore (Out)"
         ],
         "xg_local": 114.1,
-        "xg_visitante": 102.0,
-        "marcador_exacto": "114 - 102",
-        "prob_1": 83.4,
+        "xg_visitante": 105.4,
+        "marcador_exacto": "114 - 105",
+        "prob_1": 76.1,
         "prob_x": 0.0,
-        "prob_2": 16.6,
-        "total_pts": 216.1,
-        "lin_over": 207.5,
-        "prob_over": 74.6,
-        "lin_under": 224.5,
-        "prob_under": 74.1,
-        "pick_recomendado": "Más de 216.5 Puntos (Over)",
+        "prob_2": 23.9,
+        "total_pts": 219.5,
+        "lin_over": 211.5,
+        "prob_over": 73.1,
+        "lin_under": 227.5,
+        "prob_under": 73.1,
+        "pick_recomendado": "Más de 219.5 Puntos (Over)",
         "confianza": 52.5
       }
     },
@@ -845,8 +811,8 @@
         "rec_local": "7-16 • Ú5:P-G-P-G-P",
         "rec_visitante": "11-10 • Ú5:G-G-P-G-P",
         "bajas_local": [
-          "Bennedict Mathurin (Day-To-Day)",
-          "Karlo Matkovic (Day-To-Day)",
+          "Karlo Matkovic (Out)",
+          "Bennedict Mathurin (Out)",
           "Julian Reese (Day-To-Day)"
         ],
         "bajas_visitante": [
@@ -961,7 +927,7 @@
           "Alexander Romanov (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Fedor Svechkov (Day-To-Day)",
+          "Fedor Svechkov (Out)",
           "Mackenzie Blackwood (Out)",
           "Zachary L'Heureux (Injured Reserve)",
           "Nathan MacKinnon (Injured Reserve)",
@@ -1038,11 +1004,11 @@
         "rec_local": "15-12-2 • Ú5:P-G-P-G-P",
         "rec_visitante": "22-8-0 • Ú5:G-G-G-G-G",
         "bajas_local": [
-          "Adam Fox (Day-To-Day)",
           "Pavel Dorofeyev (Injured Reserve)",
           "Gabe Perreault (Injured Reserve)",
           "Oliver Bjorkstrand (Injured Reserve)",
-          "Alberts Smits (Injured Reserve)"
+          "Alberts Smits (Injured Reserve)",
+          "Joe Veleno (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Brett Pesce (Out)",
@@ -1083,14 +1049,13 @@
         "rec_local": "6-24-2 • Ú5:P-P-P-P-P",
         "rec_visitante": "14-13-0 • Ú5:P-G-G-P-G",
         "bajas_local": [
-          "Zeev Buium (Injured Reserve)",
-          "Jake DeBrusk (Day-To-Day)",
-          "Filip Chytil (Injured Reserve)",
           "Elias Pettersson (Injured Reserve)",
-          "Brendan Gallagher (Injured Reserve)"
+          "Jake DeBrusk (Out)",
+          "Brendan Gallagher (Injured Reserve)",
+          "Zeev Buium (Injured Reserve)",
+          "Filip Chytil (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Rasmus Sandin (Injured Reserve)",
           "Jakob Chychrun (Injured Reserve)",
           "Jordan Kyrou (Injured Reserve)"
         ],
@@ -1248,11 +1213,11 @@
           "Andrei Svechnikov (Day-To-Day)"
         ],
         "bajas_visitante": [
-          "Adam Fox (Day-To-Day)",
           "Pavel Dorofeyev (Injured Reserve)",
           "Gabe Perreault (Injured Reserve)",
           "Oliver Bjorkstrand (Injured Reserve)",
-          "Alberts Smits (Injured Reserve)"
+          "Alberts Smits (Injured Reserve)",
+          "Joe Veleno (Injured Reserve)"
         ],
         "xg_local": 4.14,
         "xg_visitante": 1.3,
@@ -1291,8 +1256,8 @@
           "Nick Bjugstad (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Noel Acciari (Day-To-Day)",
           "Dan Vladar (Injured Reserve)",
+          "Noel Acciari (Day-To-Day)",
           "Nikita Grebenkin (Injured Reserve)"
         ],
         "xg_local": 2.85,
@@ -1334,11 +1299,11 @@
           "Ryan Graves (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Kevin Korchinski (Out)",
           "Ryan Greene (Day-To-Day)",
+          "Bowen Byram (Injured Reserve)",
           "Patrick Kane (Injured Reserve)",
-          "Connor Bedard (Injured Reserve)",
-          "Bowen Byram (Injured Reserve)"
+          "Kevin Korchinski (Out)",
+          "Connor Bedard (Injured Reserve)"
         ],
         "xg_local": 3.56,
         "xg_visitante": 2.1,
@@ -1372,13 +1337,13 @@
         "rec_local": "16-11-3 • Ú5:G-P-P-G-G",
         "rec_visitante": "19-7-3 • Ú5:G-G-G-G-G",
         "bajas_local": [
-          "Pavel Buchnevich (Day-To-Day)",
-          "Torey Krug (Injured Reserve)",
+          "Tyler Tucker (Injured Reserve)",
           "Dillon Dube (Injured Reserve)",
-          "Tyler Tucker (Injured Reserve)"
+          "Pavel Buchnevich (Day-To-Day)",
+          "Torey Krug (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Fedor Svechkov (Day-To-Day)",
+          "Fedor Svechkov (Out)",
           "Mackenzie Blackwood (Out)",
           "Zachary L'Heureux (Injured Reserve)",
           "Nathan MacKinnon (Injured Reserve)",
@@ -1416,7 +1381,7 @@
         "rec_local": "12-17-2 • Ú5:P-P-G-P-P",
         "rec_visitante": "15-8-7 • Ú5:G-P-G-P-P",
         "bajas_local": [
-          "Brennan Othmann (Day-To-Day)",
+          "Brennan Othmann (Injured Reserve)",
           "Jonathan Huberdeau (Injured Reserve)",
           "Kevin Bahl (Injured Reserve)"
         ],
@@ -1548,29 +1513,28 @@
           "Anthony Mantha (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Michael Rasmussen (Day-To-Day)",
-          "William Wallinder (Day-To-Day)",
+          "Michael Rasmussen (Out)",
           "Mason Appleton (Injured Reserve)",
           "Sam Montembeault (Injured Reserve)"
         ],
         "xg_local": 3.83,
-        "xg_visitante": 1.45,
+        "xg_visitante": 1.5,
         "marcador_exacto": "3 - 1",
-        "prob_1": 79.6,
-        "prob_x": 10.8,
-        "prob_2": 9.6,
-        "over_15": 60.7,
-        "over_25": 43.2,
-        "under_25": 56.8,
-        "over_35": 27.9,
-        "btts_si": 74.8,
-        "btts_no": 25.2,
-        "am1": 56.6,
-        "am2": 8.0,
+        "prob_1": 78.8,
+        "prob_x": 11.0,
+        "prob_2": 10.2,
+        "over_15": 61.5,
+        "over_25": 44.1,
+        "under_25": 55.9,
+        "over_35": 28.7,
+        "btts_si": 76.0,
+        "btts_no": 24.0,
+        "am1": 57.0,
+        "am2": 8.5,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 4.5 Goles (Over)",
-        "confianza": 60.7
+        "confianza": 61.5
       }
     },
     {
@@ -1586,9 +1550,9 @@
         "rec_visitante": "11-15-5 • Ú5:G-P-G-P-P",
         "bajas_local": [
           "Radek Faksa (Injured Reserve)",
-          "Kyle Capobianco (Injured Reserve)",
+          "Matt Duchene (Injured Reserve)",
           "Lian Bichsel (Injured Reserve)",
-          "Matt Duchene (Injured Reserve)"
+          "Kyle Capobianco (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Gavin McKenna (Day-To-Day)",
