@@ -193,102 +193,95 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
             rl_txt = f"{rec_l} | Casa GF:{gfl} GA:{gal}{tag_u5_l}"
             rv_txt = f"{rec_v} | Vis GF:{gfv} GA:{gav}{tag_u5_v}"
             return xgl, xgv, rl_txt, rv_txt
-        if dep == "hockey":
-            xgl = round(max(1.5, min(4.8, al * dv * avg * 1.04 * pen_l)), 2)
-            xgv = round(max(1.3, min(4.5, av * dl * avg * 0.96 * pen_v)), 2)
+        elif dep == "hockey":
+            xgl = round(max(1.2, min(5.5, al * dv * avg * 1.04 * pen_l)), 2)
+            xgv = round(max(1.0, min(5.2, av * dl * avg * 0.96 * pen_v)), 2)
             return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-        ptl = round(al * dv * avg * 1.02 * pen_l, 1)
-        ptv = round(av * dl * avg * 0.98 * pen_v, 1)
-        return ptl, ptv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+        else:
+            xgl = round(max(85.0, min(140.0, al * dv * avg * 1.02 * pen_l)), 1)
+            xgv = round(max(85.0, min(140.0, av * dl * avg * 0.98 * pen_v)), 1)
+            return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
 
-    def wr(r):
-        p = [int(x) for x in r.split("-") if x.isdigit()]
-        if len(p) >= 2 and sum(p) > 0:
-            emp = 0.5 * p[1] if len(p) == 3 else 0
-            return (p[0] + emp) / sum(p)
-        return 0.5
-
-    wrl, wrv = wr(rec_l), wr(rec_v)
     if dep == "soccer":
-        xgl = round(max(0.45, (0.75 + wrl * 1.65) * (1.35 - wrv * 0.65) * 1.12 * pen_l * u5_l.get("mult_atq", 1.0)), 2)
-        xgv = round(max(0.35, (0.70 + wrv * 1.60) * (1.35 - wrl * 0.65) * 0.92 * pen_v * u5_v.get("mult_atq", 1.0)), 2)
-        return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-    if dep == "hockey":
-        xgl = round((2.2 + wrl * 1.8) * pen_l * u5_l.get("mult_atq", 1.0), 2)
-        xgv = round((2.0 + wrv * 1.8) * pen_v * u5_v.get("mult_atq", 1.0), 2)
-        return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-    ptl = round((106.0 + wrl * 18.0) * pen_l * u5_l.get("mult_atq", 1.0), 1)
-    ptv = round((103.5 + wrv * 18.0) * pen_v * u5_v.get("mult_atq", 1.0), 1)
-    return ptl, ptv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+        return 1.35, 1.15, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+    elif dep == "hockey":
+        return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+    return 113.5, 111.0, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
 def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
     xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v)
-    if dep in ("soccer", "hockey"):
-        mx, lin, lin_seg = (9, 2.5, 1.5) if dep == "soccer" else (12, 5.5, 4.5)
-        p_l = p_x = p_v = o15 = o25 = o35 = btts = p1_am = p2_am = 0.0
-        marc, max_p = "1 - 0", -1.0
-        for i in range(mx):
-            for j in range(mx):
-                p = poisson(i, xg_l) * poisson(j, xg_v)
-                if p > max_p:
-                    max_p, marc = p, f"{i} - {j}"
-                if i > j:
-                    p_l += p
-                    if j > 0:
-                        p1_am += p
-                elif i == j:
-                    p_x += p
-                else:
-                    p_v += p
-                    if i > 0:
-                        p2_am += p
-                if (i + j) > lin_seg:
-                    o15 += p
-                if (i + j) > lin:
-                    o25 += p
-                if (i + j) > (lin + 1.0):
-                    o35 += p
-                if i > 0 and j > 0:
-                    btts += p
-        tot = p_l + p_x + p_v
-        p1 = round((p_l / tot) * 100, 1)
-        px = round((p_x / tot) * 100, 1)
-        p2 = round((p_v / tot) * 100, 1)
-        ov15 = round(o15 * 100, 1)
-        ov25 = round(o25 * 100, 1)
-        ov35 = round(o35 * 100, 1)
-        u25 = round(100 - ov25, 1)
-        bt = round(btts * 100, 1)
-        bt_no = round(100 - bt, 1)
-        am1 = round(p1_am * 100, 1)
-        am2 = round(p2_am * 100, 1)
 
-        if dep == "soccer":
+    if dep in ["soccer", "hockey"]:
+        max_g = 9 if dep == "soccer" else 12
+        p1 = px = p2 = 0.0
+        bt = am1 = am2 = 0.0
+        lin = 2.5 if dep == "soccer" else 5.5
+        lin_seg = 1.5 if dep == "soccer" else 4.5
+        over_lin = over_seg = 0.0
+        mejor_p = -1.0
+        marc = "1 - 1"
+
+        for i in range(max_g + 1):
+            pi = poisson(i, xg_l)
+            for j in range(max_g + 1):
+                pij = pi * poisson(j, xg_v)
+                if pij > mejor_p:
+                    mejor_p = pij
+                    marc = f"{i} - {j}"
+                if i > j:
+                    p1 += pij
+                elif i == j:
+                    px += pij
+                else:
+                    p2 += pij
+                if i > 0 and j > 0:
+                    bt += pij
+                    if (i + j) >= 3:
+                        am1 += pij
+                    if (i + j) >= 4:
+                        am2 += pij
+                if (i + j) > lin:
+                    over_lin += pij
+                if (i + j) > lin_seg:
+                    over_seg += pij
+
+        tot = max(0.0001, p1 + px + p2)
+        p1 = round((p1 / tot) * 100, 1)
+        px = round((px / tot) * 100, 1)
+        p2 = round(max(0.1, 100.0 - p1 - px), 1)
+
+        if dep == "hockey":
+            p1 = round(p1 + (px / 2.0), 1)
+            p2 = round(max(0.1, 100.0 - p1), 1)
+            px = 0.0
+
+        bt = round(bt * 100, 1)
+        bt_no = round(100.0 - bt, 1)
+        am1 = round(am1 * 100, 1)
+        am2 = round(am2 * 100, 1)
+        ov_l = round(over_lin * 100, 1)
+        un_l = round(100.0 - ov_l, 1)
+        ov_s = round(over_seg * 100, 1)
+
+        if dep == "hockey":
             ops = [
-                (f"Gana {local} + Más {lin_seg} Goles", round(min(93.0, (p1 * ov15) / 100 + 6), 1)),
-                (f"Gana {visit} + Más {lin_seg} Goles", round(min(93.0, (p2 * ov15) / 100 + 6), 1)),
-                (f"Gana {local}", p1),
-                (f"Gana {visit}", p2),
-                (f"Más de {lin_seg} Goles", ov15),
-                (f"Más de {lin} Goles", ov25),
-                (f"Menos de {lin} Goles", u25),
-                ("Ambos Marcan (Sí)", bt),
-                ("Ambos Marcan (No)", bt_no),
-                (f"Gana {local} y Ambos Marcan", am1),
-                (f"Gana {visit} y Ambos Marcan", am2)
+                (f"Gana {local} (ML)", p1),
+                (f"Gana {visit} (ML)", p2),
+                (f"Más de {lin_seg} Goles (Over)", ov_s),
+                (f"Más de {lin} Goles (Over)", ov_l),
+                (f"Menos de {lin} Goles (Under)", un_l)
             ]
         else:
             ops = [
-                (f"Más de {lin_seg} Goles (Over)", ov15),
-                (f"Más de {lin} Goles (Over)", ov25),
-                (f"Menos de {lin} Goles (Under)", u25),
-                (f"Menos de {lin + 1.0} Goles (Under)", round(100 - ov35, 1)),
                 (f"Gana {local}", p1),
-                (f"Gana {visit}", p2)
+                (f"Gana {visit}", p2),
+                (f"Más de {lin_seg} Goles (Over)", ov_s),
+                (f"Más de {lin} Goles (Over)", ov_l),
+                (f"Menos de {lin} Goles (Under)", un_l),
+                ("Ambos Marcan: Sí", bt)
             ]
+        rango = [o for o in ops if 50.0 <= o[1] <= 74.0]
+        pick, conf = max(rango or ops, key=lambda x: x[1])
 
-        rango_ideal = [o for o in ops if 48.0 <= o[1] <= 68.5]
-        filtradas = rango_ideal or [o for o in ops if o[1] >= 48.0] or ops
-        pick, conf = max(filtradas, key=lambda x: x[1])
         return {
             "tipo": dep,
             "rec_local": rec_l,
@@ -301,10 +294,9 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
             "prob_1": p1,
             "prob_x": px,
             "prob_2": p2,
-            "over_15": ov15,
-            "over_25": ov25,
-            "under_25": u25,
-            "over_35": ov35,
+            "over_seg": ov_s,
+            "over_lin": ov_l,
+            "under_lin": un_l,
             "btts_si": bt,
             "btts_no": bt_no,
             "am1": am1,
@@ -419,3 +411,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
