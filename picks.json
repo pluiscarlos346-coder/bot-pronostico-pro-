@@ -1,40 +1,7 @@
 {
-  "actualizado": "2026-12-09 13:22 UTC",
-  "total_partidos": 64,
+  "actualizado": "2026-12-09 17:22 UTC",
+  "total_partidos": 63,
   "partidos": [
-    {
-      "id": "esp.1_401882849",
-      "liga": "LaLiga (España)",
-      "fecha": "2026-12-09",
-      "hora": "19:00",
-      "local": "Rayo Vallecano",
-      "visitante": "Athletic Club",
-      "stats": {
-        "tipo": "soccer",
-        "rec_local": "5-3-6 | Casa GF:1.57 GA:1.29 • Ú5:P-G-P-E-P",
-        "rec_visitante": "5-5-4 | Vis GF:1.33 GA:1.5 • Ú5:E-G-G-P-P",
-        "bajas_local": [],
-        "bajas_visitante": [],
-        "xg_local": 1.39,
-        "xg_visitante": 1.3,
-        "marcador_exacto": "1 - 1",
-        "prob_1": 39.2,
-        "prob_x": 25.8,
-        "prob_2": 35.0,
-        "over_15": 74.9,
-        "over_25": 50.4,
-        "under_25": 49.6,
-        "over_35": 28.4,
-        "btts_si": 54.6,
-        "btts_no": 45.4,
-        "am1": 18.7,
-        "am2": 16.9,
-        "linea_seg": 1.5,
-        "linea_goles": 2.5,
-        "pick_recomendado": "Ambos Marcan (Sí)",
-        "confianza": 54.6
-      }
-    },
     {
       "id": "esp.1_401882773",
       "liga": "LaLiga (España)",
@@ -1574,10 +1541,10 @@
         "rec_local": "23-8-0 • Ú5:G-G-G-G-G",
         "rec_visitante": "10-16-3 • Ú5:G-P-P-P-P",
         "bajas_local": [
+          "Evan Rodrigues (Out)",
+          "Cody Glass (Out)",
           "Brett Pesce (Injured Reserve)",
           "Amadeus Lombardi (Injured Reserve)",
-          "Cody Glass (Out)",
-          "Evan Rodrigues (Day-To-Day)",
           "Jesper Bratt (Injured Reserve)"
         ],
         "bajas_visitante": [
@@ -1664,7 +1631,7 @@
           "Erik Gustafsson (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Mason Marchment (Out)",
+          "Mason Marchment (Day-To-Day)",
           "Igor Chernyshov (Injured Reserve)",
           "Quentin Musty (Injured Reserve)",
           "Kyle Keyser (Injured Reserve)"
@@ -1786,7 +1753,7 @@
         "rec_local": "21-9-3 • Ú5:G-P-G-G-G",
         "rec_visitante": "19-7-6 • Ú5:G-P-G-G-G",
         "bajas_local": [
-          "Artem Zub (Out)",
+          "Artem Zub (Day-To-Day)",
           "Warren Foegele (Injured Reserve)",
           "William Eklund (Injured Reserve)"
         ],
@@ -1906,8 +1873,8 @@
         "rec_local": "14-10-6 • Ú5:G-P-G-P-P",
         "rec_visitante": "13-17-2 • Ú5:P-G-P-P-G",
         "bajas_local": [
+          "Adam Pelech (Day-To-Day)",
           "Ryan Pulock (Day-To-Day)",
-          "Logan Stanley (Day-To-Day)",
           "Anthony Duclair (Injured Reserve)",
           "Kyle Palmieri (Injured Reserve)",
           "Alexander Romanov (Injured Reserve)"
@@ -1986,7 +1953,7 @@
         "rec_local": "15-13-5 • Ú5:P-P-P-P-G",
         "rec_visitante": "12-18-2 • Ú5:G-P-P-P-P",
         "bajas_local": [
-          "Alex Iafallo (Out)",
+          "Alex Iafallo (Day-To-Day)",
           "Dylan DeMelo (Injured Reserve)",
           "Nick Bjugstad (Injured Reserve)"
         ],
@@ -2241,8 +2208,8 @@
           "William Carrier (Day-To-Day)"
         ],
         "bajas_visitante": [
+          "Adam Pelech (Day-To-Day)",
           "Ryan Pulock (Day-To-Day)",
-          "Logan Stanley (Day-To-Day)",
           "Anthony Duclair (Injured Reserve)",
           "Kyle Palmieri (Injured Reserve)",
           "Alexander Romanov (Injured Reserve)"
@@ -2279,7 +2246,7 @@
         "rec_local": "14-17-3 • Ú5:P-P-G-P-G",
         "rec_visitante": "12-13-2 • Ú5:G-G-G-P-G",
         "bajas_local": [
-          "Mason Marchment (Out)",
+          "Mason Marchment (Day-To-Day)",
           "Igor Chernyshov (Injured Reserve)",
           "Quentin Musty (Injured Reserve)",
           "Kyle Keyser (Injured Reserve)"
