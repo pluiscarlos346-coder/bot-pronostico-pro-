@@ -110,7 +110,8 @@ function calcCuota(prob) {
         `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
         (league === 'ALL' || m.liga === league) &&
         (!onlyFavs || favorites.includes(m.id)) &&
-        (!onlySafe || (m.stats && m.stats.confianza >= 70)) && (!onlyGoals || (m.stats && m.stats.tipo !== 'basketball' && (m.stats.prob_over >= 65 || m.stats.over25 >= 65) && (m.stats.prob_btts >= 65 || m.stats.btts >= 65)))
+        (!onlySafe || (m.stats && m.stats.confianza >= 70)) && (        (!onlyGoals || (m.stats && m.stats.tipo !== 'basketball' && m.stats.over_25 >= 65 && m.stats.btts_si >= 65))
+
     
       );
 
