@@ -51,10 +51,14 @@
     <select id="league-filter"><option value="ALL">Todas las ligas</option></select>
     <button id="fav-filter">★ Favoritos</button>
     <button id="safe-filter">🔥 +70% Conf.</button>
+    <button id="goals-filter">⚽ +2.5 y AM (65%)</button>
+
   </div>
   <div id="matches-container"><div class="empty">Cargando pronósticos...</div></div>
   <script>
-    let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false;
+    let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false, onlyGoals = false;
+    
+    
 
     function toVenezuelaTime(fecha, hora) {
       if (!fecha || !hora || !fecha.includes('-') || !hora.includes(':')) return `${fecha} (${hora})`;
@@ -106,7 +110,8 @@ function calcCuota(prob) {
         `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
         (league === 'ALL' || m.liga === league) &&
         (!onlyFavs || favorites.includes(m.id)) &&
-        (!onlySafe || (m.stats && m.stats.confianza >= 70))
+        (!onlySafe || (m.stats && m.stats.confianza >= 70)) && (!onlyGoals || (m.stats && m.stats.tipo !== 'basketball' && (m.stats.prob_over >= 65 || m.stats.over25 >= 65) && (m.stats.prob_btts >= 65 || m.stats.btts >= 65)))
+    
       );
 
       if (!filtered.length) {
@@ -176,7 +181,8 @@ function calcCuota(prob) {
     document.getElementById('league-filter').addEventListener('change', renderMatches);
     document.getElementById('fav-filter').addEventListener('click', function() { onlyFavs = !onlyFavs; this.classList.toggle('active'); renderMatches(); });
     document.getElementById('safe-filter').addEventListener('click', function() { onlySafe = !onlySafe; this.classList.toggle('active'); renderMatches(); });
-
+    document.getElementById('goals-filter').addEventListener('click', function() { onlyGoals = !onlyGoals; this.classList.toggle('active'); renderMatches(); });
+    
     loadPicks();
   </script>
 </body>
