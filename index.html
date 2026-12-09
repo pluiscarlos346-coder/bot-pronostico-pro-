@@ -115,6 +115,23 @@
 
       container.innerHTML = filtered.map(m => {
         const isFav = favorites.includes(m.id);
+        const s = m.stats || {};
+        const isBasket = s.tipo === 'basketball';
+        const isHockey = s.tipo === 'hockey';
+        const isTwoWay = isBasket || isHockey;
+        const lbl = isBasket ? 'Proy' : 'xG';
+        const lin = s.linea_goles || (isHockey ? 5.5 : 2.5);
+        const linSeg = s.linea_seg || (isHockey ? 4.5 : 1.5);
+        const totalXg = ((s.xg_local || 0) + (s.xg_visitante || 0)).toFixed(2);
+
+        const p1 = s.prob_1 || 0, px = s.prob_x || 0, p2 = s.prob_2 || 0;
+        const do1x = Math.min(99, +(p1 + px).toFixed(1));
+        const do12 = Math.min(99, +(p1 + p2).toFixed(1));
+        const dox2 = Math.min(99, +(px + p2).toFixed(1));
+
+        const bL = (s.bajas_local && s.bajas_local.length) ? `<div><strong>• ${m.local}:</strong> ${s.bajas_local.join(', ')}</div>` : '';
+        const bV = (s.bajas_visitante && s.bajas_visitante.length) ? `<div><strong>• ${m.visitante}:</strong> ${s.bajas_visitante.join(', ')}</div>` : '';
+        const inj = (bL || bV) ? `<div class="injuries-box"><strong>🚑 Bajas reportadas:</strong>${bL}${bV}</div>` : '';
         const ovSegVal = s.over_seg ?? s.over_15 ?? 0;
         const ovLinVal = s.over_lin ?? s.over_25 ?? 0;
         const unLinVal = s.under_lin ?? s.under_25 ?? 0;
