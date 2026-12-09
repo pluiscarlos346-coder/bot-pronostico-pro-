@@ -106,14 +106,14 @@ function calcCuota(prob) {
       const container = document.getElementById('matches-container');
       const query = document.getElementById('search').value.toLowerCase();
       const league = document.getElementById('league-filter').value;
-      const filtered = allMatches.filter(m =>
+            const filtered = allMatches.filter(m =>
         `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
         (league === 'ALL' || m.liga === league) &&
         (!onlyFavs || favorites.includes(m.id)) &&
-        (!onlySafe || (m.stats && m.stats.confianza >= 70)) && (        (!onlyGoals || (m.stats && m.stats.tipo !== 'basketball' && m.stats.over_25 >= 65 && m.stats.btts_si >= 65))
-
-    
+        (!onlySafe || (m.stats && m.stats.confianza >= 70)) &&
+        (!onlyGoals || (m.stats && m.stats.tipo !== 'basketball' && m.stats.over_25 >= 65 && m.stats.btts_si >= 65))
       );
+    
 
       if (!filtered.length) {
         container.innerHTML = `<div class="empty">No se encontraron partidos con esos filtros.</div>`;
