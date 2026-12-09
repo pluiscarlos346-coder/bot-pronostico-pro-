@@ -65,11 +65,12 @@
       return `${fVen} • ${hVen}`;
              return `${fVen} • ${hVen}`;
     }
-
-    function calcCuota(prob) {
-      if (!prob || prob <= 0) return '-';
-      return (100 / prob).toFixed(2);
+function calcCuota(prob) {
+      if (!prob || prob <= 0 || prob >= 100) return '-';
+      const decimal = 100 / prob;
+      return decimal >= 2.0 ? `+${Math.round((decimal - 1) * 100)}` : `${Math.round(-100 / (decimal - 1))}`;
     }
+    
     
     
 
