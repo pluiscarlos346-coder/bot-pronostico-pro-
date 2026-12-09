@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09 23:03 UTC",
+  "actualizado": "2026-12-09 23:13 UTC",
   "total_partidos": 54,
   "partidos": [
     {
@@ -977,9 +977,9 @@
           "Sergio de Larrea (Out)"
         ],
         "bajas_visitante": [
-          "Jrue Holiday (Day-To-Day)",
-          "Yang Hansen (Out)",
+          "Jrue Holiday (Out)",
           "Damian Lillard (Out)",
+          "Yang Hansen (Out)",
           "Vit Krejci (Out)",
           "Shaedon Sharpe (Out)"
         ],
