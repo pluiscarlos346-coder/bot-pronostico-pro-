@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-09 22:44 UTC",
+  "actualizado": "2026-12-09 23:03 UTC",
   "total_partidos": 54,
   "partidos": [
     {
@@ -831,10 +831,10 @@
           "Ariel Hukporti (Out)"
         ],
         "bajas_visitante": [
+          "Jalen Duren (Out)",
           "Javonte Green (Out)",
           "Paul Reed (Out)",
           "Cade Cunningham (Out)",
-          "Jalen Duren (Out)",
           "Taurean Prince (Out)"
         ],
         "xg_local": 113.5,
@@ -939,8 +939,8 @@
           "Myles Turner (Out)"
         ],
         "bajas_visitante": [
-          "Kawhi Leonard (Out)",
           "RJ Barrett (Out)",
+          "Kawhi Leonard (Out)",
           "Trayce Jackson-Davis (Out)"
         ],
         "xg_local": 113.5,
