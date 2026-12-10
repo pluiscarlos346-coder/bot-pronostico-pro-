@@ -16,7 +16,7 @@ COMPETICIONES = [
     ("hockey", "nhl", "NHL (Hockey)")
 ]
 
-HOST = "https://site.api.espn.com"
+HOST = "https://sit.api.espn.com"
 HDR = {"User-Agent": "Mozilla/5.0"}
 
 def poisson(k, lamb):
@@ -118,8 +118,8 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
                 n = len(letras)
                 rend = pts / (3.0 * n)
                 res["txt"] = f"Ú{n}:{'-'.join(letras)}"
-                res["mult_atq"] = round(0.90 + (rend * 0.22), 3)
-                res["mult_def"] = round(1.10 - (rend * 0.20), 3)
+                res["mult_atq"] = round(0.93 + (rend * 0.14), 3)
+                res["mult_def"] = round(1.07 - (rend * 0.14), 3)
     except Exception:
         pass
     cache_u5[tid] = res
@@ -175,8 +175,9 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
     vid = str(v_obj.get("team", {}).get("id", ""))
     rec_l = (l_obj.get("records") or [{}])[0].get("summary", "Sin récord")
     rec_v = (v_obj.get("records") or [{}])[0].get("summary", "Sin récord")
-    pen_l = max(0.88, 1.0 - len(bl) * 0.025)
-    pen_v = max(0.88, 1.0 - len(bv) * 0.025)
+    pen_step = 0.012 if dep == "basketball" else 0.022
+    pen_l = max(0.92, 1.0 - len(bl) * pen_step)
+    pen_v = max(0.92, 1.0 - len(bv) * pen_step)
     tag_u5_l = f" • {u5_l['txt']}" if u5_l.get("txt") else ""
     tag_u5_v = f" • {u5_v['txt']}" if u5_v.get("txt") else ""
 
@@ -189,15 +190,16 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
         gf_v_esp = (u5_v["agf"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 3 else (tv["gf"] / tv["pj"])
         ga_v_esp = (u5_v["aga"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 3 else (tv["ga"] / tv["pj"])
 
-        gf_l_mix = 0.40 * gf_l_esp + 0.60 * (tl["gf"] / tl["pj"])
-        ga_l_mix = 0.40 * ga_l_esp + 0.60 * (tl["ga"] / tl["pj"])
-        gf_v_mix = 0.40 * gf_v_esp + 0.60 * (tv["gf"] / tv["pj"])
-        ga_v_mix = 0.40 * ga_v_esp + 0.60 * (tv["ga"] / tv["pj"])
+        gf_l_mix = 0.35 * gf_l_esp + 0.65 * (tl["gf"] / tl["pj"])
+        ga_l_mix = 0.35 * ga_l_esp + 0.65 * (tl["ga"] / tl["pj"])
+        gf_v_mix = 0.35 * gf_v_esp + 0.65 * (tv["gf"] / tv["pj"])
+        ga_v_mix = 0.35 * ga_v_esp + 0.65 * (tv["ga"] / tv["pj"])
 
-        m_atq_l = 1.0 + (u5_l.get("mult_atq", 1.0) - 1.0) * 0.35
-        m_def_l = 1.0 + (u5_l.get("mult_def", 1.0) - 1.0) * 0.35
-        m_atq_v = 1.0 + (u5_v.get("mult_atq", 1.0) - 1.0) * 0.35
-        m_def_v = 1.0 + (u5_v.get("mult_def", 1.0) - 1.0) * 0.35
+        peso_u5 = 0.20 if dep == "basketball" else 0.30
+        m_atq_l = 1.0 + (u5_l.get("mult_atq", 1.0) - 1.0) * peso_u5
+        m_def_l = 1.0 + (u5_l.get("mult_def", 1.0) - 1.0) * peso_u5
+        m_atq_v = 1.0 + (u5_v.get("mult_atq", 1.0) - 1.0) * peso_u5
+        m_def_v = 1.0 + (u5_v.get("mult_def", 1.0) - 1.0) * peso_u5
 
         al = (gf_l_mix / avg) * m_atq_l
         dl = (ga_l_mix / avg) * m_def_l
@@ -209,27 +211,29 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
             raw_v = (0.65 * (av * dl * avg) + 0.35 * avg) * 0.96 * pen_v
             xgl = round(max(0.45, min(2.65, raw_l)), 2)
             xgv = round(max(0.35, min(2.35, raw_v)), 2)
-            gfl = round(gf_l_esp, 2)
-            gal = round(ga_l_esp, 2)
-            gfv = round(gf_v_esp, 2)
-            gav = round(ga_v_esp, 2)
-            rl_txt = f"{rec_l} | Casa GF:{gfl} GA:{gal}{tag_u5_l}"
-            rv_txt = f"{rec_v} | Vis GF:{gfv} GA:{gav}{tag_u5_v}"
+            rl_txt = f"{rec_l} | Casa GF:{round(gf_l_esp, 2)} GA:{round(ga_l_esp, 2)}{tag_u5_l}"
+            rv_txt = f"{rec_v} | Vis GF:{round(gf_v_esp, 2)} GA:{round(ga_v_esp, 2)}{tag_u5_v}"
             return xgl, xgv, rl_txt, rv_txt
         elif dep == "hockey":
-            xgl = round(max(1.2, min(5.5, al * dv * avg * 1.04 * pen_l)), 2)
-            xgv = round(max(1.0, min(5.2, av * dl * avg * 0.96 * pen_v)), 2)
+            raw_l = (0.75 * (al * dv * avg) + 0.25 * avg) * 1.03 * pen_l
+            raw_v = (0.75 * (av * dl * avg) + 0.25 * avg) * 0.97 * pen_v
+            xgl = round(max(1.5, min(4.8, raw_l)), 2)
+            xgv = round(max(1.3, min(4.5, raw_v)), 2)
             return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
         else:
-            xgl = round(max(85.0, min(140.0, al * dv * avg * 1.02 * pen_l)), 1)
-            xgv = round(max(85.0, min(140.0, av * dl * avg * 0.98 * pen_v)), 1)
+            raw_l = (0.72 * (al * dv * avg) + 0.28 * avg) * 1.015 * pen_l
+            raw_v = (0.72 * (av * dl * avg) + 0.28 * avg) * 0.985 * pen_v
+            xgl = round(max(96.0, min(132.0, raw_l)), 1)
+            xgv = round(max(94.0, min(130.0, raw_v)), 1)
             return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
 
     if dep == "soccer":
         return 1.35, 1.15, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
     elif dep == "hockey":
+    elif dep == "hockey":
         return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
     return 113.5, 111.0, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+
 def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
     xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v)
 
@@ -239,7 +243,7 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
         bt = am1 = am2 = 0.0
         lin = 2.5 if dep == "soccer" else 5.5
         lin_seg = 1.5 if dep == "soccer" else 4.5
-        over_lin = over_seg = 0.0
+        over_lin = over_seg = under_65 = 0.0
         mejor_p = -1.0
         marc = "1 - 1"
 
@@ -262,10 +266,13 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
                         am1 += pij
                     if (i + j) >= 4:
                         am2 += pij
-                if (i + j) > lin:
+                goles_tot = (i + j + 1) if (dep == "hockey" and i == j) else (i + j)
+                if goles_tot > lin:
                     over_lin += pij
-                if (i + j) > lin_seg:
+                if goles_tot > lin_seg:
                     over_seg += pij
+                if goles_tot < 6.5:
+                    under_65 += pij
 
         tot = max(0.0001, p1 + px + p2)
         p1 = round((p1 / tot) * 100, 1)
@@ -284,14 +291,16 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
         ov_l = round(over_lin * 100, 1)
         un_l = round(100.0 - ov_l, 1)
         ov_s = round(over_seg * 100, 1)
+        un_65 = round(under_65 * 100, 1)
 
         if dep == "hockey":
             ops = [
                 (f"Gana {local} (ML)", p1),
                 (f"Gana {visit} (ML)", p2),
-                (f"Más de {lin_seg} Goles (Over)", ov_s),
-                (f"Más de {lin} Goles (Over)", ov_l),
-                (f"Menos de {lin} Goles (Under)", un_l)
+                (f"Más de {lin_seg} Goles (incl. prórr.)", ov_s),
+                (f"Menos de 6.5 Goles (incl. prórr.)", un_65),
+                (f"Más de {lin} Goles (incl. prórr.)", ov_l),
+                (f"Menos de {lin} Goles (incl. prórr.)", un_l)
             ]
         else:
             ops = [
@@ -302,7 +311,7 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
                 (f"Menos de {lin} Goles (Under)", un_l),
                 ("Ambos Marcan: Sí", bt)
             ]
-        rango = [o for o in ops if 50.0 <= o[1] <= 74.0]
+        rango = [o for o in ops if 53.0 <= o[1] <= 75.0]
         pick, conf = max(rango or ops, key=lambda x: x[1])
 
         return {
@@ -331,25 +340,22 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
         }
 
     diff = xg_l - xg_v
-    p1 = round(max(12.0, min(88.0, 100 / (1 + math.exp(-diff / 7.5)))), 1)
+    p1 = round(max(18.0, min(82.0, 100 / (1 + math.exp(-diff / 10.5)))), 1)
     p2 = round(100.0 - p1, 1)
     total_pts = round(xg_l + xg_v, 1)
-    lin_over = math.floor(total_pts - 8.5) + 0.5
-    lin_under = math.ceil(total_pts + 8.5) - 0.5
-    prob_over = round(50 * (1 + math.erf((total_pts - lin_over) / (13.0 * math.sqrt(2)))), 1)
-    prob_under = round(50 * (1 + math.erf((lin_under - total_pts) / (13.0 * math.sqrt(2)))), 1)
-    lin_central = round(total_pts * 2) / 2
-    lin_central = lin_central if lin_central % 1 == 0.5 else lin_central + 0.5
+    lin_over = math.floor(total_pts - 6.5) + 0.5
+    lin_under = math.ceil(total_pts + 6.5) - 0.5
+    prob_over = round(50 * (1 + math.erf((total_pts - lin_over) / (13.5 * math.sqrt(2)))), 1)
+    prob_under = round(50 * (1 + math.erf((lin_under - total_pts) / (13.5 * math.sqrt(2)))), 1)
     marc = f"{int(round(xg_l))} - {int(round(xg_v))}"
 
     ops_nba = [
-        (f"Gana {local}", p1),
-        (f"Gana {visit}", p2),
-        (f"Más de {lin_central} Puntos (Over)", 52.5),
+        (f"Gana {local} (ML)", p1),
+        (f"Gana {visit} (ML)", p2),
         (f"Más de {lin_over} Puntos", prob_over),
         (f"Menos de {lin_under} Puntos", prob_under)
     ]
-    rango_nba = [o for o in ops_nba if 50.0 <= o[1] <= 68.5]
+    rango_nba = [o for o in ops_nba if 54.0 <= o[1] <= 76.0]
     pick, conf = max(rango_nba or ops_nba, key=lambda x: x[1])
     return {
         "tipo": dep,
@@ -434,4 +440,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-            
+                        
