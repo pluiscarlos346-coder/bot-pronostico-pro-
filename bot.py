@@ -30,19 +30,31 @@ def leer_json(url, t=10):
 def obtener_tabla(dep, slug):
     tabla = {}
     url = f"{HOST}/apis/v2/sports/{dep}/{slug}/standings"
+
+    def recorrer(nodo):
+        for ent in (nodo.get("standings") or {}).get("entries", []):
+            tid = str(ent.get("team", {}).get("id", ""))
+            sm = {}
+            for s in ent.get("stats", []):
+                val = s.get("value")
+                if isinstance(val, (int, float)):
+                    sm[s.get("name", "")] = float(val)
+            pj = sm.get("gamesPlayed") or (sm.get("wins", 0) + sm.get("losses", 0) + sm.get("ties", 0))
+            if not tid or pj <= 0:
+                continue
+            gf = sm.get("pointsFor", sm.get("goalsFor"))
+            ga = sm.get("pointsAgainst", sm.get("goalsAgainst"))
+            if gf is None and "avgPointsFor" in sm:
+                gf = sm["avgPointsFor"] * pj
+            if ga is None and "avgPointsAgainst" in sm:
+                ga = sm["avgPointsAgainst"] * pj
+            if gf is not None and ga is not None:
+                tabla[tid] = {"pj": pj, "gf": gf, "ga": ga}
+        for hijo in nodo.get("children", []):
+            recorrer(hijo)
+
     try:
-        data = leer_json(url)
-        for g in data.get("children", []):
-            entries = g.get("standings", {}).get("entries", [])
-            for ent in entries:
-                tid = str(ent.get("team", {}).get("id", ""))
-                stats = ent.get("stats", [])
-                sm = {s.get("name", ""): float(s.get("value", 0)) for s in stats if isinstance(s.get("value"), (int, float))}
-                pj = sm.get("gamesPlayed", 0)
-                if tid and pj > 0:
-                    gf = sm.get("pointsFor", sm.get("goalsFor", 0))
-                    ga = sm.get("pointsAgainst", sm.get("goalsAgainst", 0))
-                    tabla[tid] = {"pj": pj, "gf": gf, "ga": ga}
+        recorrer(leer_json(url))
     except Exception:
         pass
     return tabla
@@ -113,10 +125,14 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
     cache_u5[tid] = res
     return res
 
-def extraer_lista_bajas(items):
+def extraer_lista_bajas(items, tid=""):
     res = []
     for i in items:
-        nom = i.get("athlete", {}).get("displayName", "")
+        ath = i.get("athlete") or {}
+        team_id = str((ath.get("team") or {}).get("id") or (i.get("team") or {}).get("id") or "")
+        if tid and team_id and team_id != str(tid):
+            continue
+        nom = ath.get("displayName", "")
         est = i.get("status", "")
         if nom:
             txt = f"{nom} ({est})" if est else nom
@@ -130,7 +146,7 @@ def obtener_bajas(dep, slug, eid, lid, vid):
         data = leer_json(url_ev, 8)
         for g in data.get("injuries", []):
             tid = str(g.get("team", {}).get("id", ""))
-            lst = extraer_lista_bajas(g.get("injuries", []))
+            lst = extraer_lista_bajas(g.get("injuries", []), tid)
             if tid == str(lid):
                 bl = lst
             elif tid == str(vid):
@@ -145,7 +161,7 @@ def obtener_bajas(dep, slug, eid, lid, vid):
         try:
             tdata = leer_json(url_tm, 8)
             raw = tdata.get("team", {}).get("injuries", [])
-            lst = extraer_lista_bajas(raw)
+            lst = extraer_lista_bajas(raw, tid)
             if dest == "L":
                 bl = lst
             else:
@@ -193,51 +209,6 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
             raw_v = (0.65 * (av * dl * avg) + 0.35 * avg) * 0.96 * pen_v
             xgl = round(max(0.45, min(2.65, raw_l)), 2)
             xgv = round(max(0.35, min(2.35, raw_v)), 2)
-            gfl = round(gf_l_esp, 2)
-            gal = round(ga_l_esp, 2)
-            gfv = round(gf_v_esp, 2)
-            gav = round(ga_v_esp, 2)
-            rl_txt = f"{rec_l} | Casa GF:{gfl} GA:{gal}{tag_u5_l}"
-            rv_txt = f"{rec_v} | Vis GF:{gfv} GA:{gav}{tag_u5_v}"
-            return xgl, xgv, rl_txt, rv_txt
-        elif dep == "hockey":
-            xgl = round(max(1.2, min(5.5, al * dv * avg * 1.04 * pen_l)), 2)
-            xgv = round(max(1.0, min(5.2, av * dl * avg * 0.96 * pen_v)), 2)
-            return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-        else:
-            xgl = round(max(85.0, min(140.0, al * dv * avg * 1.02 * pen_l)), 1)
-            xgv = round(max(85.0, min(140.0, av * dl * avg * 0.98 * pen_v)), 1)
-            return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-
-    if dep == "soccer":
-        return 1.35, 1.15, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-    elif dep == "hockey":
-        return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-    return 113.5, 111.0, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-
-
-    if lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3:
-        tl, tv = tabla[lid], tabla[vid]
-        avg = max(1.0, sum(x["gf"] / x["pj"] for x in tabla.values()) / len(tabla))
-
-        gf_l_esp = (u5_l["hgf"] / u5_l["hpj"]) if u5_l.get("hpj", 0) >= 2 else (tl["gf"] / tl["pj"])
-        ga_l_esp = (u5_l["hga"] / u5_l["hpj"]) if u5_l.get("hpj", 0) >= 2 else (tl["ga"] / tl["pj"])
-        gf_v_esp = (u5_v["agf"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 2 else (tv["gf"] / tv["pj"])
-        ga_v_esp = (u5_v["aga"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 2 else (tv["ga"] / tv["pj"])
-
-        gf_l_mix = 0.70 * gf_l_esp + 0.30 * (tl["gf"] / tl["pj"])
-        ga_l_mix = 0.70 * ga_l_esp + 0.30 * (tl["ga"] / tl["pj"])
-        gf_v_mix = 0.70 * gf_v_esp + 0.30 * (tv["gf"] / tv["pj"])
-        ga_v_mix = 0.70 * ga_v_esp + 0.30 * (tv["ga"] / tv["pj"])
-
-        al = (gf_l_mix / avg) * u5_l.get("mult_atq", 1.0)
-        dl = (ga_l_mix / avg) * u5_l.get("mult_def", 1.0)
-        av = (gf_v_mix / avg) * u5_v.get("mult_atq", 1.0)
-        dv = (ga_v_mix / avg) * u5_v.get("mult_def", 1.0)
-
-        if dep == "soccer":
-            xgl = round(max(0.35, min(3.8, al * dv * avg * 1.05 * pen_l)), 2)
-            xgv = round(max(0.25, min(3.4, av * dl * avg * 0.98 * pen_v)), 2)
             gfl = round(gf_l_esp, 2)
             gal = round(ga_l_esp, 2)
             gfv = round(gf_v_esp, 2)
@@ -463,4 +434,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
+            
