@@ -149,9 +149,10 @@
         "prob_1": 64.9,
         "prob_x": 17.4,
         "prob_2": 17.7,
-        "over_seg": 90.5,
-        "over_lin": 75.6,
-        "under_lin": 24.4,
+                    <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local ?? '-'} • (${s.rec_local || '-'})</div></div>
+            <div class="score-box"><div class="score-label">Marcador</div><div class="score-val">${s.marcador_exacto || '-'}</div></div>
+            <div class="team-col"><div class="team-name">${m.visitante}</div><div class="team-sub">${lbl}: ${s.xg_visitante ?? '-'} • (${s.rec_visitante || '-'})</div></div>
+
         "btts_si": 68.4,
         "btts_no": 31.6,
         "am1": 61.7,
