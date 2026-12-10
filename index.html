@@ -162,11 +162,7 @@
         const boxVal = isFinal ? s.marcador_real : (s.marcador_exacto || '-');
         const minOdds = calcCuota(Number(s.confianza || 0));
 
-        return `<div class="card">
-          <div class="card-header"><span>${m.liga} • ${toVenezuelaTime(m.fecha, m.hora)}</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">${isFav ? '★' : '☆'}</button></div>
-          <div class="teams-grid">
-            <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local ?? '-'} • (${s.rec_local || '-'})</div></div>
-        return `<div class="card">
+                return `<div class="card">
           <div class="card-header"><span>${m.liga} • ${toVenezuelaTime(m.fecha, m.hora)}</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">${isFav ? '★' : '☆'}</button></div>
           <div class="teams-grid">
             <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local ?? '-'} • (${s.rec_local || '-'})</div></div>
@@ -188,3 +184,4 @@
   </script>
 </body>
 </html>
+
