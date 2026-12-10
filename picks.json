@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10 09:57 UTC",
+  "actualizado": "2026-12-10 13:33 UTC",
   "total_partidos": 93,
   "partidos": [
     {
@@ -2189,8 +2189,7 @@
           "Josh Norris (Day-To-Day)",
           "Mattias Samuelsson (Injured Reserve)",
           "Noah Ostlund (Injured Reserve)",
-          "Tyson Kozak (Injured Reserve)",
-          "Matt Grzelcyk (Injured Reserve)"
+          "Tyson Kozak (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Mattias Janmark (Injured Reserve)",
@@ -2199,23 +2198,23 @@
           "Alec Regula (Injured Reserve)",
           "Frederik Andersen (Injured Reserve)"
         ],
-        "xg_local": 2.23,
+        "xg_local": 2.29,
         "xg_visitante": 3.74,
         "marcador_exacto": "2 - 3",
-        "prob_1": 27.1,
+        "prob_1": 28.1,
         "prob_x": 0.0,
-        "prob_2": 72.9,
-        "over_seg": 71.1,
-        "over_lin": 54.9,
-        "under_lin": 45.1,
-        "btts_si": 87.1,
-        "btts_no": 12.9,
-        "am1": 85.0,
-        "am2": 78.6,
+        "prob_2": 71.9,
+        "over_seg": 71.9,
+        "over_lin": 55.9,
+        "under_lin": 44.1,
+        "btts_si": 87.7,
+        "btts_no": 12.3,
+        "am1": 85.7,
+        "am2": 79.5,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Gana Edmonton Oilers (ML)",
-        "confianza": 72.9
+        "confianza": 71.9
       }
     },
     {
@@ -2232,29 +2231,28 @@
         "bajas_local": [
           "Ivan Demidov (Day-To-Day)",
           "Zack Bolduc (Out)",
-          "Mike Matheson (Injured Reserve)",
-          "Chris Kreider (Injured Reserve)"
+          "Mike Matheson (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Tim Washe (Injured Reserve)"
         ],
-        "xg_local": 3.1,
+        "xg_local": 3.18,
         "xg_visitante": 3.35,
         "marcador_exacto": "3 - 3",
-        "prob_1": 46.2,
+        "prob_1": 47.4,
         "prob_x": 0.0,
-        "prob_2": 53.8,
-        "over_seg": 77.1,
-        "over_lin": 62.4,
-        "under_lin": 37.6,
-        "btts_si": 92.1,
-        "btts_no": 7.9,
-        "am1": 90.5,
-        "am2": 85.2,
+        "prob_2": 52.6,
+        "over_seg": 78.0,
+        "over_lin": 63.5,
+        "under_lin": 36.5,
+        "btts_si": 92.5,
+        "btts_no": 7.5,
+        "am1": 90.9,
+        "am2": 85.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 5.5 Goles (Over)",
-        "confianza": 62.4
+        "confianza": 63.5
       }
     },
     {
@@ -2347,32 +2345,29 @@
         "rec_visitante": "12-17-2 • Ú5:P-G-P-G-G",
         "bajas_local": [
           "Lars Eller (Day-To-Day)",
-          "Garnet Hathaway (Out)",
-          "Jonah Gadjovich (Injured Reserve)"
+          "Garnet Hathaway (Out)"
         ],
         "bajas_visitante": [
           "Elmer Soderblom (Injured Reserve)",
-          "Egor Chinakhov (Injured Reserve)",
-          "Nick Robertson (Injured Reserve)",
-          "Ryan Graves (Injured Reserve)"
+          "Egor Chinakhov (Injured Reserve)"
         ],
-        "xg_local": 3.89,
-        "xg_visitante": 2.62,
+        "xg_local": 3.99,
+        "xg_visitante": 2.76,
         "marcador_exacto": "3 - 2",
-        "prob_1": 68.8,
+        "prob_1": 68.0,
         "prob_x": 0.0,
-        "prob_2": 31.2,
-        "over_seg": 77.7,
-        "over_lin": 63.2,
-        "under_lin": 36.8,
-        "btts_si": 90.8,
-        "btts_no": 9.2,
-        "am1": 89.3,
-        "am2": 84.3,
+        "prob_2": 32.0,
+        "over_seg": 80.3,
+        "over_lin": 66.6,
+        "under_lin": 33.4,
+        "btts_si": 91.9,
+        "btts_no": 8.1,
+        "am1": 90.6,
+        "am2": 86.3,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Gana Florida Panthers (ML)",
-        "confianza": 68.8
+        "confianza": 68.0
       }
     },
     {
@@ -2390,31 +2385,30 @@
           "Adam Pelech (Day-To-Day)",
           "Ryan Pulock (Day-To-Day)",
           "Anthony Duclair (Injured Reserve)",
-          "Kyle Palmieri (Injured Reserve)",
-          "Alexander Romanov (Injured Reserve)"
+          "Kyle Palmieri (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Jonathan Huberdeau (Injured Reserve)",
           "Brennan Othmann (Injured Reserve)",
           "Kevin Bahl (Injured Reserve)"
         ],
-        "xg_local": 2.87,
+        "xg_local": 2.93,
         "xg_visitante": 1.97,
         "marcador_exacto": "2 - 1",
-        "prob_1": 65.5,
+        "prob_1": 66.4,
         "prob_x": 0.0,
-        "prob_2": 34.5,
-        "over_seg": 53.1,
-        "over_lin": 35.6,
-        "under_lin": 64.4,
-        "btts_si": 81.2,
-        "btts_no": 18.8,
-        "am1": 76.7,
-        "am2": 65.9,
+        "prob_2": 33.6,
+        "over_seg": 54.2,
+        "over_lin": 36.6,
+        "under_lin": 63.4,
+        "btts_si": 81.5,
+        "btts_no": 18.5,
+        "am1": 77.2,
+        "am2": 66.6,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Gana New York Islanders (ML)",
-        "confianza": 65.5
+        "confianza": 66.4
       }
     },
     {
@@ -2465,9 +2459,7 @@
         "rec_local": "15-13-5 • Ú5:P-P-P-P-G",
         "rec_visitante": "12-18-2 • Ú5:G-P-P-P-P",
         "bajas_local": [
-          "Alex Iafallo (Day-To-Day)",
-          "Dylan DeMelo (Injured Reserve)",
-          "Nick Bjugstad (Injured Reserve)"
+          "Alex Iafallo (Day-To-Day)"
         ],
         "bajas_visitante": [
           "Kevin Korchinski (Injured Reserve)",
@@ -2475,23 +2467,23 @@
           "Patrick Kane (Injured Reserve)",
           "Connor Bedard (Injured Reserve)"
         ],
-        "xg_local": 3.71,
+        "xg_local": 3.92,
         "xg_visitante": 2.06,
         "marcador_exacto": "3 - 2",
-        "prob_1": 75.1,
+        "prob_1": 77.3,
         "prob_x": 0.0,
-        "prob_2": 24.9,
-        "over_seg": 68.3,
-        "over_lin": 51.7,
-        "under_lin": 48.3,
-        "btts_si": 85.1,
-        "btts_no": 14.9,
-        "am1": 82.7,
-        "am2": 75.8,
+        "prob_2": 22.7,
+        "over_seg": 71.2,
+        "over_lin": 55.1,
+        "under_lin": 44.9,
+        "btts_si": 85.5,
+        "btts_no": 14.5,
+        "am1": 83.5,
+        "am2": 77.4,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 4.5 Goles (Over)",
-        "confianza": 68.3
+        "confianza": 71.2
       }
     },
     {
@@ -2514,26 +2506,25 @@
         ],
         "bajas_visitante": [
           "Tyler Tucker (Injured Reserve)",
-          "Dillon Dube (Injured Reserve)",
-          "Torey Krug (Injured Reserve)"
+          "Dillon Dube (Injured Reserve)"
         ],
         "xg_local": 3.0,
-        "xg_visitante": 3.07,
+        "xg_visitante": 3.16,
         "marcador_exacto": "2 - 3",
-        "prob_1": 48.9,
+        "prob_1": 47.5,
         "prob_x": 0.0,
-        "prob_2": 51.1,
-        "over_seg": 72.4,
-        "over_lin": 56.5,
-        "under_lin": 43.5,
-        "btts_si": 90.6,
-        "btts_no": 9.4,
-        "am1": 88.5,
-        "am2": 82.0,
+        "prob_2": 52.5,
+        "over_seg": 73.6,
+        "over_lin": 58.0,
+        "under_lin": 42.0,
+        "btts_si": 91.0,
+        "btts_no": 9.0,
+        "am1": 89.0,
+        "am2": 82.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 4.5 Goles (Over)",
-        "confianza": 72.4
+        "confianza": 73.6
       }
     },
     {
@@ -2590,30 +2581,29 @@
         "bajas_local": [
           "Mackie Samoskevich (Day-To-Day)",
           "Berkly Catton (Injured Reserve)",
-          "Philipp Grubauer (Injured Reserve)",
-          "Jared McCann (Injured Reserve)"
+          "Philipp Grubauer (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Jakob Chychrun (Injured Reserve)",
           "Jordan Kyrou (Injured Reserve)"
         ],
-        "xg_local": 3.25,
+        "xg_local": 3.34,
         "xg_visitante": 3.69,
         "marcador_exacto": "3 - 3",
-        "prob_1": 43.5,
+        "prob_1": 44.8,
         "prob_x": 0.0,
-        "prob_2": 56.5,
-        "over_seg": 82.1,
-        "over_lin": 69.1,
-        "under_lin": 30.9,
-        "btts_si": 93.7,
-        "btts_no": 6.3,
-        "am1": 92.5,
-        "am2": 88.5,
+        "prob_2": 55.2,
+        "over_seg": 83.0,
+        "over_lin": 70.3,
+        "under_lin": 29.7,
+        "btts_si": 94.0,
+        "btts_no": 6.0,
+        "am1": 92.9,
+        "am2": 89.1,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 5.5 Goles (Over)",
-        "confianza": 69.1
+        "confianza": 70.3
       }
     },
     {
@@ -2637,7 +2627,7 @@
           "Eeli Tolvanen (Injured Reserve)",
           "Pavel Dorofeyev (Injured Reserve)",
           "Gabe Perreault (Injured Reserve)",
-          "Oliver Bjorkstrand (Injured Reserve)"
+          "Alberts Smits (Injured Reserve)"
         ],
         "xg_local": 2.37,
         "xg_visitante": 2.06,
@@ -2671,31 +2661,30 @@
         "rec_visitante": "13-17-2 • Ú5:P-G-P-P-G",
         "bajas_local": [
           "Porter Martone (Day-To-Day)",
-          "Dan Vladar (Injured Reserve)",
-          "Nikita Grebenkin (Injured Reserve)"
+          "Dan Vladar (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Jonathan Huberdeau (Injured Reserve)",
           "Brennan Othmann (Injured Reserve)",
           "Kevin Bahl (Injured Reserve)"
         ],
-        "xg_local": 2.63,
+        "xg_local": 2.7,
         "xg_visitante": 2.34,
         "marcador_exacto": "2 - 2",
-        "prob_1": 55.0,
+        "prob_1": 56.2,
         "prob_x": 0.0,
-        "prob_2": 45.0,
-        "over_seg": 55.4,
-        "over_lin": 37.9,
-        "under_lin": 62.1,
-        "btts_si": 83.9,
-        "btts_no": 16.1,
-        "am1": 79.6,
-        "am2": 69.0,
+        "prob_2": 43.8,
+        "over_seg": 56.6,
+        "over_lin": 39.1,
+        "under_lin": 60.9,
+        "btts_si": 84.3,
+        "btts_no": 15.7,
+        "am1": 80.2,
+        "am2": 69.9,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Menos de 5.5 Goles (Under)",
-        "confianza": 62.1
+        "confianza": 60.9
       }
     },
     {
@@ -2717,26 +2706,25 @@
           "Adam Pelech (Day-To-Day)",
           "Ryan Pulock (Day-To-Day)",
           "Anthony Duclair (Injured Reserve)",
-          "Kyle Palmieri (Injured Reserve)",
-          "Alexander Romanov (Injured Reserve)"
+          "Kyle Palmieri (Injured Reserve)"
         ],
         "xg_local": 3.69,
-        "xg_visitante": 1.6,
+        "xg_visitante": 1.64,
         "marcador_exacto": "3 - 1",
-        "prob_1": 81.6,
+        "prob_1": 81.2,
         "prob_x": 0.0,
-        "prob_2": 18.4,
-        "over_seg": 60.9,
-        "over_lin": 43.5,
-        "under_lin": 56.5,
-        "btts_si": 77.8,
-        "btts_no": 22.2,
-        "am1": 74.8,
-        "am2": 67.0,
+        "prob_2": 18.8,
+        "over_seg": 61.5,
+        "over_lin": 44.2,
+        "under_lin": 55.8,
+        "btts_si": 78.6,
+        "btts_no": 21.4,
+        "am1": 75.6,
+        "am2": 67.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 4.5 Goles (Over)",
-        "confianza": 60.9
+        "confianza": 61.5
       }
     },
     {
@@ -2833,26 +2821,25 @@
         "bajas_visitante": [
           "Ivan Demidov (Day-To-Day)",
           "Zack Bolduc (Out)",
-          "Mike Matheson (Injured Reserve)",
-          "Chris Kreider (Injured Reserve)"
+          "Mike Matheson (Injured Reserve)"
         ],
         "xg_local": 2.46,
-        "xg_visitante": 2.17,
+        "xg_visitante": 2.23,
         "marcador_exacto": "2 - 2",
-        "prob_1": 55.2,
+        "prob_1": 54.2,
         "prob_x": 0.0,
-        "prob_2": 44.8,
-        "over_seg": 49.2,
-        "over_lin": 31.9,
-        "under_lin": 68.1,
-        "btts_si": 81.0,
-        "btts_no": 19.0,
-        "am1": 75.8,
-        "am2": 63.8,
+        "prob_2": 45.8,
+        "over_seg": 50.4,
+        "over_lin": 33.0,
+        "under_lin": 67.0,
+        "btts_si": 81.6,
+        "btts_no": 18.4,
+        "am1": 76.6,
+        "am2": 64.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Menos de 5.5 Goles (Under)",
-        "confianza": 68.1
+        "confianza": 67.0
       }
     },
     {
@@ -2875,27 +2862,25 @@
         ],
         "bajas_visitante": [
           "Elmer Soderblom (Injured Reserve)",
-          "Egor Chinakhov (Injured Reserve)",
-          "Nick Robertson (Injured Reserve)",
-          "Ryan Graves (Injured Reserve)"
+          "Egor Chinakhov (Injured Reserve)"
         ],
         "xg_local": 3.21,
-        "xg_visitante": 2.47,
+        "xg_visitante": 2.61,
         "marcador_exacto": "3 - 2",
-        "prob_1": 61.9,
+        "prob_1": 59.6,
         "prob_x": 0.0,
-        "prob_2": 38.1,
-        "over_seg": 67.0,
-        "over_lin": 50.2,
-        "under_lin": 49.8,
-        "btts_si": 87.8,
-        "btts_no": 12.2,
-        "am1": 85.1,
-        "am2": 77.5,
+        "prob_2": 40.4,
+        "over_seg": 69.0,
+        "over_lin": 52.5,
+        "under_lin": 47.5,
+        "btts_si": 88.9,
+        "btts_no": 11.1,
+        "am1": 86.4,
+        "am2": 79.2,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 4.5 Goles (Over)",
-        "confianza": 67.0
+        "confianza": 69.0
       }
     },
     {
@@ -2915,27 +2900,25 @@
           "Olli Maatta (Injured Reserve)"
         ],
         "bajas_visitante": [
-          "Alex Iafallo (Day-To-Day)",
-          "Dylan DeMelo (Injured Reserve)",
-          "Nick Bjugstad (Injured Reserve)"
+          "Alex Iafallo (Day-To-Day)"
         ],
         "xg_local": 3.65,
-        "xg_visitante": 2.23,
+        "xg_visitante": 2.35,
         "marcador_exacto": "3 - 2",
-        "prob_1": 71.8,
+        "prob_1": 69.9,
         "prob_x": 0.0,
-        "prob_2": 28.2,
-        "over_seg": 69.8,
-        "over_lin": 53.5,
-        "under_lin": 46.5,
-        "btts_si": 86.9,
-        "btts_no": 13.1,
-        "am1": 84.6,
-        "am2": 78.0,
+        "prob_2": 30.1,
+        "over_seg": 71.5,
+        "over_lin": 55.4,
+        "under_lin": 44.6,
+        "btts_si": 88.1,
+        "btts_no": 11.9,
+        "am1": 86.0,
+        "am2": 79.6,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Gana Minnesota Wild (ML)",
-        "confianza": 71.8
+        "pick_recomendado": "Más de 4.5 Goles (Over)",
+        "confianza": 71.5
       }
     },
     {
@@ -2953,29 +2936,28 @@
           "Josh Norris (Day-To-Day)",
           "Mattias Samuelsson (Injured Reserve)",
           "Noah Ostlund (Injured Reserve)",
-          "Tyson Kozak (Injured Reserve)",
-          "Matt Grzelcyk (Injured Reserve)"
+          "Tyson Kozak (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Tim Washe (Injured Reserve)"
         ],
-        "xg_local": 3.31,
+        "xg_local": 3.39,
         "xg_visitante": 3.6,
         "marcador_exacto": "3 - 3",
-        "prob_1": 45.7,
+        "prob_1": 46.9,
         "prob_x": 0.0,
-        "prob_2": 54.3,
-        "over_seg": 81.8,
-        "over_lin": 68.8,
-        "under_lin": 31.2,
-        "btts_si": 93.7,
-        "btts_no": 6.3,
-        "am1": 92.5,
-        "am2": 88.4,
+        "prob_2": 53.1,
+        "over_seg": 82.6,
+        "over_lin": 69.8,
+        "under_lin": 30.2,
+        "btts_si": 94.0,
+        "btts_no": 6.0,
+        "am1": 92.8,
+        "am2": 88.9,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 5.5 Goles (Over)",
-        "confianza": 68.8
+        "confianza": 69.8
       }
     },
     {
@@ -2994,7 +2976,7 @@
           "Cole McWard (Injured Reserve)",
           "Gavin McKenna (Injured Reserve)",
           "Chris Tanev (Injured Reserve)",
-          "Miles Wood (Injured Reserve)"
+          "Marshall Rifai (Injured Reserve)"
         ],
         "bajas_visitante": [],
         "xg_local": 2.18,
@@ -3076,26 +3058,25 @@
         ],
         "bajas_visitante": [
           "Lars Eller (Day-To-Day)",
-          "Garnet Hathaway (Out)",
-          "Jonah Gadjovich (Injured Reserve)"
+          "Garnet Hathaway (Out)"
         ],
         "xg_local": 1.99,
-        "xg_visitante": 2.81,
+        "xg_visitante": 2.89,
         "marcador_exacto": "1 - 2",
-        "prob_1": 35.7,
+        "prob_1": 34.5,
         "prob_x": 0.0,
-        "prob_2": 64.3,
-        "over_seg": 52.4,
-        "over_lin": 34.9,
-        "under_lin": 65.1,
-        "btts_si": 81.1,
-        "btts_no": 18.9,
-        "am1": 76.5,
-        "am2": 65.5,
+        "prob_2": 65.5,
+        "over_seg": 53.8,
+        "over_lin": 36.3,
+        "under_lin": 63.7,
+        "btts_si": 81.5,
+        "btts_no": 18.5,
+        "am1": 77.2,
+        "am2": 66.5,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Menos de 5.5 Goles (Under)",
-        "confianza": 65.1
+        "pick_recomendado": "Gana Florida Panthers (ML)",
+        "confianza": 65.5
       }
     },
     {
@@ -3160,26 +3141,25 @@
         ],
         "bajas_visitante": [
           "Tyler Tucker (Injured Reserve)",
-          "Dillon Dube (Injured Reserve)",
-          "Torey Krug (Injured Reserve)"
+          "Dillon Dube (Injured Reserve)"
         ],
         "xg_local": 2.78,
-        "xg_visitante": 2.27,
+        "xg_visitante": 2.34,
         "marcador_exacto": "2 - 2",
-        "prob_1": 58.7,
+        "prob_1": 57.5,
         "prob_x": 0.0,
-        "prob_2": 41.3,
-        "over_seg": 56.8,
-        "over_lin": 39.3,
-        "under_lin": 60.7,
-        "btts_si": 84.1,
-        "btts_no": 15.9,
-        "am1": 80.1,
-        "am2": 69.8,
+        "prob_2": 42.5,
+        "over_seg": 58.0,
+        "over_lin": 40.5,
+        "under_lin": 59.5,
+        "btts_si": 84.8,
+        "btts_no": 15.2,
+        "am1": 80.9,
+        "am2": 70.9,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Menos de 5.5 Goles (Under)",
-        "confianza": 60.7
+        "confianza": 59.5
       }
     },
     {
@@ -3277,29 +3257,28 @@
         "bajas_local": [
           "Mackie Samoskevich (Day-To-Day)",
           "Berkly Catton (Injured Reserve)",
-          "Philipp Grubauer (Injured Reserve)",
-          "Jared McCann (Injured Reserve)"
+          "Philipp Grubauer (Injured Reserve)"
         ],
         "bajas_visitante": [
           "Mavrik Bourque (Day-To-Day)"
         ],
-        "xg_local": 3.07,
+        "xg_local": 3.15,
         "xg_visitante": 3.1,
         "marcador_exacto": "3 - 3",
-        "prob_1": 49.5,
+        "prob_1": 50.8,
         "prob_x": 0.0,
-        "prob_2": 50.5,
-        "over_seg": 73.7,
-        "over_lin": 58.1,
-        "under_lin": 41.9,
-        "btts_si": 91.1,
-        "btts_no": 8.9,
-        "am1": 89.1,
-        "am2": 82.9,
+        "prob_2": 49.2,
+        "over_seg": 74.7,
+        "over_lin": 59.4,
+        "under_lin": 40.6,
+        "btts_si": 91.4,
+        "btts_no": 8.6,
+        "am1": 89.5,
+        "am2": 83.6,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Más de 4.5 Goles (Over)",
-        "confianza": 73.7
+        "pick_recomendado": "Más de 5.5 Goles (Over)",
+        "confianza": 59.4
       }
     }
   ]
