@@ -35,7 +35,7 @@
     .markets-grid .full-row { grid-column: span 2; border-top: 1px solid rgba(51, 65, 85, 0.6); padding-top: 5px; margin-top: 2px; }
     .markets-grid b { color: var(--text); }
     .markets-grid .odds { color: var(--gold); font-weight: 600; }
-    .pick-banner { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pick-banner { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
   </style>
 </head>
@@ -55,7 +55,7 @@
     let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false;
 
     function toVenezuelaTime(fecha, hora) {
-      if (!fecha || !hora || !fecha.includes('-') || !hora.includes(':')) return `${fecha} (${hora})`;
+      if (!fecha || !hora || !fecha.includes('-') || !hora.includes(':')) return `${fecha || ''} (${hora || '-'})`;
       const dt = new Date(`${fecha}T${hora}:00Z`);
       if (isNaN(dt)) return `${fecha} (${hora})`;
       const fVen = dt.toLocaleDateString('es-VE', { timeZone: 'America/Caracas', day: '2-digit', month: '2-digit' });
@@ -64,9 +64,11 @@
     }
 
     function calcCuota(prob) {
-      if (!prob || prob <= 0) return '-';
+      if (!prob || prob <= 0 || prob >= 100) return '-';
       const dec = (100 / prob).toFixed(2);
-      const am = prob >= 50 ? Math.round(-100 * prob / (100 - prob)) : `+${Math.round(100 * (100 - prob) / prob)}`;
+      const am = prob >= 50
+        ? Math.round(-100 * prob / (100 - prob))
+        : `+${Math.round(100 * (100 - prob) / prob)}`;
       return `${dec} (${am})`;
     }
 
@@ -80,7 +82,10 @@
         const select = document.getElementById('league-filter');
         select.innerHTML = '<option value="ALL">Todas las ligas</option>';
         [...new Set(allMatches.map(m => m.liga))].forEach(l => {
-          const opt = document.createElement('option'); opt.value = l; opt.textContent = l; select.appendChild(opt);
+          const opt = document.createElement('option');
+          opt.value = l;
+          opt.textContent = l;
+          select.appendChild(opt);
         });
         renderMatches();
       } catch (e) {
@@ -102,7 +107,7 @@
         `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
         (league === 'ALL' || m.liga === league) &&
         (!onlyFavs || favorites.includes(m.id)) &&
-        (!onlySafe || (m.stats && m.stats.confianza >= 70))
+        (!onlySafe || ((m.stats && m.stats.confianza) || 0) >= 70)
       );
 
       if (!filtered.length) {
@@ -113,54 +118,64 @@
       container.innerHTML = filtered.map(m => {
         const isFav = favorites.includes(m.id);
         const s = m.stats || {};
-        const isBasket = s.tipo === 'basketball';
+        const isBasket = s.tipo === 'basketball' || (m.liga || '').includes('NBA');
         const isHockey = s.tipo === 'hockey' || (m.liga || '').includes('NHL');
         const lbl = isBasket ? 'Proy' : 'xG';
-        const totalXg = ((s.xg_local || 0) + (s.xg_visitante || 0)).toFixed(2);
 
-        const p1 = s.prob_1 || 0, px = s.prob_x || 0, p2 = s.prob_2 || 0;
+        const xgL = Number(s.xg_local || 0);
+        const xgV = Number(s.xg_visitante || 0);
+        const totalProy = (xgL + xgV).toFixed(isBasket ? 1 : 2);
+        const diffProy = Math.abs(xgL - xgV).toFixed(isBasket ? 1 : 2);
+
+        const p1 = Number(s.prob_1 || 0);
+        const px = Number(s.prob_x || 0);
+        const p2 = Number(s.prob_2 || 0);
         const do1x = Math.min(99, +(p1 + px).toFixed(1));
         const do12 = Math.min(99, +(p1 + p2).toFixed(1));
         const dox2 = Math.min(99, +(px + p2).toFixed(1));
 
         const probs = (isBasket || isHockey) ? `
           <div class="probs two-cols">
-            <div class="prob-box">Local (1)<span>${p1}%</span><small>${calcCuota(p1)}</small></div>
-            <div class="prob-box">Visita (2)<span>${p2}%</span><small>${calcCuota(p2)}</small></div>
+            <div class="prob-box">Local (1)<span>${p1}%</span><small>Justa: ${calcCuota(p1)}</small></div>
+            <div class="prob-box">Visita (2)<span>${p2}%</span><small>Justa: ${calcCuota(p2)}</small></div>
           </div>` : `
           <div class="probs">
-            <div class="prob-box">Local (1)<span>${p1}%</span><small>${calcCuota(p1)}</small></div>
-            <div class="prob-box">Empate (X)<span>${px}%</span><small>${calcCuota(px)}</small></div>
-            <div class="prob-box">Visita (2)<span>${p2}%</span><small>${calcCuota(p2)}</small></div>
+            <div class="prob-box">Local (1)<span>${p1}%</span><small>Justa: ${calcCuota(p1)}</small></div>
+            <div class="prob-box">Empate (X)<span>${px}%</span><small>Justa: ${calcCuota(px)}</small></div>
+            <div class="prob-box">Visita (2)<span>${p2}%</span><small>Justa: ${calcCuota(p2)}</small></div>
           </div>`;
 
-        const markets = isBasket ? `
+        const markets = (isBasket || isHockey) ? `
           <div class="markets-grid">
-            <div>Proyección Total: <b>${s.total_pts || totalXg}</b></div>
-            <div>Diferencia: <b>${Math.abs((s.xg_local || 0) - (s.xg_visitante || 0)).toFixed(1)}</b></div>
-          </div>` : isHockey ? `
-          <div class="markets-grid">
-            <div>🎯 Goles Exactos: <b>${totalXg}</b></div>
-            <div>Over / Under ${s.linea_goles ?? 5.5}: <b>${s.over_lin ?? '-'}% / ${s.under_lin ?? '-'}%</b></div>
+            <div>Proyección Total: <b>${totalProy}</b></div>
+            <div>Diferencia: <b>${diffProy}</b></div>
           </div>` : `
           <div class="markets-grid">
-            <div>🎯 Goles Exactos: <b>${totalXg}</b></div>
-            <div>Ambos Marcan: <b>Sí ${s.btts_si ?? '-'}%</b> | No <b>${s.btts_no ?? '-'}%</b></div>
-            <div>1+AM: <b>${s.am1 ?? '-'}%</b> | 2+AM: <b>${s.am2 ?? '-'}%</b></div>
-            <div>🛡️ Doble Op.: <b>1X:${do1x}%</b> | <b>12:${do12}%</b> | <b>X2:${dox2}%</b></div>
-            <div class="full-row">💵 Cuota Mín. DO: <span class="odds">1X: ${calcCuota(do1x)}</span> | <span class="odds">12: ${calcCuota(do12)}</span> | <span class="odds">X2: ${calcCuota(dox2)}</span></div>
+            <div>Total xG: <b>${totalProy}</b></div>
+            <div>1X: <b>${do1x}%</b> <span class="odds">${calcCuota(do1x)}</span></div>
+            <div>12: <b>${do12}%</b> <span class="odds">${calcCuota(do12)}</span></div>
+            <div>X2: <b>${dox2}%</b> <span class="odds">${calcCuota(dox2)}</span></div>
           </div>`;
+
+        const isFinal = Boolean(s.marcador_real);
+        const boxLabel = isFinal ? 'Final' : 'Proy.';
+        const boxVal = isFinal ? s.marcador_real : (s.marcador_exacto || '-');
+        const minOdds = calcCuota(Number(s.confianza || 0));
 
         return `<div class="card">
           <div class="card-header"><span>${m.liga} • ${toVenezuelaTime(m.fecha, m.hora)}</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">${isFav ? '★' : '☆'}</button></div>
           <div class="teams-grid">
             <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local ?? '-'} • (${s.rec_local || '-'})</div></div>
-            <div class="score-box"><div class="score-label">Marcador</div><div class="score-val">${s.marcador_exacto || '-'}</div></div>
+        return `<div class="card">
+          <div class="card-header"><span>${m.liga} • ${toVenezuelaTime(m.fecha, m.hora)}</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">${isFav ? '★' : '☆'}</button></div>
+          <div class="teams-grid">
+            <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local ?? '-'} • (${s.rec_local || '-'})</div></div>
+            <div class="score-box"><div class="score-label">${boxLabel}</div><div class="score-val">${boxVal}</div></div>
             <div class="team-col"><div class="team-name">${m.visitante}</div><div class="team-sub">${lbl}: ${s.xg_visitante ?? '-'} • (${s.rec_visitante || '-'})</div></div>
           </div>
           ${probs}
           ${markets}
-          <div class="pick-banner"><span>🏆 ${s.pick_recomendado || '-'}</span><span>${s.confianza ?? '-'}%</span></div>
+          <div class="pick-banner"><span>🏆 ${s.pick_recomendado || '-'}</span><span>${s.confianza ?? '-'}% • mín ${minOdds}</span></div>
         </div>`;
       }).join('');
     }
