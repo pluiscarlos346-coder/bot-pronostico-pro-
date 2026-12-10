@@ -159,10 +159,62 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
     vid = str(v_obj.get("team", {}).get("id", ""))
     rec_l = (l_obj.get("records") or [{}])[0].get("summary", "Sin récord")
     rec_v = (v_obj.get("records") or [{}])[0].get("summary", "Sin récord")
-    pen_l = max(0.86, 1.0 - len(bl) * 0.03)
-    pen_v = max(0.86, 1.0 - len(bv) * 0.03)
+    pen_l = max(0.88, 1.0 - len(bl) * 0.025)
+    pen_v = max(0.88, 1.0 - len(bv) * 0.025)
     tag_u5_l = f" • {u5_l['txt']}" if u5_l.get("txt") else ""
     tag_u5_v = f" • {u5_v['txt']}" if u5_v.get("txt") else ""
+
+    if lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3:
+        tl, tv = tabla[lid], tabla[vid]
+        avg = max(1.0, sum(x["gf"] / x["pj"] for x in tabla.values()) / len(tabla))
+
+        gf_l_esp = (u5_l["hgf"] / u5_l["hpj"]) if u5_l.get("hpj", 0) >= 3 else (tl["gf"] / tl["pj"])
+        ga_l_esp = (u5_l["hga"] / u5_l["hpj"]) if u5_l.get("hpj", 0) >= 3 else (tl["ga"] / tl["pj"])
+        gf_v_esp = (u5_v["agf"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 3 else (tv["gf"] / tv["pj"])
+        ga_v_esp = (u5_v["aga"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 3 else (tv["ga"] / tv["pj"])
+
+        gf_l_mix = 0.40 * gf_l_esp + 0.60 * (tl["gf"] / tl["pj"])
+        ga_l_mix = 0.40 * ga_l_esp + 0.60 * (tl["ga"] / tl["pj"])
+        gf_v_mix = 0.40 * gf_v_esp + 0.60 * (tv["gf"] / tv["pj"])
+        ga_v_mix = 0.40 * ga_v_esp + 0.60 * (tv["ga"] / tv["pj"])
+
+        m_atq_l = 1.0 + (u5_l.get("mult_atq", 1.0) - 1.0) * 0.35
+        m_def_l = 1.0 + (u5_l.get("mult_def", 1.0) - 1.0) * 0.35
+        m_atq_v = 1.0 + (u5_v.get("mult_atq", 1.0) - 1.0) * 0.35
+        m_def_v = 1.0 + (u5_v.get("mult_def", 1.0) - 1.0) * 0.35
+
+        al = (gf_l_mix / avg) * m_atq_l
+        dl = (ga_l_mix / avg) * m_def_l
+        av = (gf_v_mix / avg) * m_atq_v
+        dv = (ga_v_mix / avg) * m_def_v
+
+        if dep == "soccer":
+            raw_l = (0.65 * (al * dv * avg) + 0.35 * avg) * 1.04 * pen_l
+            raw_v = (0.65 * (av * dl * avg) + 0.35 * avg) * 0.96 * pen_v
+            xgl = round(max(0.45, min(2.65, raw_l)), 2)
+            xgv = round(max(0.35, min(2.35, raw_v)), 2)
+            gfl = round(gf_l_esp, 2)
+            gal = round(ga_l_esp, 2)
+            gfv = round(gf_v_esp, 2)
+            gav = round(ga_v_esp, 2)
+            rl_txt = f"{rec_l} | Casa GF:{gfl} GA:{gal}{tag_u5_l}"
+            rv_txt = f"{rec_v} | Vis GF:{gfv} GA:{gav}{tag_u5_v}"
+            return xgl, xgv, rl_txt, rv_txt
+        elif dep == "hockey":
+            xgl = round(max(1.2, min(5.5, al * dv * avg * 1.04 * pen_l)), 2)
+            xgv = round(max(1.0, min(5.2, av * dl * avg * 0.96 * pen_v)), 2)
+            return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+        else:
+            xgl = round(max(85.0, min(140.0, al * dv * avg * 1.02 * pen_l)), 1)
+            xgv = round(max(85.0, min(140.0, av * dl * avg * 0.98 * pen_v)), 1)
+            return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+
+    if dep == "soccer":
+        return 1.35, 1.15, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+    elif dep == "hockey":
+        return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+    return 113.5, 111.0, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+
 
     if lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3:
         tl, tv = tabla[lid], tabla[vid]
