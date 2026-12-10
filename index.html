@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bot Pronósticos Pro</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.15); --warn-soft: rgba(244, 63, 94, 0.12); --text: #f8fafc; --muted: #94a3b8; --border: #334155; --gold: #f59e0b; }
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.15); --text: #f8fafc; --muted: #94a3b8; --border: #334155; --gold: #f59e0b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 14px; max-width: 800px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
@@ -26,8 +26,6 @@
     .score-box { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border); padding: 5px 9px; border-radius: 8px; text-align: center; }
     .score-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
     .score-val { font-size: 0.95rem; font-weight: 800; color: var(--accent); }
-    .injuries-box { background: var(--warn-soft); border: 1px solid rgba(244, 63, 94, 0.35); border-radius: 8px; padding: 8px 10px; margin-bottom: 12px; font-size: 0.75rem; color: #fecdd3; line-height: 1.35; }
-    .injuries-box strong { color: #fda4af; }
     .probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; text-align: center; }
     .probs.two-cols { grid-template-columns: repeat(2, 1fr); }
     .prob-box { background: rgba(15, 23, 42, 0.6); padding: 7px 6px; border-radius: 8px; font-size: 0.78rem; color: var(--muted); }
@@ -117,7 +115,6 @@
         const s = m.stats || {};
         const isBasket = s.tipo === 'basketball';
         const lbl = isBasket ? 'Proy' : 'xG';
-        const lin = s.linea_goles || 2.5;
         const totalXg = ((s.xg_local || 0) + (s.xg_visitante || 0)).toFixed(2);
 
         const p1 = s.prob_1 || 0, px = s.prob_x || 0, p2 = s.prob_2 || 0;
@@ -125,56 +122,48 @@
         const do12 = Math.min(99, +(p1 + p2).toFixed(1));
         const dox2 = Math.min(99, +(px + p2).toFixed(1));
 
-        const bL = (s.bajas_local && s.bajas_local.length) ? s.bajas_local.join(', ') : '';
-        const bV = (s.bajas_visitante && s.bajas_visitante.length) ? s.bajas_visitante.join(', ') : '';
-        const inj = (bL || bV) ? `<div class="injuries-box">🚑 <strong>Bajas reportadas:</strong><br>${bL ? `• <b>${m.local}:</b> ${bL}<br>` : ''}${bV ? `• <b>${m.visitante}:</b> ${bV}` : ''}</div>` : '';
+        const probs = isBasket ? `
+          <div class="probs two-cols">
+            <div class="prob-box">Local (1)<span>${p1}%</span><small>${calcCuota(p1)}</small></div>
+            <div class="prob-box">Visita (2)<span>${p2}%</span><small>${calcCuota(p2)}</small></div>
+          </div>` : `
+          <div class="probs">
+            <div class="prob-box">Local (1)<span>${p1}%</span><small>${calcCuota(p1)}</small></div>
+            <div class="prob-box">Empate (X)<span>${px}%</span><small>${calcCuota(px)}</small></div>
+            <div class="prob-box">Visita (2)<span>${p2}%</span><small>${calcCuota(p2)}</small></div>
+          </div>`;
 
-        const probs = isBasket
-          ? `<div class="probs two-cols">
-              <div class="prob-box">Local<span>${p1}%</span><small>Cuota: ${calcCuota(p1)}</small></div>
-              <div class="prob-box">Visita<span>${p2}%</span><small>Cuota: ${calcCuota(p2)}</small></div>
-            </div>`
-          : `<div class="probs">
-              <div class="prob-box">Local (1)<span>${p1}%</span><small>${calcCuota(p1)}</small></div>
-              <div class="prob-box">Empate (X)<span>${px}%</span><small>${calcCuota(px)}</small></div>
-              <div class="prob-box">Visita (2)<span>${p2}%</span><small>${calcCuota(p2)}</small></div>
-            </div>`;
-
-        const markets = isBasket
-          ? `<div class="markets-grid">
-              <div>Proyección Total: <b>${s.total_pts || totalXg} pts</b></div>
-              <div>Diferencia: <b>${Math.abs((s.xg_local || 0) - (s.xg_visitante || 0)).toFixed(1)} pts</b></div>
-            </div>`
-          : `<div class="markets-grid">
-              <div>🎯 Goles Exactos: <b>${totalXg}</b></div>
-              <div>Más 1.5 Goles: <b>${s.over_15 ?? '-'}%</b></div>
-              <div>Over / Under ${lin}: <b>${s.over_25 ?? '-'}% / ${s.under_25 ?? '-'}%</b></div>
-              <div>Ambos Marcan: <b>Sí ${s.btts_si ?? '-'}% | No ${s.btts_no ?? '-'}%</b></div>
-              <div>1+AM: <b>${s.am1 ?? '-'}%</b> | 2+AM: <b>${s.am2 ?? '-'}%</b></div>
-              <div>🛡️ Doble Op.: <b>1X:${do1x}% | 12:${do12}% | X2:${dox2}%</b></div>
-              <div class="full-row">💵 Cuota Mín. DO: <span class="odds">1X: ${calcCuota(do1x)} | 12: ${calcCuota(do12)} | X2: ${calcCuota(dox2)}</span></div>
-            </div>`;
+        const markets = isBasket ? `
+          <div class="markets-grid">
+            <div>Proyección Total: <b>${s.total_pts || totalXg}</b></div>
+            <div>Diferencia: <b>${Math.abs((s.xg_local || 0) - (s.xg_visitante || 0)).toFixed(1)}</b></div>
+          </div>` : `
+          <div class="markets-grid">
+            <div>🎯 Goles Exactos: <b>${totalXg}</b></div>
+            <div>Ambos Marcan: <b>Sí ${s.btts_si ?? '-'}%</b> | No <b>${s.btts_no ?? '-'}%</b></div>
+            <div>1+AM: <b>${s.am1 ?? '-'}%</b> | 2+AM: <b>${s.am2 ?? '-'}%</b></div>
+            <div>🛡️ Doble Op.: <b>1X:${do1x}%</b> | <b>12:${do12}%</b> | <b>X2:${dox2}%</b></div>
+            <div class="full-row">💵 Cuota Mín. DO: <span class="odds">1X: ${calcCuota(do1x)}</span> | <span class="odds">12: ${calcCuota(do12)}</span> | <span class="odds">X2: ${calcCuota(dox2)}</span></div>
+          </div>`;
 
         return `<div class="card">
-          <div class="card-header"><span>${m.liga} • ${toVenezuelaTime(m.fecha, m.hora)}</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">★</button></div>
+          <div class="card-header"><span>${m.liga} • ${toVenezuelaTime(m.fecha, m.hora)}</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">${isFav ? '★' : '☆'}</button></div>
           <div class="teams-grid">
-            <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local} • (${s.rec_local || '-'})</div></div>
-            <div class="score-box"><div class="score-label">Marcador</div><div class="score-val">${s.marcador_exacto || '-'}</div></div>
-            <div class="team-col"><div class="team-name">${m.visitante}</div><div class="team-sub">${lbl}: ${s.xg_visitante} • (${s.rec_visitante || '-'})</div></div>
+            <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local ?? '-'} • (${s.record_local || '-'})</div></div>
+            <div class="score-box"><div class="score-label">Marcador</div><div class="score-val">${s.marcador || '-'}</div></div>
+            <div class="team-col"><div class="team-name">${m.visitante}</div><div class="team-sub">${lbl}: ${s.xg_visitante ?? '-'} • (${s.record_visitante || '-'})</div></div>
           </div>
-          ${inj}
           ${probs}
           ${markets}
-          <div class="pick-banner"><span>🏆 ${s.pick_recomendado || 'Sin pick'}</span><span>${s.confianza || 0}%</span></div>
+          <div class="pick-banner"><span>🏆 ${s.pick_recomendado || '-'}</span><span>${s.confianza ?? '-'}%</span></div>
         </div>`;
       }).join('');
     }
 
     document.getElementById('search').addEventListener('input', renderMatches);
     document.getElementById('league-filter').addEventListener('change', renderMatches);
-    document.getElementById('fav-filter').addEventListener('click', function() { onlyFavs = !onlyFavs; this.classList.toggle('active'); renderMatches(); });
-    document.getElementById('safe-filter').addEventListener('click', function() { onlySafe = !onlySafe; this.classList.toggle('active'); renderMatches(); });
-
+    document.getElementById('fav-filter').addEventListener('click', e => { onlyFavs = !onlyFavs; e.target.classList.toggle('active', onlyFavs); renderMatches(); });
+    document.getElementById('safe-filter').addEventListener('click', e => { onlySafe = !onlySafe; e.target.classList.toggle('active', onlySafe); renderMatches(); });
     loadPicks();
   </script>
 </body>
