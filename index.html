@@ -114,6 +114,7 @@
         const isFav = favorites.includes(m.id);
         const s = m.stats || {};
         const isBasket = s.tipo === 'basketball';
+        const isHockey = s.tipo === 'hockey' || (m.liga || '').includes('NHL');
         const lbl = isBasket ? 'Proy' : 'xG';
         const totalXg = ((s.xg_local || 0) + (s.xg_visitante || 0)).toFixed(2);
 
@@ -122,7 +123,7 @@
         const do12 = Math.min(99, +(p1 + p2).toFixed(1));
         const dox2 = Math.min(99, +(px + p2).toFixed(1));
 
-        const probs = isBasket ? `
+        const probs = (isBasket || isHockey) ? `
           <div class="probs two-cols">
             <div class="prob-box">Local (1)<span>${p1}%</span><small>${calcCuota(p1)}</small></div>
             <div class="prob-box">Visita (2)<span>${p2}%</span><small>${calcCuota(p2)}</small></div>
@@ -137,6 +138,10 @@
           <div class="markets-grid">
             <div>Proyección Total: <b>${s.total_pts || totalXg}</b></div>
             <div>Diferencia: <b>${Math.abs((s.xg_local || 0) - (s.xg_visitante || 0)).toFixed(1)}</b></div>
+          </div>` : isHockey ? `
+          <div class="markets-grid">
+            <div>🎯 Goles Exactos: <b>${totalXg}</b></div>
+            <div>Over / Under ${s.linea_goles ?? 5.5}: <b>${s.over_lin ?? '-'}% / ${s.under_lin ?? '-'}%</b></div>
           </div>` : `
           <div class="markets-grid">
             <div>🎯 Goles Exactos: <b>${totalXg}</b></div>
