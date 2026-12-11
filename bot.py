@@ -227,10 +227,10 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
             xgv = round(max(94.0, min(130.0, raw_v)), 1)
             return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
 
-        if dep == "soccer":
+            if dep == "soccer":
         return 1.35, 1.15, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
     elif dep == "hockey":
-        return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+            return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
     return 113.5, 111.0, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
 
 def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
