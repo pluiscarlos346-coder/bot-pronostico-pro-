@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-12 05:15 UTC",
+  "actualizado": "2026-12-12 09:16 UTC",
   "total_partidos": 91,
   "partidos": [
     {
@@ -1852,7 +1852,7 @@
         "rec_local": "20-5 • Ú5:P-G-G-G-P",
         "rec_visitante": "5-18 • Ú5:P-G-P-P-P",
         "bajas_local": [
-          "De'Aaron Fox (Out)",
+          "De'Aaron Fox (Day-To-Day)",
           "Luke Kornet (Out)",
           "Tobias Harris (Out)",
           "Keldon Johnson (Out)",
@@ -2738,23 +2738,23 @@
           "Jakob Chychrun (Injured Reserve)",
           "Jordan Kyrou (Injured Reserve)"
         ],
-        "xg_local": 4.06,
+        "xg_local": 4.05,
         "xg_visitante": 2.89,
         "marcador_exacto": "4 - 2",
         "prob_1": 66.8,
         "prob_x": 0.0,
         "prob_2": 33.2,
-        "over_seg": 85.5,
-        "over_lin": 69.3,
-        "under_lin": 30.7,
+        "over_seg": 85.4,
+        "over_lin": 69.1,
+        "under_lin": 30.9,
         "btts_si": 92.8,
         "btts_no": 7.2,
-        "am1": 91.7,
+        "am1": 91.6,
         "am2": 87.7,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-        "confianza": 69.3
+        "confianza": 69.1
       }
     },
     {
@@ -2766,7 +2766,7 @@
       "visitante": "Vancouver Canucks",
       "stats": {
         "tipo": "hockey",
-        "rec_local": "13-13-2 • Ú5:G-G-P-G-G",
+        "rec_local": "13-14-2 • Ú5:G-P-G-G-P",
         "rec_visitante": "6-26-2 • Ú5:P-P-P-P-P",
         "bajas_local": [
           "Quinton Byfield (Out)"
@@ -2778,23 +2778,23 @@
           "Zeev Buium (Injured Reserve)",
           "Filip Chytil (Injured Reserve)"
         ],
-        "xg_local": 4.12,
-        "xg_visitante": 2.44,
+        "xg_local": 4.07,
+        "xg_visitante": 2.47,
         "marcador_exacto": "4 - 2",
-        "prob_1": 74.1,
+        "prob_1": 73.2,
         "prob_x": 0.0,
-        "prob_2": 25.9,
-        "over_seg": 81.8,
-        "over_lin": 63.9,
-        "under_lin": 36.1,
-        "btts_si": 89.8,
-        "btts_no": 10.2,
-        "am1": 88.3,
+        "prob_2": 26.8,
+        "over_seg": 81.7,
+        "over_lin": 63.6,
+        "under_lin": 36.4,
+        "btts_si": 89.9,
+        "btts_no": 10.1,
+        "am1": 88.5,
         "am2": 83.7,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Gana Los Angeles Kings (ML)",
-        "confianza": 74.1
+        "confianza": 73.2
       }
     },
     {
@@ -3017,22 +3017,22 @@
           "Matt Grzelcyk (Injured Reserve)"
         ],
         "xg_local": 3.48,
-        "xg_visitante": 2.56,
+        "xg_visitante": 2.55,
         "marcador_exacto": "3 - 2",
-        "prob_1": 64.3,
+        "prob_1": 64.5,
         "prob_x": 0.0,
-        "prob_2": 35.7,
-        "over_seg": 76.7,
-        "over_lin": 56.1,
-        "under_lin": 43.9,
-        "btts_si": 89.4,
-        "btts_no": 10.6,
-        "am1": 87.3,
-        "am2": 80.9,
+        "prob_2": 35.5,
+        "over_seg": 76.6,
+        "over_lin": 55.9,
+        "under_lin": 44.1,
+        "btts_si": 89.3,
+        "btts_no": 10.7,
+        "am1": 87.2,
+        "am2": 80.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Gana Ottawa Senators (ML)",
-        "confianza": 64.3
+        "confianza": 64.5
       }
     },
     {
@@ -3170,7 +3170,7 @@
       "visitante": "Vancouver Canucks",
       "stats": {
         "tipo": "hockey",
-        "rec_local": "14-18-3 • Ú5:P-G-P-G-P",
+        "rec_local": "15-18-3 • Ú5:G-P-G-P-G",
         "rec_visitante": "6-26-2 • Ú5:P-P-P-P-P",
         "bajas_local": [
           "Igor Chernyshov (Injured Reserve)",
@@ -3184,23 +3184,23 @@
           "Zeev Buium (Injured Reserve)",
           "Filip Chytil (Injured Reserve)"
         ],
-        "xg_local": 3.53,
-        "xg_visitante": 2.68,
+        "xg_local": 3.65,
+        "xg_visitante": 2.63,
         "marcador_exacto": "3 - 2",
-        "prob_1": 63.0,
+        "prob_1": 65.5,
         "prob_x": 0.0,
-        "prob_2": 37.0,
-        "over_seg": 78.7,
-        "over_lin": 58.7,
-        "under_lin": 41.3,
+        "prob_2": 34.5,
+        "over_seg": 79.4,
+        "over_lin": 59.8,
+        "under_lin": 40.2,
         "btts_si": 90.4,
         "btts_no": 9.6,
-        "am1": 88.5,
-        "am2": 82.6,
+        "am1": 88.6,
+        "am2": 82.9,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Gana San Jose Sharks (ML)",
-        "confianza": 63.0
+        "confianza": 65.5
       }
     }
   ]
