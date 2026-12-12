@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-12 01:16 UTC",
+  "actualizado": "2026-12-12 05:15 UTC",
   "total_partidos": 91,
   "partidos": [
     {
@@ -1714,26 +1714,26 @@
       "stats": {
         "tipo": "basketball",
         "rec_local": "8-15 • Ú5:G-P-G-G-G",
-        "rec_visitante": "16-8 • Ú5:P-G-G-G-G",
+        "rec_visitante": "16-8 • Ú5:G-G-G-G-G",
         "bajas_local": [
           "Grant Nelson (Day-To-Day)",
           "Moritz Wagner (Out)",
           "Nolan Traore (Out)"
         ],
         "bajas_visitante": [],
-        "xg_local": 101.7,
-        "xg_visitante": 113.0,
-        "marcador_exacto": "102 - 113",
-        "prob_1": 25.4,
+        "xg_local": 101.3,
+        "xg_visitante": 113.5,
+        "marcador_exacto": "101 - 114",
+        "prob_1": 23.8,
         "prob_x": 0.0,
-        "prob_2": 74.6,
-        "total_pts": 214.7,
+        "prob_2": 76.2,
+        "total_pts": 214.8,
         "lin_over": 208.5,
-        "prob_over": 67.7,
+        "prob_over": 68.0,
         "lin_under": 221.5,
-        "prob_under": 69.3,
-        "pick_recomendado": "Gana Boston Celtics (ML)",
-        "confianza": 74.6
+        "prob_under": 69.0,
+        "pick_recomendado": "Menos de 221.5 Puntos",
+        "confianza": 69.0
       }
     },
     {
@@ -1849,9 +1849,10 @@
       "visitante": "LA Clippers",
       "stats": {
         "tipo": "basketball",
-        "rec_local": "20-5 • Ú5:G-P-G-G-G",
+        "rec_local": "20-5 • Ú5:P-G-G-G-P",
         "rec_visitante": "5-18 • Ú5:P-G-P-P-P",
         "bajas_local": [
+          "De'Aaron Fox (Out)",
           "Luke Kornet (Out)",
           "Tobias Harris (Out)",
           "Keldon Johnson (Out)",
@@ -1862,19 +1863,19 @@
           "Bradley Beal (Out)",
           "Jordan Miller (Out)"
         ],
-        "xg_local": 115.0,
-        "xg_visitante": 98.2,
-        "marcador_exacto": "115 - 98",
-        "prob_1": 82.0,
+        "xg_local": 113.1,
+        "xg_visitante": 98.6,
+        "marcador_exacto": "113 - 99",
+        "prob_1": 79.9,
         "prob_x": 0.0,
-        "prob_2": 18.0,
-        "total_pts": 213.2,
-        "lin_over": 206.5,
-        "prob_over": 69.0,
-        "lin_under": 219.5,
-        "prob_under": 68.0,
-        "pick_recomendado": "Más de 206.5 Puntos",
-        "confianza": 69.0
+        "prob_2": 20.1,
+        "total_pts": 211.7,
+        "lin_over": 205.5,
+        "prob_over": 67.7,
+        "lin_under": 218.5,
+        "prob_under": 69.3,
+        "pick_recomendado": "Menos de 218.5 Puntos",
+        "confianza": 69.3
       }
     },
     {
@@ -2030,7 +2031,7 @@
       "visitante": "Washington Wizards",
       "stats": {
         "tipo": "basketball",
-        "rec_local": "16-8 • Ú5:P-G-G-G-G",
+        "rec_local": "16-8 • Ú5:G-G-G-G-G",
         "rec_visitante": "9-15 • Ú5:P-P-P-G-G",
         "bajas_local": [],
         "bajas_visitante": [
@@ -2040,18 +2041,18 @@
           "Jamir Watkins (Out)"
         ],
         "xg_local": 116.8,
-        "xg_visitante": 96.3,
-        "marcador_exacto": "117 - 96",
+        "xg_visitante": 95.4,
+        "marcador_exacto": "117 - 95",
         "prob_1": 82.0,
         "prob_x": 0.0,
         "prob_2": 18.0,
-        "total_pts": 213.1,
-        "lin_over": 206.5,
-        "prob_over": 68.8,
-        "lin_under": 219.5,
-        "prob_under": 68.2,
-        "pick_recomendado": "Más de 206.5 Puntos",
-        "confianza": 68.8
+        "total_pts": 212.2,
+        "lin_over": 205.5,
+        "prob_over": 69.0,
+        "lin_under": 218.5,
+        "prob_under": 68.0,
+        "pick_recomendado": "Más de 205.5 Puntos",
+        "confianza": 69.0
       }
     },
     {
@@ -2600,7 +2601,7 @@
       "visitante": "Florida Panthers",
       "stats": {
         "tipo": "hockey",
-        "rec_local": "10-17-3 • Ú5:P-P-P-P-P",
+        "rec_local": "10-17-4 • Ú5:P-P-P-P-P",
         "rec_visitante": "19-10-3 • Ú5:G-G-P-G-G",
         "bajas_local": [
           "Michael Rasmussen (Out)",
@@ -2612,23 +2613,23 @@
           "Garnet Hathaway (Day-To-Day)",
           "Jonah Gadjovich (Injured Reserve)"
         ],
-        "xg_local": 2.25,
-        "xg_visitante": 2.85,
+        "xg_local": 2.28,
+        "xg_visitante": 2.9,
         "marcador_exacto": "2 - 2",
-        "prob_1": 39.8,
+        "prob_1": 39.5,
         "prob_x": 0.0,
-        "prob_2": 60.2,
-        "over_seg": 64.0,
-        "over_lin": 40.2,
-        "under_lin": 59.8,
-        "btts_si": 84.3,
-        "btts_no": 15.7,
-        "am1": 80.4,
-        "am2": 70.4,
+        "prob_2": 60.5,
+        "over_seg": 65.2,
+        "over_lin": 41.6,
+        "under_lin": 58.4,
+        "btts_si": 84.8,
+        "btts_no": 15.2,
+        "am1": 81.1,
+        "am2": 71.5,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Menos de 6.5 Goles (incl. prórr.)",
-        "confianza": 70.3
+        "confianza": 69.0
       }
     },
     {
@@ -2768,7 +2769,7 @@
         "rec_local": "13-13-2 • Ú5:G-G-P-G-G",
         "rec_visitante": "6-26-2 • Ú5:P-P-P-P-P",
         "bajas_local": [
-          "Erik Gustafsson (Injured Reserve)"
+          "Quinton Byfield (Out)"
         ],
         "bajas_visitante": [
           "Jake DeBrusk (Day-To-Day)",
@@ -2841,7 +2842,7 @@
       "visitante": "Boston Bruins",
       "stats": {
         "tipo": "hockey",
-        "rec_local": "23-4-3 • Ú5:G-G-P-G-G",
+        "rec_local": "24-4-3 • Ú5:G-P-G-G-G",
         "rec_visitante": "18-11-1 • Ú5:G-P-G-P-G",
         "bajas_local": [
           "Nikolaj Ehlers (Out)"
@@ -2853,23 +2854,23 @@
           "David Pastrnak (Injured Reserve)",
           "Elias Lindholm (Injured Reserve)"
         ],
-        "xg_local": 3.62,
-        "xg_visitante": 2.24,
+        "xg_local": 3.59,
+        "xg_visitante": 2.23,
         "marcador_exacto": "3 - 2",
-        "prob_1": 71.2,
+        "prob_1": 71.0,
         "prob_x": 0.0,
-        "prob_2": 28.8,
-        "over_seg": 74.3,
-        "over_lin": 53.1,
-        "under_lin": 46.9,
-        "btts_si": 87.0,
-        "btts_no": 13.0,
-        "am1": 84.6,
-        "am2": 77.9,
+        "prob_2": 29.0,
+        "over_seg": 73.8,
+        "over_lin": 52.5,
+        "under_lin": 47.5,
+        "btts_si": 86.8,
+        "btts_no": 13.2,
+        "am1": 84.4,
+        "am2": 77.5,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 4.5 Goles (incl. prórr.)",
-        "confianza": 74.3
+        "confianza": 73.8
       }
     },
     {
@@ -2881,7 +2882,7 @@
       "visitante": "Columbus Blue Jackets",
       "stats": {
         "tipo": "hockey",
-        "rec_local": "15-14-2 • Ú5:P-G-P-P-P",
+        "rec_local": "16-14-2 • Ú5:G-P-P-P-G",
         "rec_visitante": "14-14-1 • Ú5:G-G-G-G-G",
         "bajas_local": [
           "Eeli Tolvanen (Injured Reserve)",
@@ -2891,23 +2892,23 @@
           "Alberts Smits (Injured Reserve)"
         ],
         "bajas_visitante": [],
-        "xg_local": 2.75,
+        "xg_local": 2.79,
         "xg_visitante": 2.7,
         "marcador_exacto": "2 - 2",
-        "prob_1": 50.9,
+        "prob_1": 51.5,
         "prob_x": 0.0,
-        "prob_2": 49.1,
-        "over_seg": 69.4,
-        "over_lin": 46.2,
-        "under_lin": 53.8,
-        "btts_si": 87.3,
-        "btts_no": 12.7,
-        "am1": 84.1,
-        "am2": 75.4,
+        "prob_2": 48.5,
+        "over_seg": 69.9,
+        "over_lin": 46.9,
+        "under_lin": 53.1,
+        "btts_si": 87.5,
+        "btts_no": 12.5,
+        "am1": 84.4,
+        "am2": 75.9,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
         "pick_recomendado": "Más de 4.5 Goles (incl. prórr.)",
-        "confianza": 69.4
+        "confianza": 69.9
       }
     },
     {
@@ -3043,7 +3044,7 @@
       "visitante": "Florida Panthers",
       "stats": {
         "tipo": "hockey",
-        "rec_local": "10-17-6 • Ú5:P-P-P-P-P",
+        "rec_local": "11-17-6 • Ú5:P-P-P-P-G",
         "rec_visitante": "19-10-3 • Ú5:G-G-P-G-G",
         "bajas_local": [
           "Porter Martone (Out)",
@@ -3055,23 +3056,23 @@
           "Garnet Hathaway (Day-To-Day)",
           "Jonah Gadjovich (Injured Reserve)"
         ],
-        "xg_local": 2.31,
-        "xg_visitante": 3.02,
-        "marcador_exacto": "2 - 3",
-        "prob_1": 38.2,
+        "xg_local": 2.36,
+        "xg_visitante": 2.91,
+        "marcador_exacto": "2 - 2",
+        "prob_1": 40.8,
         "prob_x": 0.0,
-        "prob_2": 61.8,
-        "over_seg": 67.4,
-        "over_lin": 44.2,
-        "under_lin": 55.8,
-        "btts_si": 85.7,
-        "btts_no": 14.3,
-        "am1": 82.3,
-        "am2": 73.3,
+        "prob_2": 59.2,
+        "over_seg": 66.6,
+        "over_lin": 43.1,
+        "under_lin": 56.9,
+        "btts_si": 85.6,
+        "btts_no": 14.4,
+        "am1": 82.1,
+        "am2": 72.8,
         "linea_seg": 4.5,
         "linea_goles": 5.5,
-        "pick_recomendado": "Más de 4.5 Goles (incl. prórr.)",
-        "confianza": 67.4
+        "pick_recomendado": "Menos de 6.5 Goles (incl. prórr.)",
+        "confianza": 67.5
       }
     },
     {
