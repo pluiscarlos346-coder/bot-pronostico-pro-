@@ -59,13 +59,43 @@ def obtener_tabla(dep, slug):
         pass
     return tabla
 
+def obtener_remates_partido(dep, slug, eid, tid):
+    if dep != "soccer" or not eid or not tid:
+        return None
+    url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/summary?event={eid}"
+    try:
+        data = leer_json(url, 6)
+        teams = data.get("boxscore", {}).get("teams", [])
+        sot_yo, sot_rv = None, None
+        for tm in teams:
+            t_id = str(tm.get("team", {}).get("id", ""))
+            stats = tm.get("statistics", [])
+            sot = None
+            for st in stats:
+                nom = st.get("name", "").lower()
+                if nom in ("shotsontarget", "shotsongoal"):
+                    val = str(st.get("displayValue", "0"))
+                    sot = float(val.split()[0])
+                    break
+            if sot is not None:
+                if t_id == str(tid):
+                    sot_yo = sot
+                else:
+                    sot_rv = sot
+        if sot_yo is not None and sot_rv is not None:
+            return sot_yo, sot_rv
+    except Exception:
+        pass
+    return None
+
 def obtener_ultimos5(dep, slug, tid, cache_u5):
     if tid in cache_u5:
         return cache_u5[tid]
     res = {
         "txt": "", "mult_atq": 1.0, "mult_def": 1.0,
         "hpj": 0, "hgf": 0.0, "hga": 0.0,
-        "apj": 0, "agf": 0.0, "aga": 0.0
+        "apj": 0, "agf": 0.0, "aga": 0.0,
+        "sot_f": None, "sot_c": None
     }
     if not tid:
         return res
@@ -78,7 +108,7 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
             comp = (e.get("competitions") or [{}])[0]
             st = comp.get("status", {}).get("type", {}).get("state", "")
             if st == "post":
-                terminados.append(comp)
+                terminados.append((e.get("id", ""), comp))
                 comps = comp.get("competitors", [])
                 yo = next((x for x in comps if str(x.get("id", x.get("team", {}).get("id", ""))) == str(tid)), None)
                 rv = next((x for x in comps if x is not yo), None)
@@ -99,7 +129,8 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
         if ult:
             letras = []
             pts = 0
-            for c in ult:
+            tot_sot_f, tot_sot_c, cnt_sot = 0.0, 0.0, 0
+            for eid_u, c in ult:
                 comps = c.get("competitors", [])
                 yo = next((x for x in comps if str(x.get("id", x.get("team", {}).get("id", ""))) == str(tid)), None)
                 rv = next((x for x in comps if x is not yo), None)
@@ -114,12 +145,24 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
                         pts += 1
                     else:
                         letras.append("P")
+
+                if dep == "soccer":
+                    rem = obtener_remates_partido(dep, slug, eid_u, tid)
+                    if rem:
+                        tot_sot_f += rem[0]
+                        tot_sot_c += rem[1]
+                        cnt_sot += 1
+
+            if cnt_sot >= 2:
+                res["sot_f"] = round(tot_sot_f / cnt_sot, 1)
+                res["sot_c"] = round(tot_sot_c / cnt_sot, 1)
+
             if letras:
                 n = len(letras)
                 rend = pts / (3.0 * n)
                 res["txt"] = f"Ú{n}:{'-'.join(letras)}"
-                res["mult_atq"] = round(0.93 + (rend * 0.14), 3)
-                res["mult_def"] = round(1.07 - (rend * 0.14), 3)
+                res["mult_atq"] = round(0.85 + (rend * 0.30), 3)
+                res["mult_def"] = round(1.15 - (rend * 0.30), 3)
     except Exception:
         pass
     cache_u5[tid] = res
@@ -180,6 +223,8 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
     pen_v = max(0.92, 1.0 - len(bv) * pen_step)
     tag_u5_l = f" • {u5_l['txt']}" if u5_l.get("txt") else ""
     tag_u5_v = f" • {u5_v['txt']}" if u5_v.get("txt") else ""
+    sot_txt_l = f" • Tiros:{u5_l['sot_f']}/{u5_l['sot_c']}" if u5_l.get("sot_f") is not None else ""
+    sot_txt_v = f" • Tiros:{u5_v['sot_f']}/{u5_v['sot_c']}" if u5_v.get("sot_f") is not None else ""
 
     if lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3:
         tl, tv = tabla[lid], tabla[vid]
@@ -190,16 +235,26 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
         gf_v_esp = (u5_v["agf"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 3 else (tv["gf"] / tv["pj"])
         ga_v_esp = (u5_v["aga"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 3 else (tv["ga"] / tv["pj"])
 
-        gf_l_mix = 0.35 * gf_l_esp + 0.65 * (tl["gf"] / tl["pj"])
-        ga_l_mix = 0.35 * ga_l_esp + 0.65 * (tl["ga"] / tl["pj"])
-        gf_v_mix = 0.35 * gf_v_esp + 0.65 * (tv["gf"] / tv["pj"])
-        ga_v_mix = 0.35 * ga_v_esp + 0.65 * (tv["ga"] / tv["pj"])
+        gf_l_mix = 0.65 * gf_l_esp + 0.35 * (tl["gf"] / tl["pj"])
+        ga_l_mix = 0.65 * ga_l_esp + 0.35 * (tl["ga"] / tl["pj"])
+        gf_v_mix = 0.65 * gf_v_esp + 0.35 * (tv["gf"] / tv["pj"])
+        ga_v_mix = 0.65 * ga_v_esp + 0.35 * (tv["ga"] / tv["pj"])
 
-        peso_u5 = 0.20 if dep == "basketball" else 0.30
+        peso_u5 = 0.35 if dep == "basketball" else 0.65
         m_atq_l = 1.0 + (u5_l.get("mult_atq", 1.0) - 1.0) * peso_u5
         m_def_l = 1.0 + (u5_l.get("mult_def", 1.0) - 1.0) * peso_u5
         m_atq_v = 1.0 + (u5_v.get("mult_atq", 1.0) - 1.0) * peso_u5
         m_def_v = 1.0 + (u5_v.get("mult_def", 1.0) - 1.0) * peso_u5
+
+        if dep == "soccer":
+            if u5_l.get("sot_f") is not None:
+                m_atq_l *= max(0.88, min(1.12, u5_l["sot_f"] / 4.2))
+            if u5_l.get("sot_c") is not None:
+                m_def_l *= max(0.88, min(1.12, u5_l["sot_c"] / 4.2))
+            if u5_v.get("sot_f") is not None:
+                m_atq_v *= max(0.88, min(1.12, u5_v["sot_f"] / 4.2))
+            if u5_v.get("sot_c") is not None:
+                m_def_v *= max(0.88, min(1.12, u5_v["sot_c"] / 4.2))
 
         al = (gf_l_mix / avg) * m_atq_l
         dl = (ga_l_mix / avg) * m_def_l
@@ -211,8 +266,8 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
             raw_v = (0.65 * (av * dl * avg) + 0.35 * avg) * 0.96 * pen_v
             xgl = round(max(0.45, min(2.65, raw_l)), 2)
             xgv = round(max(0.35, min(2.35, raw_v)), 2)
-            rl_txt = f"{rec_l} | Casa GF:{round(gf_l_esp, 2)} GA:{round(ga_l_esp, 2)}{tag_u5_l}"
-            rv_txt = f"{rec_v} | Vis GF:{round(gf_v_esp, 2)} GA:{round(ga_v_esp, 2)}{tag_u5_v}"
+            rl_txt = f"{rec_l} | Casa GF:{round(gf_l_esp, 2)} GA:{round(ga_l_esp, 2)}{tag_u5_l}{sot_txt_l}"
+            rv_txt = f"{rec_v} | Vis GF:{round(gf_v_esp, 2)} GA:{round(ga_v_esp, 2)}{tag_u5_v}{sot_txt_v}"
             return xgl, xgv, rl_txt, rv_txt
         elif dep == "hockey":
             raw_l = (0.75 * (al * dv * avg) + 0.25 * avg) * 1.03 * pen_l
@@ -228,11 +283,10 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
             return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
 
     if dep == "soccer":
-        return 1.35, 1.15, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+        return 1.35, 1.15, f"{rec_l}{tag_u5_l}{sot_txt_l}", f"{rec_v}{tag_u5_v}{sot_txt_v}"
     elif dep == "hockey":
         return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
     return 113.5, 111.0, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-    
 
 def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
     xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v)
@@ -262,10 +316,10 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
                     p2 += pij
                 if i > 0 and j > 0:
                     bt += pij
-                    if (i + j) >= 3:
-                        am1 += pij
-                    if (i + j) >= 4:
-                        am2 += pij
+                if (i + j) >= 3:
+                    am1 += pij
+                if (i + j) >= 4:
+                    am2 += pij
                 goles_tot = (i + j + 1) if (dep == "hockey" and i == j) else (i + j)
                 if goles_tot > lin:
                     over_lin += pij
@@ -355,7 +409,7 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
         (f"Más de {lin_over} Puntos", prob_over),
         (f"Menos de {lin_under} Puntos", prob_under)
     ]
-    rango_nba = [o for o in ops_nba if 54.0 <= o[1] <= 76.0]
+    rango_nba = [o for o in ops_nba if 54.0 <= o <= 76.0]
     pick, conf = max(rango_nba or ops_nba, key=lambda x: x[1])
     return {
         "tipo": dep,
@@ -405,38 +459,35 @@ def main():
                     l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
                     v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
                     local = l_obj.get("team", {}).get("displayName", "Local")
-                    visit = v_obj.get("team", {}).get("displayName", "Visita")
+                    visit = v_obj.get("team", {}).get("displayName", "Visitante")
                     lid = str(l_obj.get("team", {}).get("id", ""))
                     vid = str(v_obj.get("team", {}).get("id", ""))
-                    dt_raw = ev.get("date", "")
-                    fecha = dt_raw[:10] if len(dt_raw) >= 10 else ""
-                    hora = dt_raw[11:16] if len(dt_raw) >= 16 else ""
 
                     u5_l = obtener_ultimos5(dep, slug, lid, cache_u5)
                     u5_v = obtener_ultimos5(dep, slug, vid, cache_u5)
                     bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
-                    stats = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v)
+                    datos = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v)
+
                     partidos.append({
-                        "id": f"{slug}_{eid}",
+                        "id": eid,
                         "liga": liga_nom,
-                        "fecha": fecha,
-                        "hora": hora,
+                        "fecha": ev.get("date", ""),
                         "local": local,
                         "visitante": visit,
-                        "stats": stats
+                        **datos
                     })
-            except Exception as e:
-                print(f"ERROR: {liga_nom} ({f_str}) {e}")
+            except Exception:
+                continue
 
+    partidos.sort(key=lambda x: x.get("fecha", ""))
     salida = {
-        "actualizado": ahora.strftime("%Y-%m-%d %H:%M UTC"),
-        "total_partidos": len(partidos),
+        "actualizado": ahora.isoformat(),
+        "total": len(partidos),
         "partidos": partidos
     }
-
     with open("picks.json", "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, indent=2)
-    print(f"OK - Partidos guardados: {len(partidos)}")
 
 if __name__ == "__main__":
     main()
+                
