@@ -368,6 +368,14 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
         rango = [o for o in ops if 53.0 <= o[1] <= 75.0]
         pick, conf = max(rango or ops, key=lambda x: x[1])
 
+        tiros_l = tiros_v = tiros_tot = None
+        if dep == "soccer" and u5_l.get("sot_f") is not None and u5_v.get("sot_f") is not None:
+            sot_c_v = u5_v.get("sot_c") if u5_v.get("sot_c") is not None else 4.2
+            sot_c_l = u5_l.get("sot_c") if u5_l.get("sot_c") is not None else 4.2
+            tiros_l = round((u5_l["sot_f"] + sot_c_v) / 2.0, 1)
+            tiros_v = round((u5_v["sot_f"] + sot_c_l) / 2.0, 1)
+            tiros_tot = round(tiros_l + tiros_v, 1)
+
         return {
             "tipo": dep,
             "rec_local": rec_l,
@@ -376,6 +384,9 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
             "bajas_visitante": bv,
             "xg_local": xg_l,
             "xg_visitante": xg_v,
+            "tiros_local": tiros_l,
+            "tiros_visitante": tiros_v,
+            "tiros_total": tiros_tot,
             "marcador_exacto": marc,
             "prob_1": p1,
             "prob_x": px,
@@ -409,7 +420,7 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
         (f"Más de {lin_over} Puntos", prob_over),
         (f"Menos de {lin_under} Puntos", prob_under)
     ]
-    rango_nba = [o for o in ops_nba if 54.0 <= o <= 76.0]
+    rango_nba = [o for o in ops_nba if 54.0 <= o[1] <= 76.0]
     pick, conf = max(rango_nba or ops_nba, key=lambda x: x[1])
     return {
         "tipo": dep,
@@ -490,4 +501,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-                
