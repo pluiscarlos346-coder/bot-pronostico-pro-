@@ -49,14 +49,27 @@
     <button id="fav-filter">★ Favoritos</button>
     <button id="safe-filter">🔥 +70% Conf.</button>
     <button id="shots-filter">🎯 +9.4 Tiros</button>
+    <button id="corners-filter">🚩 +9.5 Córn.</button>
   </div>
   <div id="matches-container"><div class="empty">Cargando pronósticos...</div></div>
   <script>
-    let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false, onlyShots = false;
+    let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false, onlyShots = false, onlyCorners = false;
 
     function calcTiros(recL, recV) {
       const mL = (recL || '').match(/Tiros:\s*([\d.]+)\/([\d.]+)/i);
       const mV = (recV || '').match(/Tiros:\s*([\d.]+)\/([\d.]+)/i);
+      if (!mL || !mV) return null;
+      const lFav = parseFloat(mL[1]), lCon = parseFloat(mL[2]);
+      const vFav = parseFloat(mV[1]), vCon = parseFloat(mV[2]);
+      const proyL = +((lFav + vCon) / 2).toFixed(1);
+      const proyV = +((vFav + lCon) / 2).toFixed(1);
+      const total = +(proyL + proyV).toFixed(1);
+      return { proyL, proyV, total };
+    }
+
+    function calcCorners(recL, recV) {
+      const mL = (recL || '').match(/Córn:\s*([\d.]+)\/([\d.]+)/i);
+      const mV = (recV || '').match(/Córn:\s*([\d.]+)\/([\d.]+)/i);
       if (!mL || !mV) return null;
       const lFav = parseFloat(mL[1]), lCon = parseFloat(mL[2]);
       const vFav = parseFloat(mV[1]), vCon = parseFloat(mV[2]);
@@ -123,11 +136,13 @@
       const filtered = allMatches.filter(m => {
         const s = m.stats || m;
         const tiros = calcTiros(s.rec_local, s.rec_visitante);
+        const corns = calcCorners(s.rec_local, s.rec_visitante);
         return `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
           (league === 'ALL' || m.liga === league) &&
           (!onlyFavs || favorites.includes(m.id)) &&
           (!onlySafe || Number(s.confianza || 0) >= 70) &&
-          (!onlyShots || (tiros && tiros.total >= 9.4));
+          (!onlyShots || (tiros && tiros.total >= 9.4)) &&
+          (!onlyCorners || (corns && corns.total >= 9.5));
       });
 
       if (!filtered.length) {
@@ -149,6 +164,10 @@
         const tiros = calcTiros(s.rec_local, s.rec_visitante);
         const tirosHtml = tiros
           ? `<div style="grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 5px; margin-top: 2px;">🎯 Remates a puerta proy: <b style="color:${tiros.total >= 9.4 ? 'var(--accent)' : 'var(--text)'}">${tiros.total}</b> (${tiros.proyL} / ${tiros.proyV})</div>`
+          : '';
+        const corns = calcCorners(s.rec_local, s.rec_visitante);
+        const cornersHtml = corns
+          ? `<div style="grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 5px; margin-top: 2px;">🚩 Córneres proy: <b style="color:${corns.total >= 9.5 ? 'var(--accent)' : 'var(--text)'}">${corns.total}</b> (${corns.proyL} / ${corns.proyV})</div>`
           : '';
 
         const p1 = Number(s.prob_1 || 0);
@@ -180,6 +199,7 @@
             <div>12: <b>${do12}%</b> <span class="odds">${calcCuota(do12)}</span></div>
             <div>X2: <b>${dox2}%</b> <span class="odds">${calcCuota(dox2)}</span></div>
             ${tirosHtml}
+            ${cornersHtml}
           </div>`;
 
         const isFinal = Boolean(s.marcador_real);
@@ -206,6 +226,7 @@
     document.getElementById('fav-filter').addEventListener('click', e => { onlyFavs = !onlyFavs; e.target.classList.toggle('active', onlyFavs); renderMatches(); });
     document.getElementById('safe-filter').addEventListener('click', e => { onlySafe = !onlySafe; e.target.classList.toggle('active', onlySafe); renderMatches(); });
     document.getElementById('shots-filter').addEventListener('click', e => { onlyShots = !onlyShots; e.target.classList.toggle('active', onlyShots); renderMatches(); });
+    document.getElementById('corners-filter').addEventListener('click', e => { onlyCorners = !onlyCorners; e.target.classList.toggle('active', onlyCorners); renderMatches(); });
     loadPicks();
   </script>
 </body>
