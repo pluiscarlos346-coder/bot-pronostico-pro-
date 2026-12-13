@@ -67,23 +67,30 @@ def obtener_remates_partido(dep, slug, eid, tid):
         data = leer_json(url, 6)
         teams = data.get("boxscore", {}).get("teams", [])
         sot_yo, sot_rv = None, None
+        cor_yo, cor_rv = None, None
         for tm in teams:
             t_id = str(tm.get("team", {}).get("id", ""))
             stats = tm.get("statistics", [])
-            sot = None
+            sot, cor = None, None
             for st in stats:
                 nom = st.get("name", "").lower()
+                val_str = str(st.get("displayValue", "0")).split()[0]
                 if nom in ("shotsontarget", "shotsongoal"):
-                    val = str(st.get("displayValue", "0"))
-                    sot = float(val.split()[0])
-                    break
+                    sot = float(val_str)
+                elif nom in ("woncorners", "cornerkicks", "corners"):
+                    cor = float(val_str)
             if sot is not None:
                 if t_id == str(tid):
                     sot_yo = sot
                 else:
                     sot_rv = sot
+            if cor is not None:
+                if t_id == str(tid):
+                    cor_yo = cor
+                else:
+                    cor_rv = cor
         if sot_yo is not None and sot_rv is not None:
-            return sot_yo, sot_rv
+            return sot_yo, sot_rv, cor_yo, cor_rv
     except Exception:
         pass
     return None
@@ -95,7 +102,8 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
         "txt": "", "mult_atq": 1.0, "mult_def": 1.0,
         "hpj": 0, "hgf": 0.0, "hga": 0.0,
         "apj": 0, "agf": 0.0, "aga": 0.0,
-        "sot_f": None, "sot_c": None
+        "sot_f": None, "sot_c": None,
+        "cor_f": None, "cor_c": None
     }
     if not tid:
         return res
@@ -130,6 +138,7 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
             letras = []
             pts = 0
             tot_sot_f, tot_sot_c, cnt_sot = 0.0, 0.0, 0
+            tot_cor_f, tot_cor_c, cnt_cor = 0.0, 0.0, 0
             for eid_u, c in ult:
                 comps = c.get("competitors", [])
                 yo = next((x for x in comps if str(x.get("id", x.get("team", {}).get("id", ""))) == str(tid)), None)
@@ -152,10 +161,17 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
                         tot_sot_f += rem[0]
                         tot_sot_c += rem[1]
                         cnt_sot += 1
+                        if rem[2] is not None and rem[3] is not None:
+                            tot_cor_f += rem[2]
+                            tot_cor_c += rem[3]
+                            cnt_cor += 1
 
             if cnt_sot >= 2:
                 res["sot_f"] = round(tot_sot_f / cnt_sot, 1)
                 res["sot_c"] = round(tot_sot_c / cnt_sot, 1)
+            if cnt_cor >= 2:
+                res["cor_f"] = round(tot_cor_f / cnt_cor, 1)
+                res["cor_c"] = round(tot_cor_c / cnt_cor, 1)
 
             if letras:
                 n = len(letras)
@@ -212,7 +228,6 @@ def obtener_bajas(dep, slug, eid, lid, vid):
         except Exception:
             pass
     return bl, bv
-
 def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
     lid = str(l_obj.get("team", {}).get("id", ""))
     vid = str(v_obj.get("team", {}).get("id", ""))
@@ -225,6 +240,8 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
     tag_u5_v = f" • {u5_v['txt']}" if u5_v.get("txt") else ""
     sot_txt_l = f" • Tiros:{u5_l['sot_f']}/{u5_l['sot_c']}" if u5_l.get("sot_f") is not None else ""
     sot_txt_v = f" • Tiros:{u5_v['sot_f']}/{u5_v['sot_c']}" if u5_v.get("sot_f") is not None else ""
+    cor_txt_l = f" • Córn:{u5_l['cor_f']}/{u5_l['cor_c']}" if u5_l.get("cor_f") is not None else ""
+    cor_txt_v = f" • Córn:{u5_v['cor_f']}/{u5_v['cor_c']}" if u5_v.get("cor_f") is not None else ""
 
     if lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3:
         tl, tv = tabla[lid], tabla[vid]
@@ -235,55 +252,25 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
         gf_v_esp = (u5_v["agf"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 3 else (tv["gf"] / tv["pj"])
         ga_v_esp = (u5_v["aga"] / u5_v["apj"]) if u5_v.get("apj", 0) >= 3 else (tv["ga"] / tv["pj"])
 
-        gf_l_mix = 0.65 * gf_l_esp + 0.35 * (tl["gf"] / tl["pj"])
-        ga_l_mix = 0.65 * ga_l_esp + 0.35 * (tl["ga"] / tl["pj"])
-        gf_v_mix = 0.65 * gf_v_esp + 0.35 * (tv["gf"] / tv["pj"])
-        ga_v_mix = 0.65 * ga_v_esp + 0.35 * (tv["ga"] / tv["pj"])
-
-        peso_u5 = 0.35 if dep == "basketball" else 0.65
-        m_atq_l = 1.0 + (u5_l.get("mult_atq", 1.0) - 1.0) * peso_u5
-        m_def_l = 1.0 + (u5_l.get("mult_def", 1.0) - 1.0) * peso_u5
-        m_atq_v = 1.0 + (u5_v.get("mult_atq", 1.0) - 1.0) * peso_u5
-        m_def_v = 1.0 + (u5_v.get("mult_def", 1.0) - 1.0) * peso_u5
-
         if dep == "soccer":
-            if u5_l.get("sot_f") is not None:
-                m_atq_l *= max(0.88, min(1.12, u5_l["sot_f"] / 4.2))
-            if u5_l.get("sot_c") is not None:
-                m_def_l *= max(0.88, min(1.12, u5_l["sot_c"] / 4.2))
-            if u5_v.get("sot_f") is not None:
-                m_atq_v *= max(0.88, min(1.12, u5_v["sot_f"] / 4.2))
-            if u5_v.get("sot_c") is not None:
-                m_def_v *= max(0.88, min(1.12, u5_v["sot_c"] / 4.2))
-
-        al = (gf_l_mix / avg) * m_atq_l
-        dl = (ga_l_mix / avg) * m_def_l
-        av = (gf_v_mix / avg) * m_atq_v
-        dv = (ga_v_mix / avg) * m_def_v
-
-        if dep == "soccer":
-            raw_l = (0.65 * (al * dv * avg) + 0.35 * avg) * 1.04 * pen_l
-            raw_v = (0.65 * (av * dl * avg) + 0.35 * avg) * 0.96 * pen_v
-            xgl = round(max(0.45, min(2.65, raw_l)), 2)
-            xgv = round(max(0.35, min(2.35, raw_v)), 2)
-            rl_txt = f"{rec_l} | Casa GF:{round(gf_l_esp, 2)} GA:{round(ga_l_esp, 2)}{tag_u5_l}{sot_txt_l}"
-            rv_txt = f"{rec_v} | Vis GF:{round(gf_v_esp, 2)} GA:{round(ga_v_esp, 2)}{tag_u5_v}{sot_txt_v}"
-            return xgl, xgv, rl_txt, rv_txt
+            xg_l = (gf_l_esp / avg) * (ga_v_esp / avg) * avg * 1.12 * u5_l["mult_atq"] * u5_v["mult_def"] * pen_l
+            xg_v = (gf_v_esp / avg) * (ga_l_esp / avg) * avg * 0.90 * u5_v["mult_atq"] * u5_l["mult_def"] * pen_v
+            xg_l = round(min(4.5, max(0.25, xg_l)), 2)
+            xg_v = round(min(4.2, max(0.20, xg_v)), 2)
+            det_l = f"Casa GF:{round(gf_l_esp,2)} GA:{round(ga_l_esp,2)}"
+            det_v = f"Vis GF:{round(gf_v_esp,2)} GA:{round(ga_v_esp,2)}"
+            return xg_l, xg_v, f"{rec_l} | {det_l}{tag_u5_l}{sot_txt_l}{cor_txt_l}", f"{rec_v} | {det_v}{tag_u5_v}{sot_txt_v}{cor_txt_v}"
         elif dep == "hockey":
-            raw_l = (0.75 * (al * dv * avg) + 0.25 * avg) * 1.03 * pen_l
-            raw_v = (0.75 * (av * dl * avg) + 0.25 * avg) * 0.97 * pen_v
-            xgl = round(max(1.5, min(4.8, raw_l)), 2)
-            xgv = round(max(1.3, min(4.5, raw_v)), 2)
-            return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+            xg_l = (gf_l_esp / avg) * (ga_v_esp / avg) * avg * 1.06 * u5_l["mult_atq"] * u5_v["mult_def"] * pen_l
+            xg_v = (gf_v_esp / avg) * (ga_l_esp / avg) * avg * 0.95 * u5_v["mult_atq"] * u5_l["mult_def"] * pen_v
+            return round(min(6.0, max(1.2, xg_l)), 2), round(min(5.5, max(1.0, xg_v)), 2), f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
         else:
-            raw_l = (0.72 * (al * dv * avg) + 0.28 * avg) * 1.015 * pen_l
-            raw_v = (0.72 * (av * dl * avg) + 0.28 * avg) * 0.985 * pen_v
-            xgl = round(max(96.0, min(132.0, raw_l)), 1)
-            xgv = round(max(94.0, min(130.0, raw_v)), 1)
-            return xgl, xgv, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+            xg_l = ((gf_l_esp + ga_v_esp) / 2.0) * u5_l["mult_atq"] * u5_v["mult_def"] * pen_l + 1.8
+            xg_v = ((gf_v_esp + ga_l_esp) / 2.0) * u5_v["mult_atq"] * u5_l["mult_def"] * pen_v - 1.5
+            return round(min(145.0, max(85.0, xg_l)), 1), round(min(142.0, max(82.0, xg_v)), 1), f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
 
     if dep == "soccer":
-        return 1.35, 1.15, f"{rec_l}{tag_u5_l}{sot_txt_l}", f"{rec_v}{tag_u5_v}{sot_txt_v}"
+        return 1.35, 1.15, f"{rec_l}{tag_u5_l}{sot_txt_l}{cor_txt_l}", f"{rec_v}{tag_u5_v}{sot_txt_v}{cor_txt_v}"
     elif dep == "hockey":
         return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
     return 113.5, 111.0, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
@@ -376,6 +363,14 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
             tiros_v = round((u5_v["sot_f"] + sot_c_l) / 2.0, 1)
             tiros_tot = round(tiros_l + tiros_v, 1)
 
+        corn_l = corn_v = corn_tot = None
+        if dep == "soccer" and u5_l.get("cor_f") is not None and u5_v.get("cor_f") is not None:
+            cor_c_v = u5_v.get("cor_c") if u5_v.get("cor_c") is not None else 4.8
+            cor_c_l = u5_l.get("cor_c") if u5_l.get("cor_c") is not None else 4.8
+            corn_l = round((u5_l["cor_f"] + cor_c_v) / 2.0, 1)
+            corn_v = round((u5_v["cor_f"] + cor_c_l) / 2.0, 1)
+            corn_tot = round(corn_l + corn_v, 1)
+
         return {
             "tipo": dep,
             "rec_local": rec_l,
@@ -387,6 +382,9 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
             "tiros_local": tiros_l,
             "tiros_visitante": tiros_v,
             "tiros_total": tiros_tot,
+            "corn_local": corn_l,
+            "corn_visitante": corn_v,
+            "corn_total": corn_tot,
             "marcador_exacto": marc,
             "prob_1": p1,
             "prob_x": px,
