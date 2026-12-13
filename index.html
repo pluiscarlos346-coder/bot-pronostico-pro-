@@ -48,10 +48,23 @@
     <select id="league-filter"><option value="ALL">Todas las ligas</option></select>
     <button id="fav-filter">★ Favoritos</button>
     <button id="safe-filter">🔥 +70% Conf.</button>
+    <button id="shots-filter">🎯 +9.4 Tiros</button>
   </div>
   <div id="matches-container"><div class="empty">Cargando pronósticos...</div></div>
   <script>
-    let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false;
+    let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false, onlyShots = false;
+
+    function calcTiros(recL, recV) {
+      const mL = (recL || '').match(/Tiros:\s*([\d.]+)\/([\d.]+)/i);
+      const mV = (recV || '').match(/Tiros:\s*([\d.]+)\/([\d.]+)/i);
+      if (!mL || !mV) return null;
+      const lFav = parseFloat(mL[1]), lCon = parseFloat(mL[2]);
+      const vFav = parseFloat(mV[1]), vCon = parseFloat(mV[2]);
+      const proyL = +((lFav + vCon) / 2).toFixed(1);
+      const proyV = +((vFav + lCon) / 2).toFixed(1);
+      const total = +(proyL + proyV).toFixed(1);
+      return { proyL, proyV, total };
+    }
 
     function toVenezuelaTime(fecha, hora) {
       let dt = null;
@@ -109,10 +122,12 @@
       const league = document.getElementById('league-filter').value;
       const filtered = allMatches.filter(m => {
         const s = m.stats || m;
+        const tiros = calcTiros(s.rec_local, s.rec_visitante);
         return `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
           (league === 'ALL' || m.liga === league) &&
           (!onlyFavs || favorites.includes(m.id)) &&
-          (!onlySafe || Number(s.confianza || 0) >= 70);
+          (!onlySafe || Number(s.confianza || 0) >= 70) &&
+          (!onlyShots || (tiros && tiros.total >= 9.4));
       });
 
       if (!filtered.length) {
@@ -131,6 +146,10 @@
         const xgV = Number(s.xg_visitante || 0);
         const totalProy = (xgL + xgV).toFixed(isBasket ? 1 : 2);
         const diffProy = Math.abs(xgL - xgV).toFixed(isBasket ? 1 : 2);
+        const tiros = calcTiros(s.rec_local, s.rec_visitante);
+        const tirosHtml = tiros
+          ? `<div style="grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 5px; margin-top: 2px;">🎯 Remates a puerta proy: <b style="color:${tiros.total >= 9.4 ? 'var(--accent)' : 'var(--text)'}">${tiros.total}</b> (${tiros.proyL} / ${tiros.proyV})</div>`
+          : '';
 
         const p1 = Number(s.prob_1 || 0);
         const px = Number(s.prob_x || 0);
@@ -160,6 +179,7 @@
             <div>1X: <b>${do1x}%</b> <span class="odds">${calcCuota(do1x)}</span></div>
             <div>12: <b>${do12}%</b> <span class="odds">${calcCuota(do12)}</span></div>
             <div>X2: <b>${dox2}%</b> <span class="odds">${calcCuota(dox2)}</span></div>
+            ${tirosHtml}
           </div>`;
 
         const isFinal = Boolean(s.marcador_real);
@@ -185,6 +205,7 @@
     document.getElementById('league-filter').addEventListener('change', renderMatches);
     document.getElementById('fav-filter').addEventListener('click', e => { onlyFavs = !onlyFavs; e.target.classList.toggle('active', onlyFavs); renderMatches(); });
     document.getElementById('safe-filter').addEventListener('click', e => { onlySafe = !onlySafe; e.target.classList.toggle('active', onlySafe); renderMatches(); });
+    document.getElementById('shots-filter').addEventListener('click', e => { onlyShots = !onlyShots; e.target.classList.toggle('active', onlyShots); renderMatches(); });
     loadPicks();
   </script>
 </body>
