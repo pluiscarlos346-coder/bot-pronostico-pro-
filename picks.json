@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-14T13:43:55.243999+00:00",
+  "actualizado": "2026-12-14T17:29:03.228851+00:00",
   "total": 50,
   "partidos": [
     {
@@ -197,7 +197,7 @@
         "Kon Knueppel (Out)"
       ],
       "bajas_visitante": [
-        "Collin Murray-Boyles (Out)",
+        "Collin Murray-Boyles (Day-To-Day)",
         "Trayce Jackson-Davis (Out)"
       ],
       "xg_local": 111.1,
@@ -224,14 +224,14 @@
       "rec_local": "15-9 • Ú5:G-G-P-G-P",
       "rec_visitante": "8-16 • Ú5:P-G-G-G-P",
       "bajas_local": [
-        "Paul Reed (Out)",
-        "Javonte Green (Out)",
+        "Paul Reed (Day-To-Day)",
+        "Javonte Green (Day-To-Day)",
         "Jalen Duren (Out)",
         "Cade Cunningham (Out)",
         "Taurean Prince (Out)"
       ],
       "bajas_visitante": [
-        "Grant Nelson (Out)",
+        "Grant Nelson (Day-To-Day)",
         "Moritz Wagner (Out)",
         "Nolan Traore (Out)"
       ],
@@ -266,24 +266,25 @@
         "Paolo Banchero (Out)"
       ],
       "bajas_visitante": [
+        "Joel Embiid (Day-To-Day)",
         "Dominick Barlow (Day-To-Day)",
         "Jaylen Brown (Out)",
         "Dean Wade (Out)",
         "Ariel Hukporti (Out)"
       ],
       "xg_local": 114.5,
-      "xg_visitante": 91.8,
-      "marcador_exacto": "114 - 92",
+      "xg_visitante": 90.6,
+      "marcador_exacto": "114 - 91",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 206.3,
-      "lin_over": 199.5,
-      "prob_over": 69.3,
-      "lin_under": 212.5,
-      "prob_under": 67.7,
-      "pick_recomendado": "Más de 199.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 205.1,
+      "lin_over": 198.5,
+      "prob_over": 68.8,
+      "lin_under": 211.5,
+      "prob_under": 68.2,
+      "pick_recomendado": "Más de 198.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401892927",
@@ -295,18 +296,16 @@
       "rec_local": "11-17-6 • Ú5:P-P-P-P-G",
       "rec_visitante": "20-10-3 • Ú5:G-P-G-G-G",
       "bajas_local": [
-        "Travis Konecny (Day-To-Day)",
-        "Cam York (Day-To-Day)",
         "Porter Martone (Day-To-Day)",
         "Dan Vladar (Injured Reserve)",
         "Nikita Grebenkin (Injured Reserve)"
       ],
       "bajas_visitante": [
+        "Lars Eller (Day-To-Day)",
         "Matthew Tkachuk (Day-To-Day)",
-        "Lars Eller (Out)",
         "Jonah Gadjovich (Injured Reserve)"
       ],
-      "xg_local": 1.88,
+      "xg_local": 1.91,
       "xg_visitante": 3.06,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -315,20 +314,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "1 - 3",
-      "prob_1": 30.1,
+      "prob_1": 30.6,
       "prob_x": 0.0,
-      "prob_2": 69.9,
-      "over_seg": 60.8,
-      "over_lin": 37.3,
-      "under_lin": 62.7,
-      "btts_si": 80.8,
-      "btts_no": 19.2,
-      "am1": 87.0,
-      "am2": 72.6,
+      "prob_2": 69.4,
+      "over_seg": 61.4,
+      "over_lin": 37.9,
+      "under_lin": 62.1,
+      "btts_si": 81.2,
+      "btts_no": 18.8,
+      "am1": 87.3,
+      "am2": 73.1,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Menos de 6.5 Goles (incl. prórr.)",
-      "confianza": 73.3
+      "confianza": 72.8
     },
     {
       "id": "401910107",
@@ -340,9 +339,9 @@
       "rec_local": "17-8 • Ú5:G-G-G-G-G",
       "rec_visitante": "9-16 • Ú5:P-P-G-G-P",
       "bajas_local": [
-        "Neemias Queta (Out)",
-        "Paul George (Out)",
-        "Payton Pritchard (Out)"
+        "Neemias Queta (Day-To-Day)",
+        "Payton Pritchard (Day-To-Day)",
+        "Paul George (Day-To-Day)"
       ],
       "bajas_visitante": [
         "Kyshawn George (Day-To-Day)",
@@ -418,26 +417,25 @@
       "rec_local": "10-14 • Ú5:G-P-P-G-G",
       "rec_visitante": "16-8 • Ú5:G-G-P-G-G",
       "bajas_local": [
-        "Leonard Miller (Out)",
-        "Norman Powell (Out)",
+        "Leonard Miller (Day-To-Day)",
         "Caleb Wilson (Out)"
       ],
       "bajas_visitante": [
         "Pelle Larsson (Day-To-Day)"
       ],
-      "xg_local": 107.6,
+      "xg_local": 109.0,
       "xg_visitante": 119.9,
-      "marcador_exacto": "108 - 120",
-      "prob_1": 23.7,
+      "marcador_exacto": "109 - 120",
+      "prob_1": 26.2,
       "prob_x": 0.0,
-      "prob_2": 76.3,
-      "total_pts": 227.5,
-      "lin_over": 221.5,
-      "prob_over": 67.2,
-      "lin_under": 233.5,
-      "prob_under": 67.2,
-      "pick_recomendado": "Más de 221.5 Puntos",
-      "confianza": 67.2
+      "prob_2": 73.8,
+      "total_pts": 228.9,
+      "lin_over": 222.5,
+      "prob_over": 68.2,
+      "lin_under": 235.5,
+      "prob_under": 68.8,
+      "pick_recomendado": "Gana Miami Heat (ML)",
+      "confianza": 73.8
     },
     {
       "id": "401910109",
@@ -484,6 +482,7 @@
       "rec_local": "17-9 • Ú5:P-P-G-P-G",
       "rec_visitante": "14-10 • Ú5:G-P-G-G-G",
       "bajas_local": [
+        "Karim Lopez (Out)",
         "Ty Jerome (Out)",
         "Cameron Boozer (Out)",
         "GG Jackson (Out)",
@@ -496,19 +495,19 @@
         "Jimmy Butler III (Out)",
         "Kristaps Porzingis (Out)"
       ],
-      "xg_local": 100.7,
+      "xg_local": 99.5,
       "xg_visitante": 113.3,
-      "marcador_exacto": "101 - 113",
-      "prob_1": 23.1,
+      "marcador_exacto": "100 - 113",
+      "prob_1": 21.2,
       "prob_x": 0.0,
-      "prob_2": 76.9,
-      "total_pts": 214.0,
-      "lin_over": 207.5,
-      "prob_over": 68.5,
-      "lin_under": 220.5,
-      "prob_under": 68.5,
-      "pick_recomendado": "Más de 207.5 Puntos",
-      "confianza": 68.5
+      "prob_2": 78.8,
+      "total_pts": 212.8,
+      "lin_over": 206.5,
+      "prob_over": 68.0,
+      "lin_under": 219.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 219.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401910111",
@@ -521,22 +520,23 @@
       "rec_visitante": "13-12 • Ú5:P-P-P-G-P",
       "bajas_local": [],
       "bajas_visitante": [
+        "Andre Drummond (Day-To-Day)",
         "Jalen Brunson (Day-To-Day)",
         "Miles McBride (Out)",
         "Jordan Clarkson (Out)"
       ],
       "xg_local": 135.4,
-      "xg_visitante": 84.0,
-      "marcador_exacto": "135 - 84",
+      "xg_visitante": 83.0,
+      "marcador_exacto": "135 - 83",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 219.4,
-      "lin_over": 212.5,
+      "total_pts": 218.4,
+      "lin_over": 211.5,
       "prob_over": 69.5,
-      "lin_under": 225.5,
+      "lin_under": 224.5,
       "prob_under": 67.4,
-      "pick_recomendado": "Más de 212.5 Puntos",
+      "pick_recomendado": "Más de 211.5 Puntos",
       "confianza": 69.5
     },
     {
@@ -588,9 +588,9 @@
         "Josh Green (Out)"
       ],
       "bajas_visitante": [
+        "LaMelo Ball (Out)",
         "Terrence Shannon Jr. (Day-To-Day)",
         "Joan Beringer (Day-To-Day)",
-        "LaMelo Ball (Out)",
         "Jaylen Clark (Out)",
         "Donte DiVincenzo (Out)"
       ],
@@ -737,14 +737,14 @@
       "rec_local": "18-13-1 • Ú5:G-P-G-P-P",
       "rec_visitante": "20-10-3 • Ú5:G-P-G-G-G",
       "bajas_local": [
-        "Hampus Lindholm (Out)",
+        "Hampus Lindholm (Day-To-Day)",
         "Nikita Zadorov (Injured Reserve)",
         "David Pastrnak (Injured Reserve)",
         "Elias Lindholm (Injured Reserve)"
       ],
       "bajas_visitante": [
+        "Lars Eller (Day-To-Day)",
         "Matthew Tkachuk (Day-To-Day)",
-        "Lars Eller (Out)",
         "Jonah Gadjovich (Injured Reserve)"
       ],
       "xg_local": 2.65,
@@ -877,8 +877,8 @@
         "Ryan Graves (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "Anthony Cirelli (Out)",
-        "Nikita Kucherov (Out)",
+        "Nikita Kucherov (Day-To-Day)",
+        "Anthony Cirelli (Day-To-Day)",
         "Sam O'Reilly (Injured Reserve)",
         "Emil Lilleberg (Injured Reserve)",
         "Brandon Hagel (Injured Reserve)"
@@ -998,8 +998,8 @@
         "Nae'Qwan Tomlin (Out)"
       ],
       "bajas_visitante": [
-        "Dylan Harper (Out)",
-        "De'Aaron Fox (Out)",
+        "Dylan Harper (Day-To-Day)",
+        "De'Aaron Fox (Day-To-Day)",
         "Keldon Johnson (Out)",
         "Jayden Quaintance (Out)"
       ],
@@ -1274,9 +1274,9 @@
       "rec_local": "17-8 • Ú5:G-G-G-G-G",
       "rec_visitante": "9-16 • Ú5:P-P-G-G-P",
       "bajas_local": [
-        "Neemias Queta (Out)",
-        "Paul George (Out)",
-        "Payton Pritchard (Out)"
+        "Neemias Queta (Day-To-Day)",
+        "Payton Pritchard (Day-To-Day)",
+        "Paul George (Day-To-Day)"
       ],
       "bajas_visitante": [
         "Kyshawn George (Day-To-Day)",
@@ -1311,23 +1311,22 @@
         "Kon Knueppel (Out)"
       ],
       "bajas_visitante": [
-        "Yanic Konan Niederhauser (Out)",
         "Bradley Beal (Out)",
         "Jordan Miller (Out)"
       ],
       "xg_local": 116.6,
-      "xg_visitante": 97.5,
-      "marcador_exacto": "117 - 98",
+      "xg_visitante": 98.7,
+      "marcador_exacto": "117 - 99",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 214.1,
-      "lin_over": 207.5,
-      "prob_over": 68.8,
-      "lin_under": 220.5,
-      "prob_under": 68.2,
-      "pick_recomendado": "Más de 207.5 Puntos",
-      "confianza": 68.8
+      "total_pts": 215.3,
+      "lin_over": 208.5,
+      "prob_over": 69.3,
+      "lin_under": 221.5,
+      "prob_under": 67.7,
+      "pick_recomendado": "Más de 208.5 Puntos",
+      "confianza": 69.3
     },
     {
       "id": "401910119",
@@ -1339,8 +1338,8 @@
       "rec_local": "15-9 • Ú5:G-G-P-G-P",
       "rec_visitante": "10-14 • Ú5:P-G-P-P-P",
       "bajas_local": [
-        "Paul Reed (Out)",
-        "Javonte Green (Out)",
+        "Paul Reed (Day-To-Day)",
+        "Javonte Green (Day-To-Day)",
         "Jalen Duren (Out)",
         "Cade Cunningham (Out)",
         "Taurean Prince (Out)"
@@ -1374,7 +1373,7 @@
       "rec_local": "10-15 • Ú5:G-G-G-P-G",
       "rec_visitante": "14-10 • Ú5:G-P-G-G-G",
       "bajas_local": [
-        "Tyrese Haliburton (Out)",
+        "Tyrese Haliburton (Day-To-Day)",
         "Quenton Jackson (Out)",
         "Ben Sheppard (Out)"
       ],
@@ -1443,7 +1442,7 @@
       "rec_local": "8-16 • Ú5:P-G-G-G-P",
       "rec_visitante": "13-10 • Ú5:G-P-P-P-G",
       "bajas_local": [
-        "Grant Nelson (Out)",
+        "Grant Nelson (Day-To-Day)",
         "Moritz Wagner (Out)",
         "Nolan Traore (Out)"
       ],
@@ -1478,12 +1477,12 @@
       "rec_local": "10-14 • Ú5:P-P-G-G-P",
       "rec_visitante": "21-5 • Ú5:G-G-G-P-G",
       "bajas_local": [
-        "Collin Murray-Boyles (Out)",
+        "Collin Murray-Boyles (Day-To-Day)",
         "Trayce Jackson-Davis (Out)"
       ],
       "bajas_visitante": [
-        "Dylan Harper (Out)",
-        "De'Aaron Fox (Out)",
+        "Dylan Harper (Day-To-Day)",
+        "De'Aaron Fox (Day-To-Day)",
         "Keldon Johnson (Out)",
         "Jayden Quaintance (Out)"
       ],
@@ -1511,8 +1510,6 @@
       "rec_local": "11-17-6 • Ú5:P-P-P-P-G",
       "rec_visitante": "17-14-2 • Ú5:P-P-P-G-G",
       "bajas_local": [
-        "Travis Konecny (Day-To-Day)",
-        "Cam York (Day-To-Day)",
         "Porter Martone (Day-To-Day)",
         "Dan Vladar (Injured Reserve)",
         "Nikita Grebenkin (Injured Reserve)"
@@ -1524,7 +1521,7 @@
         "Oliver Bjorkstrand (Injured Reserve)",
         "Alberts Smits (Injured Reserve)"
       ],
-      "xg_local": 2.69,
+      "xg_local": 2.73,
       "xg_visitante": 1.97,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -1533,20 +1530,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "2 - 1",
-      "prob_1": 62.8,
+      "prob_1": 63.4,
       "prob_x": 0.0,
-      "prob_2": 37.2,
-      "over_seg": 56.4,
-      "over_lin": 32.5,
-      "under_lin": 67.5,
-      "btts_si": 80.2,
-      "btts_no": 19.8,
-      "am1": 84.4,
-      "am2": 68.4,
+      "prob_2": 36.6,
+      "over_seg": 57.1,
+      "over_lin": 33.2,
+      "under_lin": 66.8,
+      "btts_si": 80.4,
+      "btts_no": 19.6,
+      "am1": 84.8,
+      "am2": 69.0,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Menos de 5.5 Goles (incl. prórr.)",
-      "confianza": 67.5
+      "confianza": 66.8
     },
     {
       "id": "401910124",
@@ -1558,27 +1555,26 @@
       "rec_local": "10-14 • Ú5:G-P-P-G-G",
       "rec_visitante": "7-19 • Ú5:G-P-G-G-P",
       "bajas_local": [
-        "Leonard Miller (Out)",
-        "Norman Powell (Out)",
+        "Leonard Miller (Day-To-Day)",
         "Caleb Wilson (Out)"
       ],
       "bajas_visitante": [
         "Jaren Jackson Jr. (Out)",
         "Josh Green (Out)"
       ],
-      "xg_local": 113.0,
+      "xg_local": 114.4,
       "xg_visitante": 109.7,
-      "marcador_exacto": "113 - 110",
-      "prob_1": 57.8,
+      "marcador_exacto": "114 - 110",
+      "prob_1": 61.0,
       "prob_x": 0.0,
-      "prob_2": 42.2,
-      "total_pts": 222.7,
-      "lin_over": 216.5,
-      "prob_over": 67.7,
-      "lin_under": 229.5,
-      "prob_under": 69.3,
-      "pick_recomendado": "Menos de 229.5 Puntos",
-      "confianza": 69.3
+      "prob_2": 39.0,
+      "total_pts": 224.1,
+      "lin_over": 217.5,
+      "prob_over": 68.8,
+      "lin_under": 230.5,
+      "prob_under": 68.2,
+      "pick_recomendado": "Más de 217.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401910125",
@@ -1590,6 +1586,7 @@
       "rec_local": "17-9 • Ú5:P-P-G-P-G",
       "rec_visitante": "16-8 • Ú5:G-G-P-G-G",
       "bajas_local": [
+        "Karim Lopez (Out)",
         "Ty Jerome (Out)",
         "Cameron Boozer (Out)",
         "GG Jackson (Out)",
@@ -1598,19 +1595,19 @@
       "bajas_visitante": [
         "Pelle Larsson (Day-To-Day)"
       ],
-      "xg_local": 100.4,
+      "xg_local": 99.2,
       "xg_visitante": 122.5,
-      "marcador_exacto": "100 - 122",
+      "marcador_exacto": "99 - 122",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 222.9,
-      "lin_over": 216.5,
-      "prob_over": 68.2,
-      "lin_under": 229.5,
-      "prob_under": 68.8,
-      "pick_recomendado": "Menos de 229.5 Puntos",
-      "confianza": 68.8
+      "total_pts": 221.7,
+      "lin_over": 215.5,
+      "prob_over": 67.7,
+      "lin_under": 228.5,
+      "prob_under": 69.3,
+      "pick_recomendado": "Menos de 228.5 Puntos",
+      "confianza": 69.3
     },
     {
       "id": "401910126",
@@ -1626,23 +1623,24 @@
         "Karlo Matkovic (Out)"
       ],
       "bajas_visitante": [
+        "Andre Drummond (Day-To-Day)",
         "Jalen Brunson (Day-To-Day)",
         "Miles McBride (Out)",
         "Jordan Clarkson (Out)"
       ],
       "xg_local": 116.4,
-      "xg_visitante": 101.1,
-      "marcador_exacto": "116 - 101",
-      "prob_1": 81.1,
+      "xg_visitante": 99.9,
+      "marcador_exacto": "116 - 100",
+      "prob_1": 82.0,
       "prob_x": 0.0,
-      "prob_2": 18.9,
-      "total_pts": 217.5,
-      "lin_over": 211.5,
-      "prob_over": 67.2,
-      "lin_under": 223.5,
-      "prob_under": 67.2,
-      "pick_recomendado": "Más de 211.5 Puntos",
-      "confianza": 67.2
+      "prob_2": 18.0,
+      "total_pts": 216.3,
+      "lin_over": 209.5,
+      "prob_over": 69.3,
+      "lin_under": 222.5,
+      "prob_under": 67.7,
+      "pick_recomendado": "Más de 209.5 Puntos",
+      "confianza": 69.3
     },
     {
       "id": "401910127",
@@ -1654,14 +1652,14 @@
       "rec_local": "13-12 • Ú5:G-P-P-G-G",
       "rec_visitante": "3-21 • Ú5:P-P-P-G-P",
       "bajas_local": [
-        "Isaiah Hartenstein (Out)",
+        "Isaiah Hartenstein (Day-To-Day)",
         "Jalen Williams (Out)",
         "Thomas Sorber (Out)",
         "Cason Wallace (Out)",
         "Chet Holmgren (Out)"
       ],
       "bajas_visitante": [
-        "Keegan Murray (Out)",
+        "Keegan Murray (Day-To-Day)",
         "Ben Simmons (Out)"
       ],
       "xg_local": 125.4,
@@ -1807,9 +1805,9 @@
       "rec_local": "19-7 • Ú5:G-G-G-P-G",
       "rec_visitante": "18-6 • Ú5:G-P-G-G-P",
       "bajas_local": [
+        "LaMelo Ball (Out)",
         "Terrence Shannon Jr. (Day-To-Day)",
         "Joan Beringer (Day-To-Day)",
-        "LaMelo Ball (Out)",
         "Jaylen Clark (Out)",
         "Donte DiVincenzo (Out)"
       ],
