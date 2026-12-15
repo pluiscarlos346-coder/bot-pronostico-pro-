@@ -137,7 +137,7 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
         "sot_f": None, "sot_c": None,
         "cor_f": None, "cor_c": None
     }
-        if not tid:
+    if not tid:
         return res
     slug_hist = "all" if dep == "soccer" else slug
     url = f"{HOST}/apis/site/v2/sports/{dep}/{slug_hist}/teams/{tid}/schedule"
