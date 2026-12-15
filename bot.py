@@ -4,16 +4,47 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 COMPETICIONES = [
+    # Ligas Top Europa
     ("soccer", "esp.1", "LaLiga (España)"),
     ("soccer", "eng.1", "Premier League (Inglaterra)"),
     ("soccer", "ita.1", "Serie A (Italia)"),
     ("soccer", "ger.1", "Bundesliga (Alemania)"),
     ("soccer", "fra.1", "Ligue 1 (Francia)"),
+    # Segundas y Otras Ligas Europa (con tiros y córners)
+    ("soccer", "eng.2", "Championship (Inglaterra 2ª)"),
+    ("soccer", "esp.2", "LaLiga 2 (España)"),
+    ("soccer", "ita.2", "Serie B (Italia)"),
+    ("soccer", "ger.2", "2. Bundesliga (Alemania)"),
+    ("soccer", "fra.2", "Ligue 2 (Francia)"),
+    ("soccer", "ned.1", "Eredivisie (Países Bajos)"),
+    ("soccer", "por.1", "Primeira Liga (Portugal)"),
+    ("soccer", "tur.1", "Süper Lig (Turquía)"),
+    ("soccer", "bel.1", "Pro League (Bélgica)"),
+    ("soccer", "sco.1", "Premiership (Escocia)"),
+    # Copas Nacionales e Internacionales (activas entre semana)
+    ("soccer", "esp.copa_del_rey", "Copa del Rey (España)"),
+    ("soccer", "eng.league_cup", "Carabao Cup (Inglaterra)"),
+    ("soccer", "eng.fa", "FA Cup (Inglaterra)"),
+    ("soccer", "ita.coppa_italia", "Coppa Italia (Italia)"),
+    ("soccer", "fra.coupe_de_france", "Coupe de France"),
+    ("soccer", "ger.dfb_pokal", "DFB-Pokal (Alemania)"),
     ("soccer", "uefa.champions", "UEFA Champions League"),
     ("soccer", "uefa.europa", "UEFA Europa League"),
+    ("soccer", "uefa.europa.conf", "UEFA Conference League"),
+    # América y Resto del Mundo
+    ("soccer", "bra.1", "Brasileirão (Brasil)"),
+    ("soccer", "arg.1", "Liga Profesional (Argentina)"),
+    ("soccer", "col.1", "Liga BetPlay (Colombia)"),
+    ("soccer", "mex.1", "Liga MX (México)"),
+    ("soccer", "usa.1", "MLS (EE. UU.)"),
+    ("soccer", "sau.1", "Saudi Pro League (Arabia)"),
     ("soccer", "conmebol.libertadores", "Copa Libertadores"),
+    ("soccer", "conmebol.sudamericana", "Copa Sudamericana"),
+    # Otros Deportes
     ("basketball", "nba", "NBA (Baloncesto)"),
     ("hockey", "nhl", "NHL (Hockey)")
+]
+
 ]
 
 HOST = "https://site.api.espn.com"
