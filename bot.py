@@ -93,7 +93,7 @@ def obtener_tabla(dep, slug):
 def obtener_remates_partido(dep, slug, eid, tid):
     if dep != "soccer" or not eid or not tid:
         return None
-     url = f"{HOST}/apis/site/v2/sports/soccer/all/summary?event={eid}"
+    url = f"{HOST}/apis/site/v2/sports/soccer/all/summary?event={eid}"
     try:
         
         data = leer_json(url, 6)
