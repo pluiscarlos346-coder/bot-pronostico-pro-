@@ -45,7 +45,7 @@ COMPETICIONES = [
     ("hockey", "nhl", "NHL (Hockey)")
 ]
 
-]
+
 
 HOST = "https://site.api.espn.com"
 HDR = {"User-Agent": "Mozilla/5.0"}
