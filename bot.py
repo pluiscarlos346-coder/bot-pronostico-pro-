@@ -93,8 +93,8 @@ def obtener_tabla(dep, slug):
 def obtener_remates_partido(dep, slug, eid, tid):
     if dep != "soccer" or not eid or not tid:
         return None
-    url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/summary?event={eid}"
-    try:
+          url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/summary?event={eid}"
+  try:
         data = leer_json(url, 6)
         teams = data.get("boxscore", {}).get("teams", [])
         sot_yo, sot_rv = None, None
@@ -138,7 +138,9 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
     }
     if not tid:
         return res
-    url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/teams/{tid}/schedule"
+        url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/teams/{tid}/schedule"
+
+    
     try:
         data = leer_json(url, 8)
         evs = data.get("events", [])
