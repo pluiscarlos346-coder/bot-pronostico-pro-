@@ -301,10 +301,21 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
             return round(min(145.0, max(85.0, xg_l)), 1), round(min(142.0, max(82.0, xg_v)), 1), f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
 
     if dep == "soccer":
-        return 1.35, 1.15, f"{rec_l}{tag_u5_l}{sot_txt_l}{cor_txt_l}", f"{rec_v}{tag_u5_v}{sot_txt_v}{cor_txt_v}"
+        if u5_l.get("sot_f") is not None and u5_v.get("sot_f") is not None:
+            sot_c_v = u5_v.get("sot_c") if u5_v.get("sot_c") is not None else 4.2
+            sot_c_l = u5_l.get("sot_c") if u5_l.get("sot_c") is not None else 4.2
+            xg_l = ((u5_l["sot_f"] + sot_c_v) / 2.0) * 0.31 * 1.08 * u5_l["mult_atq"] * u5_v["mult_def"] * pen_l
+            xg_v = ((u5_v["sot_f"] + sot_c_l) / 2.0) * 0.31 * 0.92 * u5_v["mult_atq"] * u5_l["mult_def"] * pen_v
+        else:
+            xg_l = 1.35 * u5_l["mult_atq"] * u5_v["mult_def"] * pen_l
+            xg_v = 1.15 * u5_v["mult_atq"] * u5_l["mult_def"] * pen_v
+        xg_l = round(min(4.2, max(0.25, xg_l)), 2)
+        xg_v = round(min(4.0, max(0.20, xg_v)), 2)
+        return xg_l, xg_v, f"{rec_l}{tag_u5_l}{sot_txt_l}{cor_txt_l}", f"{rec_v}{tag_u5_v}{sot_txt_v}{cor_txt_v}"
     elif dep == "hockey":
         return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
     return 113.5, 111.0, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
+
 
 def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
     xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v)
