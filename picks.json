@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T12:42:59.185397+00:00",
+  "actualizado": "2026-12-16T16:29:40.396395+00:00",
   "total": 112,
   "partidos": [
     {
@@ -783,24 +783,25 @@
         "Ben Sheppard (Out)"
       ],
       "bajas_visitante": [
+        "Stephen Curry (Day-To-Day)",
         "Draymond Green (Day-To-Day)",
         "Moses Moody (Out)",
         "Jimmy Butler III (Out)",
         "Kristaps Porzingis (Out)"
       ],
       "xg_local": 116.8,
-      "xg_visitante": 96.5,
-      "marcador_exacto": "117 - 96",
+      "xg_visitante": 95.3,
+      "marcador_exacto": "117 - 95",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 213.3,
-      "lin_over": 206.5,
-      "prob_over": 69.3,
-      "lin_under": 219.5,
-      "prob_under": 67.7,
-      "pick_recomendado": "Más de 206.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 212.1,
+      "lin_over": 205.5,
+      "prob_over": 68.8,
+      "lin_under": 218.5,
+      "prob_under": 68.2,
+      "pick_recomendado": "Más de 205.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401910121",
@@ -920,8 +921,8 @@
         "Trayce Jackson-Davis (Out)"
       ],
       "bajas_visitante": [
-        "Dylan Harper (Out)",
-        "Luke Kornet (Out)",
+        "Luke Kornet (Day-To-Day)",
+        "Dylan Harper (Day-To-Day)",
         "Jayden Quaintance (Out)",
         "De'Aaron Fox (Out)",
         "Keldon Johnson (Out)"
@@ -1128,24 +1129,25 @@
         "Alperen Sengun (Day-To-Day)"
       ],
       "bajas_visitante": [
+        "Kasparas Jakucionis (Out)",
         "Nate Ament (Day-To-Day)",
         "Jaime Jaquez Jr. (Out)",
         "Kyle Kuzma (Day-To-Day)",
         "Myles Turner (Out)"
       ],
       "xg_local": 134.2,
-      "xg_visitante": 88.7,
-      "marcador_exacto": "134 - 89",
+      "xg_visitante": 87.6,
+      "marcador_exacto": "134 - 88",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 222.9,
-      "lin_over": 216.5,
-      "prob_over": 68.2,
-      "lin_under": 229.5,
-      "prob_under": 68.8,
-      "pick_recomendado": "Menos de 229.5 Puntos",
-      "confianza": 68.8
+      "total_pts": 221.8,
+      "lin_over": 215.5,
+      "prob_over": 68.0,
+      "lin_under": 228.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 228.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401892943",
@@ -2202,7 +2204,7 @@
         "Elias Lindholm (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "Robert Thomas (Out)",
+        "Robert Thomas (Day-To-Day)",
         "Tyler Tucker (Injured Reserve)",
         "Dillon Dube (Injured Reserve)",
         "Torey Krug (Injured Reserve)"
@@ -2241,8 +2243,8 @@
       "rec_local": "18-11-4 • Ú5:P-P-P-G-P",
       "rec_visitante": "14-18-3 • Ú5:P-G-G-P-P",
       "bajas_local": [
+        "Nikita Kucherov (Day-To-Day)",
         "Andrei Vasilevskiy (Day-To-Day)",
-        "Nikita Kucherov (Out)",
         "Emil Lilleberg (Injured Reserve)",
         "Brandon Hagel (Injured Reserve)",
         "Pontus Holmberg (Injured Reserve)"
@@ -2330,8 +2332,8 @@
         "Jordan Kyrou (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "John Gibson (Out)",
-        "Michael Rasmussen (Out)",
+        "John Gibson (Day-To-Day)",
+        "Michael Rasmussen (Day-To-Day)",
         "Mason Appleton (Injured Reserve)",
         "Sam Montembeault (Injured Reserve)"
       ],
@@ -2502,9 +2504,9 @@
         "Spencer Jones (Out)"
       ],
       "bajas_visitante": [
+        "Mouhamed Gueye (Out)",
         "CJ McCollum (Out)",
         "Jalen Johnson (Out)",
-        "Mouhamed Gueye (Out)",
         "Asa Newell (Out)",
         "Henri Veesaar (Out)"
       ],
@@ -3385,24 +3387,25 @@
         "Trayce Jackson-Davis (Out)"
       ],
       "bajas_visitante": [
+        "Stephen Curry (Day-To-Day)",
         "Draymond Green (Day-To-Day)",
         "Moses Moody (Out)",
         "Jimmy Butler III (Out)",
         "Kristaps Porzingis (Out)"
       ],
       "xg_local": 107.2,
-      "xg_visitante": 107.7,
-      "marcador_exacto": "107 - 108",
-      "prob_1": 48.8,
+      "xg_visitante": 106.3,
+      "marcador_exacto": "107 - 106",
+      "prob_1": 52.1,
       "prob_x": 0.0,
-      "prob_2": 51.2,
-      "total_pts": 214.9,
-      "lin_over": 208.5,
-      "prob_over": 68.2,
-      "lin_under": 221.5,
-      "prob_under": 68.8,
-      "pick_recomendado": "Menos de 221.5 Puntos",
-      "confianza": 68.8
+      "prob_2": 47.9,
+      "total_pts": 213.5,
+      "lin_over": 207.5,
+      "prob_over": 67.2,
+      "lin_under": 219.5,
+      "prob_under": 67.2,
+      "pick_recomendado": "Más de 207.5 Puntos",
+      "confianza": 67.2
     },
     {
       "id": "401892955",
@@ -3460,8 +3463,8 @@
         "Nikita Grebenkin (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "John Gibson (Out)",
-        "Michael Rasmussen (Out)",
+        "John Gibson (Day-To-Day)",
+        "Michael Rasmussen (Day-To-Day)",
         "Mason Appleton (Injured Reserve)",
         "Sam Montembeault (Injured Reserve)"
       ],
@@ -3749,6 +3752,7 @@
       "rec_local": "5-22 • Ú5:G-P-P-P-P",
       "rec_visitante": "11-14 • Ú5:G-P-P-P-G",
       "bajas_local": [
+        "Kasparas Jakucionis (Out)",
         "Nate Ament (Day-To-Day)",
         "Jaime Jaquez Jr. (Out)",
         "Kyle Kuzma (Day-To-Day)",
@@ -3760,19 +3764,19 @@
         "Collin Gillespie (Out)",
         "Mark Williams (Out)"
       ],
-      "xg_local": 102.7,
+      "xg_local": 101.5,
       "xg_visitante": 114.4,
-      "marcador_exacto": "103 - 114",
-      "prob_1": 24.7,
+      "marcador_exacto": "102 - 114",
+      "prob_1": 22.6,
       "prob_x": 0.0,
-      "prob_2": 75.3,
-      "total_pts": 217.1,
-      "lin_over": 210.5,
-      "prob_over": 68.8,
-      "lin_under": 223.5,
-      "prob_under": 68.2,
-      "pick_recomendado": "Gana Phoenix Suns (ML)",
-      "confianza": 75.3
+      "prob_2": 77.4,
+      "total_pts": 215.9,
+      "lin_over": 209.5,
+      "prob_over": 68.2,
+      "lin_under": 222.5,
+      "prob_under": 68.8,
+      "pick_recomendado": "Menos de 222.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401910142",
@@ -3849,8 +3853,8 @@
       "rec_local": "22-5 • Ú5:G-G-P-G-G",
       "rec_visitante": "10-15 • Ú5:P-P-G-G-P",
       "bajas_local": [
-        "Dylan Harper (Out)",
-        "Luke Kornet (Out)",
+        "Luke Kornet (Day-To-Day)",
+        "Dylan Harper (Day-To-Day)",
         "Jayden Quaintance (Out)",
         "De'Aaron Fox (Out)",
         "Keldon Johnson (Out)"
