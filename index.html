@@ -132,17 +132,20 @@
       const container = document.getElementById('matches-container');
       const query = document.getElementById('search').value.toLowerCase();
       const league = document.getElementById('league-filter').value;
-      const filtered = allMatches.filter(m => {
-        const s = m.stats || m;
-        const tiros = calcTiros(s.rec_local, s.rec_visitante);
-        const corns = calcCorners(s.rec_local, s.rec_visitante);
-        return `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
-          (league === 'ALL' || m.liga === league) &&
-          (!onlyFavs || favorites.includes(m.id)) &&
-          (!onlySafe || Number(s.confianza || 0) >= 70) &&
-          (!onlyShots || (tiros && tiros.total >= 9.4)) &&
-          (!onlyCorners || (corns && corns.total >= 9.5));
-      });
+        const filtered = allMatches.filter(m => {
+    const s = m.stats || m;
+    const xgL = Number(s.xg_local || 0);
+    const xgV = Number(s.xg_visitante || 0);
+    const bttsSi = Math.round((1 - Math.exp(-xgL)) * (1 - Math.exp(-xgV)) * 1000) / 10;
+    const bttsNo = Math.round((100 - bttsSi) * 10) / 10;
+    const maxConf = Math.max(Number(s.confianza || 0), bttsSi, bttsNo);
+
+    return `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
+      (league === 'ALL' || m.liga === league) &&
+      (!onlyFavs || favorites.includes(m.id)) &&
+      (!onlySafe || maxConf >= 70);
+  });
+      
 
       if (!filtered.length) {
         container.innerHTML = `<div class="empty">No se encontraron partidos con esos filtros.</div>`;
