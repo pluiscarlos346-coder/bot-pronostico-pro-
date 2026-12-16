@@ -225,8 +225,7 @@
     document.getElementById('league-filter').addEventListener('change', renderMatches);
     document.getElementById('fav-filter').addEventListener('click', e => { onlyFavs = !onlyFavs; e.target.classList.toggle('active', onlyFavs); renderMatches(); });
     document.getElementById('safe-filter').addEventListener('click', e => { onlySafe = !onlySafe; e.target.classList.toggle('active', onlySafe); renderMatches(); });
-    document.getElementById('shots-filter').addEventListener('click', e => { onlyShots = !onlyShots; e.target.classList.toggle('active', onlyShots); renderMatches(); });
-    document.getElementById('corners-filter').addEventListener('click', e => { onlyCorners = !onlyCorners; e.target.classList.toggle('active', onlyCorners); renderMatches(); });
+    
     loadPicks();
   </script>
 </body>
