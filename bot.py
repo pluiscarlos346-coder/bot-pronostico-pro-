@@ -31,6 +31,8 @@ COMPETICIONES = [
     ("soccer", "uefa.champions", "UEFA Champions League"),
     ("soccer", "uefa.europa", "UEFA Europa League"),
     ("soccer", "uefa.europa.conf", "UEFA Conference League"),
+        ("soccer", "uefa.wchampions", "Champions League Femenina"),
+    
     # América y Resto del Mundo
     ("soccer", "bra.1", "Brasileirão (Brasil)"),
     ("soccer", "arg.1", "Liga Profesional (Argentina)"),
@@ -499,7 +501,11 @@ def main():
         "usa.1": 0.68, "bel.1": 0.70, "tur.1": 0.70,
         "esp.2": 0.65, "eng.2": 0.68, "ita.2": 0.60, "ger.2": 0.62, "fra.2": 0.58,
         "esp.3": 0.40, "eng.3": 0.45, "eng.4": 0.30,
-    }
+            "esp.w.1": 1.00, "eng.w.1": 1.00, "fra.w.1": 1.00, "ger.w.1": 0.95, "ita.w.1": 0.85,
+        "por.w.1": 0.65, "swe.w.1": 0.72, "ned.w.1": 0.65, "aut.w.1": 0.45, "bel.w.1": 0.45, "sui.w.1": 0.45, 
+        }
+
+    
     cache_ligas = {}
 
     for dep, slug, liga_nom in COMPETICIONES:
