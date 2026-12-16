@@ -493,6 +493,15 @@ def main():
     partidos = []
     vistos = set()
 
+    PESO_LIGAS = {
+        "esp.1": 1.00, "eng.1": 1.00, "ita.1": 1.00, "ger.1": 1.00, "fra.1": 1.00,
+        "por.1": 0.78, "ned.1": 0.75, "bra.1": 0.78, "mex.1": 0.72, "arg.1": 0.70,
+        "usa.1": 0.68, "bel.1": 0.70, "tur.1": 0.70,
+        "esp.2": 0.65, "eng.2": 0.68, "ita.2": 0.60, "ger.2": 0.62, "fra.2": 0.58,
+        "esp.3": 0.40, "eng.3": 0.45, "eng.4": 0.30,
+    }
+    cache_ligas = {}
+
     for dep, slug, liga_nom in COMPETICIONES:
         tabla = obtener_tabla(dep, slug)
         cache_u5 = {}
@@ -521,6 +530,44 @@ def main():
                     u5_l = obtener_ultimos5(dep, slug, lid, cache_u5)
                     u5_v = obtener_ultimos5(dep, slug, vid, cache_u5)
                     bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
+
+                    if dep == "soccer":
+                        for u5_eq in (u5_l, u5_v):
+                            pj_eq = u5_eq.get("pj", 5)
+                            if pj_eq < 5:
+                                w = pj_eq / 5.0
+                                u5_eq["mult_atq"] = (u5_eq.get("mult_atq", 1.0) * w) + (1.0 * (1.0 - w))
+                                u5_eq["mult_def"] = (u5_eq.get("mult_def", 1.0) * w) + (1.0 * (1.0 - w))
+
+                        tiene_tabla = (lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3)
+                        if not tiene_tabla:
+                            pesos_eq = []
+                            for eq_id in (lid, vid):
+                                if eq_id in cache_ligas:
+                                    pesos_eq.append(cache_ligas[eq_id])
+                                    continue
+                                try:
+                                    info_eq = leer_json(f"{HOST}/apis/site/v2/sports/soccer/all/teams/{eq_id}", 6)
+                                    slug_real = info_eq.get("team", {}).get("defaultLeague", {}).get("slug", "")
+                                    peso_real = PESO_LIGAS.get(slug_real, 0.25)
+                                except Exception:
+                                    peso_real = 0.25
+                                cache_ligas[eq_id] = peso_real
+                                pesos_eq.append(peso_real)
+
+                            peso_l, peso_v = pesos_eq[0], pesos_eq[1]
+                            fac_l = max(0.30, min((peso_l / peso_v) ** 0.75, 1.85))
+                            fac_v = max(0.30, min((peso_v / peso_l) ** 0.75, 1.85))
+
+                            if abs(peso_l - peso_v) >= 0.35:
+                                if peso_l > peso_v:
+                                    fac_l *= 0.88
+                                else:
+                                    fac_v *= 0.88
+
+                            u5_l["mult_atq"] = u5_l.get("mult_atq", 1.0) * fac_l
+                            u5_v["mult_atq"] = u5_v.get("mult_atq", 1.0) * fac_v
+
                     datos = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v)
 
                     partidos.append({
@@ -545,3 +592,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
