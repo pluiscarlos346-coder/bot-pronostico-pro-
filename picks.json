@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T00:43:19.978031+00:00",
+  "actualizado": "2026-12-16T00:58:21.413312+00:00",
   "total": 103,
   "partidos": [
     {
@@ -504,22 +504,21 @@
         "Izaiyah Nelson (Out)"
       ],
       "bajas_visitante": [
-        "Evan Mobley (Day-To-Day)",
         "Nae'Qwan Tomlin (Out)"
       ],
       "xg_local": 127.5,
-      "xg_visitante": 88.2,
-      "marcador_exacto": "128 - 88",
+      "xg_visitante": 89.3,
+      "marcador_exacto": "128 - 89",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 215.7,
-      "lin_over": 209.5,
-      "prob_over": 67.7,
-      "lin_under": 222.5,
-      "prob_under": 69.3,
-      "pick_recomendado": "Menos de 222.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 216.8,
+      "lin_over": 210.5,
+      "prob_over": 68.0,
+      "lin_under": 223.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 223.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401940757",
@@ -3293,22 +3292,21 @@
         "Taurean Prince (Out)"
       ],
       "bajas_visitante": [
-        "Evan Mobley (Day-To-Day)",
         "Nae'Qwan Tomlin (Out)"
       ],
       "xg_local": 114.8,
-      "xg_visitante": 98.1,
-      "marcador_exacto": "115 - 98",
-      "prob_1": 82.0,
+      "xg_visitante": 99.4,
+      "marcador_exacto": "115 - 99",
+      "prob_1": 81.3,
       "prob_x": 0.0,
-      "prob_2": 18.0,
-      "total_pts": 212.9,
-      "lin_over": 206.5,
-      "prob_over": 68.2,
-      "lin_under": 219.5,
-      "prob_under": 68.8,
-      "pick_recomendado": "Menos de 219.5 Puntos",
-      "confianza": 68.8
+      "prob_2": 18.7,
+      "total_pts": 214.2,
+      "lin_over": 207.5,
+      "prob_over": 69.0,
+      "lin_under": 220.5,
+      "prob_under": 68.0,
+      "pick_recomendado": "Más de 207.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401892954",
