@@ -198,9 +198,10 @@
             <div>1X: <b>${do1x}%</b> <span class="odds">${calcCuota(do1x)}</span></div>
             <div>12: <b>${do12}%</b> <span class="odds">${calcCuota(do12)}</span></div>
             <div>X2: <b>${dox2}%</b> <span class="odds">${calcCuota(dox2)}</span></div>
-            ${tirosHtml}
-            ${cornersHtml}
-          </div>`;
+                    <div style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; margin-top: 4px;">
+          ⚽ Ambos Marcan: <b>Sí ${Math.round((1 - Math.exp(-(Number(s.xg_local || 0)))) * (1 - Math.exp(-(Number(s.xg_visitante || 0)))) * 1000) / 10}%</b> • <b>No ${Math.round((1 - ((1 - Math.exp(-(Number(s.xg_local || 0)))) * (1 - Math.exp(-(Number(s.xg_visitante || 0)))))) * 1000) / 10}%</b>
+        </div>
+      </div>`;
 
         const isFinal = Boolean(s.marcador_real);
         const boxLabel = isFinal ? 'Final' : 'Top Ex.';
