@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17T12:39:25.725807+00:00",
+  "actualizado": "2026-12-17T16:34:34.644492+00:00",
   "total": 160,
   "partidos": [
     {
@@ -859,10 +859,10 @@
         "Ariel Hukporti (Out)"
       ],
       "bajas_visitante": [
+        "Jett Howard (Day-To-Day)",
+        "Tobi Lawal (Day-To-Day)",
         "Kyrie Irving (Day-To-Day)",
         "P.J. Washington (Out)",
-        "Tobi Lawal (Out)",
-        "Jett Howard (Out)",
         "Sergio de Larrea (Out)"
       ],
       "xg_local": 98.1,
@@ -889,9 +889,9 @@
       "rec_local": "19-13-1 • Ú5:P-G-P-P-G",
       "rec_visitante": "17-14-4 • Ú5:G-P-P-P-P",
       "bajas_local": [
+        "David Pastrnak (Injured Reserve)",
         "Hampus Lindholm (Out)",
         "Nikita Zadorov (Injured Reserve)",
-        "David Pastrnak (Injured Reserve)",
         "Elias Lindholm (Injured Reserve)"
       ],
       "bajas_visitante": [
@@ -935,7 +935,7 @@
       "rec_visitante": "14-18-3 • Ú5:P-G-G-P-P",
       "bajas_local": [
         "Nikita Kucherov (Day-To-Day)",
-        "Andrei Vasilevskiy (Day-To-Day)",
+        "Andrei Vasilevskiy (Out)",
         "Emil Lilleberg (Injured Reserve)",
         "Brandon Hagel (Injured Reserve)",
         "Pontus Holmberg (Injured Reserve)"
@@ -979,11 +979,11 @@
       "rec_local": "14-18-2 • Ú5:G-G-P-G-G",
       "rec_visitante": "13-16-2 • Ú5:G-G-P-P-P",
       "bajas_local": [
+        "Blake Lizotte (Out)",
         "Owen Pickering (Out)",
         "Egor Chinakhov (Injured Reserve)",
         "Trevor van Riemsdyk (Injured Reserve)",
-        "Elmer Soderblom (Injured Reserve)",
-        "Ryan Graves (Injured Reserve)"
+        "Elmer Soderblom (Injured Reserve)"
       ],
       "bajas_visitante": [],
       "xg_local": 3.35,
@@ -1024,10 +1024,10 @@
         "Jordan Kyrou (Injured Reserve)"
       ],
       "bajas_visitante": [
+        "Sam Montembeault (Injured Reserve)",
+        "Michael Rasmussen (Out)",
         "John Gibson (Day-To-Day)",
-        "Michael Rasmussen (Day-To-Day)",
-        "Mason Appleton (Injured Reserve)",
-        "Sam Montembeault (Injured Reserve)"
+        "Mason Appleton (Injured Reserve)"
       ],
       "xg_local": 4.92,
       "xg_visitante": 1.87,
@@ -1193,6 +1193,9 @@
       "rec_local": "14-10 • Ú5:P-G-P-G-G",
       "rec_visitante": "15-10 • Ú5:P-G-P-G-P",
       "bajas_local": [
+        "Rui Hachimura (Day-To-Day)",
+        "Derrick Jones Jr. (Day-To-Day)",
+        "Kris Dunn (Day-To-Day)",
         "Spencer Jones (Out)"
       ],
       "bajas_visitante": [
@@ -1202,19 +1205,19 @@
         "Asa Newell (Out)",
         "Henri Veesaar (Out)"
       ],
-      "xg_local": 120.6,
+      "xg_local": 116.2,
       "xg_visitante": 100.8,
-      "marcador_exacto": "121 - 101",
-      "prob_1": 82.0,
+      "marcador_exacto": "116 - 101",
+      "prob_1": 81.3,
       "prob_x": 0.0,
-      "prob_2": 18.0,
-      "total_pts": 221.4,
-      "lin_over": 214.5,
-      "prob_over": 69.5,
-      "lin_under": 227.5,
-      "prob_under": 67.4,
-      "pick_recomendado": "Más de 214.5 Puntos",
-      "confianza": 69.5
+      "prob_2": 18.7,
+      "total_pts": 217.0,
+      "lin_over": 210.5,
+      "prob_over": 68.5,
+      "lin_under": 223.5,
+      "prob_under": 68.5,
+      "pick_recomendado": "Más de 210.5 Puntos",
+      "confianza": 68.5
     },
     {
       "id": "401892953",
@@ -2010,8 +2013,8 @@
         "Kon Knueppel (Out)"
       ],
       "bajas_visitante": [
+        "Isaiah Hartenstein (Day-To-Day)",
         "Alex Caruso (Day-To-Day)",
-        "Isaiah Hartenstein (Out)",
         "Jalen Williams (Out)",
         "Thomas Sorber (Out)",
         "Cason Wallace (Out)"
@@ -2045,8 +2048,8 @@
         "Jamir Watkins (Out)"
       ],
       "bajas_visitante": [
+        "Mohamed Diawara (Day-To-Day)",
         "Jordan Clarkson (Out)",
-        "Mohamed Diawara (Out)",
         "Miles McBride (Out)"
       ],
       "xg_local": 100.8,
@@ -2073,31 +2076,32 @@
       "rec_local": "10-16 • Ú5:G-G-P-P-P",
       "rec_visitante": "14-12 • Ú5:G-G-G-P-P",
       "bajas_local": [
-        "Jamison Battle (Out)",
+        "Kevin McCullar Jr. (Day-To-Day)",
+        "Jamison Battle (Day-To-Day)",
+        "Scottie Barnes (Day-To-Day)",
         "Collin Murray-Boyles (Out)",
-        "Kawhi Leonard (Out)",
-        "Trayce Jackson-Davis (Out)"
+        "Kawhi Leonard (Out)"
       ],
       "bajas_visitante": [
-        "De'Anthony Melton (Out)",
-        "Stephen Curry (Out)",
+        "De'Anthony Melton (Day-To-Day)",
+        "Stephen Curry (Day-To-Day)",
         "Moses Moody (Out)",
         "Jimmy Butler III (Out)",
         "Kristaps Porzingis (Out)"
       ],
-      "xg_local": 105.5,
+      "xg_local": 104.2,
       "xg_visitante": 106.2,
-      "marcador_exacto": "106 - 106",
-      "prob_1": 48.3,
+      "marcador_exacto": "104 - 106",
+      "prob_1": 45.3,
       "prob_x": 0.0,
-      "prob_2": 51.7,
-      "total_pts": 211.7,
-      "lin_over": 205.5,
-      "prob_over": 67.7,
-      "lin_under": 218.5,
-      "prob_under": 69.3,
-      "pick_recomendado": "Menos de 218.5 Puntos",
-      "confianza": 69.3
+      "prob_2": 54.7,
+      "total_pts": 210.4,
+      "lin_over": 203.5,
+      "prob_over": 69.5,
+      "lin_under": 216.5,
+      "prob_under": 67.4,
+      "pick_recomendado": "Más de 203.5 Puntos",
+      "confianza": 69.5
     },
     {
       "id": "401892955",
@@ -2154,10 +2158,10 @@
         "Nikita Grebenkin (Injured Reserve)"
       ],
       "bajas_visitante": [
+        "Sam Montembeault (Injured Reserve)",
+        "Michael Rasmussen (Out)",
         "John Gibson (Day-To-Day)",
-        "Michael Rasmussen (Day-To-Day)",
-        "Mason Appleton (Injured Reserve)",
-        "Sam Montembeault (Injured Reserve)"
+        "Mason Appleton (Injured Reserve)"
       ],
       "xg_local": 3.4,
       "xg_visitante": 1.83,
@@ -2193,11 +2197,11 @@
       "rec_local": "14-18-2 • Ú5:G-G-P-G-G",
       "rec_visitante": "15-13-4 • Ú5:G-P-P-P-G",
       "bajas_local": [
+        "Blake Lizotte (Out)",
         "Owen Pickering (Out)",
         "Egor Chinakhov (Injured Reserve)",
         "Trevor van Riemsdyk (Injured Reserve)",
-        "Elmer Soderblom (Injured Reserve)",
-        "Ryan Graves (Injured Reserve)"
+        "Elmer Soderblom (Injured Reserve)"
       ],
       "bajas_visitante": [
         "Mackie Samoskevich (Injured Reserve)",
@@ -2238,9 +2242,9 @@
       "rec_local": "19-8 • Ú5:G-G-G-G-G",
       "rec_visitante": "7-21 • Ú5:G-G-P-P-P",
       "bajas_local": [
-        "Payton Pritchard (Out)",
-        "Paul George (Out)",
-        "Derrick White (Out)"
+        "Derrick White (Day-To-Day)",
+        "Paul George (Day-To-Day)",
+        "Payton Pritchard (Out)"
       ],
       "bajas_visitante": [
         "Darryn Peterson (Out)",
@@ -2304,7 +2308,7 @@
       "rec_local": "15-11 • Ú5:P-G-P-P-P",
       "rec_visitante": "11-16 • Ú5:P-P-P-P-G",
       "bajas_local": [
-        "Isaiah Joe (Out)",
+        "Isaiah Joe (Day-To-Day)",
         "Paul Reed (Out)",
         "Javonte Green (Out)",
         "Cade Cunningham (Out)",
@@ -2342,7 +2346,7 @@
         "Matt Grzelcyk (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "Ivan Demidov (Out)",
+        "Ivan Demidov (Day-To-Day)",
         "Kaiden Guhle (Injured Reserve)",
         "Chris Kreider (Injured Reserve)"
       ],
@@ -2381,23 +2385,25 @@
       "rec_visitante": "5-20 • Ú5:P-P-P-P-P",
       "bajas_local": [],
       "bajas_visitante": [
+        "Zeke Nnaji (Day-To-Day)",
+        "Aaron Gordon (Day-To-Day)",
         "Yanic Konan Niederhauser (Out)",
         "Bradley Beal (Out)",
         "Jordan Miller (Out)"
       ],
       "xg_local": 142.7,
-      "xg_visitante": 85.6,
-      "marcador_exacto": "143 - 86",
+      "xg_visitante": 83.4,
+      "marcador_exacto": "143 - 83",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 228.3,
-      "lin_over": 221.5,
-      "prob_over": 69.3,
-      "lin_under": 234.5,
-      "prob_under": 67.7,
-      "pick_recomendado": "Más de 221.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 226.1,
+      "lin_over": 219.5,
+      "prob_over": 68.8,
+      "lin_under": 232.5,
+      "prob_under": 68.2,
+      "pick_recomendado": "Más de 219.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401910140",
@@ -2409,26 +2415,28 @@
       "rec_local": "19-9 • Ú5:G-P-G-G-G",
       "rec_visitante": "20-7 • Ú5:G-G-P-P-G",
       "bajas_local": [
-        "Quinten Post (Out)",
+        "Quinten Post (Day-To-Day)",
         "Karim Lopez (Out)",
         "Lawson Lovering (Day-To-Day)",
         "Ty Jerome (Out)",
         "Cameron Boozer (Out)"
       ],
-      "bajas_visitante": [],
+      "bajas_visitante": [
+        "Steven Adams (Day-To-Day)"
+      ],
       "xg_local": 117.1,
-      "xg_visitante": 106.4,
-      "marcador_exacto": "117 - 106",
-      "prob_1": 73.5,
+      "xg_visitante": 105.1,
+      "marcador_exacto": "117 - 105",
+      "prob_1": 75.8,
       "prob_x": 0.0,
-      "prob_2": 26.5,
-      "total_pts": 223.5,
-      "lin_over": 217.5,
-      "prob_over": 67.2,
-      "lin_under": 229.5,
-      "prob_under": 67.2,
+      "prob_2": 24.2,
+      "total_pts": 222.2,
+      "lin_over": 215.5,
+      "prob_over": 69.0,
+      "lin_under": 228.5,
+      "prob_under": 68.0,
       "pick_recomendado": "Gana Memphis Grizzlies (ML)",
-      "confianza": 73.5
+      "confianza": 75.8
     },
     {
       "id": "401910141",
@@ -2440,16 +2448,16 @@
       "rec_local": "5-23 • Ú5:P-P-P-P-P",
       "rec_visitante": "12-14 • Ú5:P-P-P-G-G",
       "bajas_local": [
+        "Kasparas Jakucionis (Day-To-Day)",
+        "Nate Ament (Day-To-Day)",
+        "Jaime Jaquez Jr. (Day-To-Day)",
         "Kyle Kuzma (Out)",
-        "Nate Ament (Out)",
-        "Kasparas Jakucionis (Out)",
-        "Jaime Jaquez Jr. (Out)",
         "Myles Turner (Out)"
       ],
       "bajas_visitante": [
         "Luke Kennard (Out)",
-        "Koa Peat (Out)",
-        "Collin Gillespie (Out)",
+        "Koa Peat (Day-To-Day)",
+        "Collin Gillespie (Day-To-Day)",
         "Mark Williams (Out)"
       ],
       "xg_local": 94.6,
@@ -2476,15 +2484,15 @@
       "rec_local": "20-8 • Ú5:G-P-G-G-P",
       "rec_visitante": "20-6 • Ú5:G-G-P-G-G",
       "bajas_local": [
-        "Bones Hyland (Out)",
+        "Bones Hyland (Day-To-Day)",
         "Terrence Shannon Jr. (Out)",
         "Joan Beringer (Out)",
         "Donte DiVincenzo (Out)",
         "Anthony Edwards (Out)"
       ],
       "bajas_visitante": [
-        "Cameron Carr (Out)",
-        "Bronny James (Out)"
+        "Bronny James (Day-To-Day)",
+        "Cameron Carr (Day-To-Day)"
       ],
       "xg_local": 100.8,
       "xg_visitante": 112.4,
@@ -2541,28 +2549,29 @@
       "rec_local": "23-5 • Ú5:G-P-G-G-G",
       "rec_visitante": "11-15 • Ú5:P-G-G-P-G",
       "bajas_local": [
-        "Luke Kornet (Out)",
-        "Tobias Harris (Out)",
+        "Luke Kornet (Day-To-Day)",
+        "Tobias Harris (Day-To-Day)",
         "Jayden Quaintance (Out)",
         "De'Aaron Fox (Out)",
         "Keldon Johnson (Out)"
       ],
       "bajas_visitante": [
+        "Noa Essengue (Day-To-Day)",
         "Caleb Wilson (Out)"
       ],
       "xg_local": 118.7,
-      "xg_visitante": 98.5,
-      "marcador_exacto": "119 - 98",
+      "xg_visitante": 97.3,
+      "marcador_exacto": "119 - 97",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 217.2,
-      "lin_over": 210.5,
-      "prob_over": 69.0,
-      "lin_under": 223.5,
-      "prob_under": 68.0,
-      "pick_recomendado": "Más de 210.5 Puntos",
-      "confianza": 69.0
+      "total_pts": 216.0,
+      "lin_over": 209.5,
+      "prob_over": 68.5,
+      "lin_under": 222.5,
+      "prob_under": 68.5,
+      "pick_recomendado": "Más de 209.5 Puntos",
+      "confianza": 68.5
     },
     {
       "id": "401892958",
@@ -2651,11 +2660,11 @@
       "rec_local": "21-9-4 • Ú5:G-P-P-P-G",
       "rec_visitante": "26-4-3 • Ú5:G-G-G-G-G",
       "bajas_local": [
+        "Mackenzie Blackwood (Out)",
         "Trent Miner (Out)",
         "Logan O'Connor (Out)",
         "Nathan MacKinnon (Injured Reserve)",
-        "Josh Manson (Injured Reserve)",
-        "Mackenzie Blackwood (Out)"
+        "Josh Manson (Injured Reserve)"
       ],
       "bajas_visitante": [],
       "xg_local": 2.45,
@@ -2692,7 +2701,7 @@
       "rec_local": "19-8-8 • Ú5:G-G-P-P-P",
       "rec_visitante": "15-12-7 • Ú5:P-P-P-G-P",
       "bajas_local": [
-        "Victor Olofsson (Out)",
+        "Victor Olofsson (Day-To-Day)",
         "Brett Howden (Injured Reserve)"
       ],
       "bajas_visitante": [
@@ -4630,9 +4639,9 @@
         "Johnathan Kovacevic (Injured Reserve)"
       ],
       "bajas_visitante": [
+        "David Pastrnak (Injured Reserve)",
         "Hampus Lindholm (Out)",
         "Nikita Zadorov (Injured Reserve)",
-        "David Pastrnak (Injured Reserve)",
         "Elias Lindholm (Injured Reserve)"
       ],
       "xg_local": 3.81,
@@ -5464,7 +5473,7 @@
       ],
       "bajas_visitante": [
         "Nikita Kucherov (Day-To-Day)",
-        "Andrei Vasilevskiy (Day-To-Day)",
+        "Andrei Vasilevskiy (Out)",
         "Emil Lilleberg (Injured Reserve)",
         "Brandon Hagel (Injured Reserve)",
         "Pontus Holmberg (Injured Reserve)"
@@ -5585,7 +5594,7 @@
         "Kirill Kaprizov (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "Ivan Demidov (Out)",
+        "Ivan Demidov (Day-To-Day)",
         "Kaiden Guhle (Injured Reserve)",
         "Chris Kreider (Injured Reserve)"
       ],
@@ -5666,28 +5675,29 @@
       "rec_local": "15-10 • Ú5:P-P-G-G-G",
       "rec_visitante": "11-15 • Ú5:P-G-G-P-G",
       "bajas_local": [
+        "Jett Howard (Day-To-Day)",
+        "Tobi Lawal (Day-To-Day)",
         "Kyrie Irving (Day-To-Day)",
         "P.J. Washington (Out)",
-        "Tobi Lawal (Out)",
-        "Jett Howard (Out)",
         "Sergio de Larrea (Out)"
       ],
       "bajas_visitante": [
+        "Noa Essengue (Day-To-Day)",
         "Caleb Wilson (Out)"
       ],
       "xg_local": 112.1,
-      "xg_visitante": 106.8,
-      "marcador_exacto": "112 - 107",
-      "prob_1": 62.4,
+      "xg_visitante": 105.5,
+      "marcador_exacto": "112 - 106",
+      "prob_1": 65.2,
       "prob_x": 0.0,
-      "prob_2": 37.6,
-      "total_pts": 218.9,
-      "lin_over": 212.5,
-      "prob_over": 68.2,
-      "lin_under": 225.5,
-      "prob_under": 68.8,
-      "pick_recomendado": "Menos de 225.5 Puntos",
-      "confianza": 68.8
+      "prob_2": 34.8,
+      "total_pts": 217.6,
+      "lin_over": 211.5,
+      "prob_over": 67.4,
+      "lin_under": 224.5,
+      "prob_under": 69.5,
+      "pick_recomendado": "Menos de 224.5 Puntos",
+      "confianza": 69.5
     },
     {
       "id": "401910148",
@@ -5699,25 +5709,28 @@
       "rec_local": "14-10 • Ú5:P-G-P-G-G",
       "rec_visitante": "20-6 • Ú5:G-G-P-G-G",
       "bajas_local": [
+        "Rui Hachimura (Day-To-Day)",
+        "Derrick Jones Jr. (Day-To-Day)",
+        "Kris Dunn (Day-To-Day)",
         "Spencer Jones (Out)"
       ],
       "bajas_visitante": [
-        "Cameron Carr (Out)",
-        "Bronny James (Out)"
+        "Bronny James (Day-To-Day)",
+        "Cameron Carr (Day-To-Day)"
       ],
-      "xg_local": 107.1,
+      "xg_local": 103.3,
       "xg_visitante": 118.8,
-      "marcador_exacto": "107 - 119",
-      "prob_1": 24.7,
+      "marcador_exacto": "103 - 119",
+      "prob_1": 18.6,
       "prob_x": 0.0,
-      "prob_2": 75.3,
-      "total_pts": 225.9,
-      "lin_over": 219.5,
-      "prob_over": 68.2,
-      "lin_under": 232.5,
-      "prob_under": 68.8,
-      "pick_recomendado": "Gana Los Angeles Lakers (ML)",
-      "confianza": 75.3
+      "prob_2": 81.4,
+      "total_pts": 222.1,
+      "lin_over": 215.5,
+      "prob_over": 68.8,
+      "lin_under": 228.5,
+      "prob_under": 68.2,
+      "pick_recomendado": "Más de 215.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401892969",
@@ -5729,7 +5742,7 @@
       "rec_local": "7-28-2 • Ú5:P-P-G-P-P",
       "rec_visitante": "17-18-3 • Ú5:G-P-G-G-G",
       "bajas_local": [
-        "Tom Willander (Out)",
+        "Tom Willander (Day-To-Day)",
         "Elias Pettersson (Day-To-Day)",
         "Jake DeBrusk (Injured Reserve)",
         "Zeev Buium (Injured Reserve)",
