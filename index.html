@@ -42,15 +42,16 @@
     .prob-box { background: rgba(15, 23, 42, 0.6); padding: 7px 6px; border-radius: 8px; font-size: 0.78rem; color: var(--muted); }
     .prob-box span { display: block; color: var(--text); font-weight: bold; font-size: 0.95rem; margin-top: 2px; }
     .prob-box small { display: block; color: var(--gold); font-size: 0.7rem; margin-top: 2px; }
-    .markets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; background: rgba(15, 23, 42, 0.45); padding: 9px 10px; border-radius: 8px; font-size: 0.76rem; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+    .markets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; background: rgba(15, 23, 42, 0.45); padding: 9px 10px; border-radius: 8px; font-size: 0.75rem; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
     .markets-grid b { color: var(--text); }
     .markets-grid .odds { color: var(--gold); font-weight: 600; }
+    .full-row { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 7px; margin-top: 3px; }
     .pick-banner { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Selector de mercado y Calculadora EV en tarjeta */
     .ev-bar { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .market-select { flex: 1; min-width: 145px; padding: 7px 8px; font-size: 0.8rem; border-color: rgba(255,255,255,0.2); }
-    .ev-bar input { width: 88px; flex: none; padding: 7px 8px; font-size: 0.82rem; border-color: rgba(251, 191, 36, 0.45); }
+    .market-select { flex: 1; min-width: 155px; padding: 7px 8px; font-size: 0.79rem; border-color: rgba(255,255,255,0.2); }
+    .ev-bar input { width: 86px; flex: none; padding: 7px 8px; font-size: 0.82rem; border-color: rgba(251, 191, 36, 0.45); }
     .ev-badge { font-size: 0.78rem; font-weight: 700; padding: 6px 8px; border-radius: 6px; background: rgba(15, 23, 42, 0.8); color: var(--muted); }
     .ev-badge.pos { background: rgba(0, 245, 155, 0.18); color: var(--accent); border: 1px solid var(--accent); }
     .ev-badge.neg { background: rgba(248, 113, 113, 0.16); color: var(--danger); border: 1px solid var(--danger); }
@@ -136,6 +137,17 @@
       return `${dec} (${am})`;
     }
 
+    // Cálculo Poisson de goles en 1.ª mitad (~45% del xG total)
+    function calc1HStats(xgL, xgV) {
+      const xgL1H = xgL * 0.45;
+      const xgV1H = xgV * 0.45;
+      const lMarca1H = Math.round((1 - Math.exp(-xgL1H)) * 1000) / 10;
+      const lNoMarca1H = Math.round((100 - lMarca1H) * 10) / 10;
+      const vMarca1H = Math.round((1 - Math.exp(-xgV1H)) * 1000) / 10;
+      const vNoMarca1H = Math.round((100 - vMarca1H) * 10) / 10;
+      return { lMarca1H, lNoMarca1H, vMarca1H, vNoMarca1H };
+    }
+
     function getMatchMarkets(m) {
       const s = m.stats || m;
       const isBasket = s.tipo === 'basketball' || (m.liga || '').includes('NBA');
@@ -160,6 +172,7 @@
         const dox2 = Math.min(99, +(px + p2).toFixed(1));
         const bttsSi = Math.round((1 - Math.exp(-xgL)) * (1 - Math.exp(-xgV)) * 1000) / 10;
         const bttsNo = Math.round((100 - bttsSi) * 10) / 10;
+        const h1 = calc1HStats(xgL, xgV);
 
         list.push({ label: `Local 1: ${m.local} (${p1}%)`, name: `Gana ${m.local}`, prob: p1 });
         list.push({ label: `Empate X (${px}%)`, name: `Empate`, prob: px });
@@ -169,11 +182,14 @@
         list.push({ label: `Doble 12 (${do12}%)`, name: `12`, prob: do12 });
         list.push({ label: `Ambos Marcan: Sí (${bttsSi}%)`, name: `Ambos Marcan: Sí`, prob: bttsSi });
         list.push({ label: `Ambos Marcan: No (${bttsNo}%)`, name: `Ambos Marcan: No`, prob: bttsNo });
+        list.push({ label: `1T Marca ${m.local}: Sí (${h1.lMarca1H}%)`, name: `1T Marca ${m.local}: Sí`, prob: h1.lMarca1H });
+        list.push({ label: `1T Marca ${m.local}: No (${h1.lNoMarca1H}%)`, name: `1T Marca ${m.local}: No`, prob: h1.lNoMarca1H });
+        list.push({ label: `1T Marca ${m.visitante}: Sí (${h1.vMarca1H}%)`, name: `1T Marca ${m.visitante}: Sí`, prob: h1.vMarca1H });
+        list.push({ label: `1T Marca ${m.visitante}: No (${h1.vNoMarca1H}%)`, name: `1T Marca ${m.visitante}: No`, prob: h1.vNoMarca1H });
       }
       return list;
     }
 
-    // Calculadora rápida superior
     function updateQuickCalc() {
       const prob = parseFloat(document.getElementById('qc-prob').value);
       const odds = parseFloat(document.getElementById('qc-odds').value);
@@ -389,6 +405,7 @@
 
         const bttsSi = Math.round((1 - Math.exp(-xgL)) * (1 - Math.exp(-xgV)) * 1000) / 10;
         const bttsNo = Math.round((100 - bttsSi) * 10) / 10;
+        const h1 = calc1HStats(xgL, xgV);
 
         const markets = (isBasket || isHockey) ? `
           <div class="markets-grid">
@@ -400,8 +417,13 @@
             <div>1X: <b>${do1x}%</b> <span class="odds">${calcCuota(do1x)}</span></div>
             <div>12: <b>${do12}%</b> <span class="odds">${calcCuota(do12)}</span></div>
             <div>X2: <b>${dox2}%</b> <span class="odds">${calcCuota(dox2)}</span></div>
-            <div style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; margin-top: 4px;">
+            <div class="full-row">
               ⚽ Ambos Marcan: <b>Sí ${bttsSi}%</b> <span class="odds">${calcCuota(bttsSi)}</span> • <b>No ${bttsNo}%</b> <span class="odds">${calcCuota(bttsNo)}</span>
+            </div>
+            <div class="full-row">
+              ⏱️ <b>1.ª Mitad Marca:</b><br/>
+              • ${m.local}: <b>Sí ${h1.lMarca1H}%</b> <span class="odds">${calcCuota(h1.lMarca1H)}</span> | <b>No ${h1.lNoMarca1H}%</b> <span class="odds">${calcCuota(h1.lNoMarca1H)}</span><br/>
+              • ${m.visitante}: <b>Sí ${h1.vMarca1H}%</b> <span class="odds">${calcCuota(h1.vMarca1H)}</span> | <b>No ${h1.vNoMarca1H}%</b> <span class="odds">${calcCuota(h1.vNoMarca1H)}</span>
             </div>
           </div>`;
 
