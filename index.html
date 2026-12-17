@@ -5,17 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bot Pronósticos Pro</title>
   <style>
-      :root { --bg: #060913; --card: #10172a; --accent: #00f59b; --accent-soft: rgba(0, 245, 155, 0.16); --text: #ffffff; --muted: #94a3b8; --gold: #fbbf24; --border: rgba(0, 245, 155, 0.28); }
+    :root { --bg: #060913; --card: #10172a; --accent: #00f59b; --accent-soft: rgba(0, 245, 155, 0.16); --text: #ffffff; --muted: #94a3b8; --gold: #fbbf24; --danger: #f87171; --border: rgba(0, 245, 155, 0.28); }
     
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px; max-width: 800px; margin: 0 auto; }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 95px 14px; max-width: 800px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     h1 { font-size: 1.45rem; color: var(--accent); margin-bottom: 4px; }
     .meta { font-size: 0.8rem; color: var(--muted); }
     .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     input, select, button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; }
-    input { flex: 1; min-width: 150px; }
+    input { flex: 1; min-width: 140px; }
+    button { cursor: pointer; }
     button.active { background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent); }
+
+    /* Calculadora Rápida */
+    .quick-calc { background: var(--card); border: 1px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 16px; display: none; }
+    .quick-calc.open { display: block; }
+    .quick-calc h3 { font-size: 0.9rem; color: var(--gold); margin-bottom: 8px; }
+    .calc-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .calc-row input { min-width: 95px; padding: 8px; font-size: 0.85rem; }
+    .calc-res { margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
     .fav-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0 4px; color: var(--muted); }
@@ -36,6 +46,27 @@
     .markets-grid b { color: var(--text); }
     .markets-grid .odds { color: var(--gold); font-weight: 600; }
     .pick-banner { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Selector de mercado y Calculadora EV en tarjeta */
+    .ev-bar { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .market-select { flex: 1; min-width: 145px; padding: 7px 8px; font-size: 0.8rem; border-color: rgba(255,255,255,0.2); }
+    .ev-bar input { width: 88px; flex: none; padding: 7px 8px; font-size: 0.82rem; border-color: rgba(251, 191, 36, 0.45); }
+    .ev-badge { font-size: 0.78rem; font-weight: 700; padding: 6px 8px; border-radius: 6px; background: rgba(15, 23, 42, 0.8); color: var(--muted); }
+    .ev-badge.pos { background: rgba(0, 245, 155, 0.18); color: var(--accent); border: 1px solid var(--accent); }
+    .ev-badge.neg { background: rgba(248, 113, 113, 0.16); color: var(--danger); border: 1px solid var(--danger); }
+    .add-parley-btn { margin-left: auto; padding: 7px 10px; font-size: 0.8rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); border-color: var(--gold); color: var(--gold); }
+    .add-parley-btn.added { background: var(--gold); color: #000; }
+
+    /* Barra flotante de Parley */
+    .parley-dock { position: fixed; bottom: 0; left: 0; right: 0; background: #0d1324; border-top: 2px solid var(--gold); padding: 10px 14px; z-index: 99; display: none; }
+    .parley-dock.visible { display: block; }
+    .parley-inner { max-width: 800px; margin: 0 auto; }
+    .parley-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.86rem; }
+    .parley-top b { color: var(--gold); }
+    .parley-stake { width: 72px !important; min-width: 72px !important; flex: none !important; padding: 5px 8px !important; font-size: 0.84rem !important; text-align: center; }
+    .parley-list { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); display: none; font-size: 0.78rem; color: var(--muted); }
+    .parley-list.open { display: block; }
+    .parley-item { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
     .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
   </style>
 </head>
@@ -44,48 +75,52 @@
     <h1>⚽ Bot Pronósticos Pro</h1>
     <div class="meta" id="last-update">Cargando datos...</div>
   </header>
+
   <div class="controls">
     <input type="text" id="search" placeholder="Buscar equipo..." />
     <select id="league-filter"><option value="ALL">Todas las ligas</option></select>
     <button id="fav-filter">★ Favoritos</button>
     <button id="safe-filter">🔥 +70% Conf.</button>
-    
+    <button id="toggle-calc" style="border-color: var(--gold); color: var(--gold);">🧮 Calc. +EV</button>
   </div>
+
+  <!-- Calculadora Rápida Manual -->
+  <div class="quick-calc" id="quick-calc">
+    <h3>🧮 Calculadora Rápida Manual de +EV</h3>
+    <div class="calc-row">
+      <input type="number" id="qc-prob" placeholder="% Bot (ej: 73.1)" step="0.1" />
+      <input type="number" id="qc-odds" placeholder="Cuota Casa (ej: 2.30)" step="0.01" />
+      <input type="number" id="qc-stake" placeholder="Bs." value="10" step="1" />
+    </div>
+    <div class="calc-res" id="qc-result">Ingresa el % del bot y la cuota de TriunfoBet para ver si tiene valor.</div>
+  </div>
+
   <div id="matches-container"><div class="empty">Cargando pronósticos...</div></div>
+
+  <!-- Cupón Flotante Simulador de Parley -->
+  <div class="parley-dock" id="parley-dock">
+    <div class="parley-inner">
+      <div class="parley-top">
+        <span onclick="toggleParleyList()" style="cursor:pointer;">🎫 Cupón (<b id="p-count">0</b>) • Cuota: <b id="p-odds">1.00</b> ▾</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span>Bs.</span>
+          <input type="number" id="p-stake" class="parley-stake" value="10" min="1" oninput="updateParleyUI()" />
+          <span>→ Ganas: <b id="p-win" style="color:var(--accent);">Bs. 0.00</b></span>
+          <button onclick="clearParley()" style="padding:5px 8px; font-size:0.75rem; border-color:var(--danger); color:var(--danger);">✕</button>
+        </div>
+      </div>
+      <div class="parley-list" id="parley-list"></div>
+    </div>
+  </div>
+
   <script>
-    let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false, onlyShots = false, onlyCorners = false;
-
-    function calcTiros(recL, recV) {
-      const mL = (recL || '').match(/Tiros:\s*([\d.]+)\/([\d.]+)/i);
-      const mV = (recV || '').match(/Tiros:\s*([\d.]+)\/([\d.]+)/i);
-      if (!mL || !mV) return null;
-      const lFav = parseFloat(mL[1]), lCon = parseFloat(mL[2]);
-      const vFav = parseFloat(mV[1]), vCon = parseFloat(mV[2]);
-      const proyL = +((lFav + vCon) / 2).toFixed(1);
-      const proyV = +((vFav + lCon) / 2).toFixed(1);
-      const total = +(proyL + proyV).toFixed(1);
-      return { proyL, proyV, total };
-    }
-
-    function calcCorners(recL, recV) {
-      const mL = (recL || '').match(/Córn:\s*([\d.]+)\/([\d.]+)/i);
-      const mV = (recV || '').match(/Córn:\s*([\d.]+)\/([\d.]+)/i);
-      if (!mL || !mV) return null;
-      const lFav = parseFloat(mL[1]), lCon = parseFloat(mL[2]);
-      const vFav = parseFloat(mV[1]), vCon = parseFloat(mV[2]);
-      const proyL = +((lFav + vCon) / 2).toFixed(1);
-      const proyV = +((vFav + lCon) / 2).toFixed(1);
-      const total = +(proyL + proyV).toFixed(1);
-      return { proyL, proyV, total };
-    }
+    let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false;
+    let userOddsMap = {}, selectedMarketIdxMap = {}, parleySlip = [];
 
     function toVenezuelaTime(fecha, hora) {
       let dt = null;
-      if (fecha && fecha.includes('T')) {
-        dt = new Date(fecha);
-      } else if (fecha && hora && fecha.includes('-') && hora.includes(':')) {
-        dt = new Date(`${fecha}T${hora}:00Z`);
-      }
+      if (fecha && fecha.includes('T')) dt = new Date(fecha);
+      else if (fecha && hora && fecha.includes('-') && hora.includes(':')) dt = new Date(`${fecha}T${hora}:00Z`);
       if (!dt || isNaN(dt)) return `${fecha || ''} (${hora || '-'})`;
       const fVen = dt.toLocaleDateString('es-VE', { timeZone: 'America/Caracas', day: '2-digit', month: '2-digit' });
       const hVen = dt.toLocaleTimeString('es-VE', { timeZone: 'America/Caracas', hour: '2-digit', minute: '2-digit', hour12: true });
@@ -99,6 +134,176 @@
         ? Math.round(-100 * prob / (100 - prob))
         : `+${Math.round(100 * (100 - prob) / prob)}`;
       return `${dec} (${am})`;
+    }
+
+    function getMatchMarkets(m) {
+      const s = m.stats || m;
+      const isBasket = s.tipo === 'basketball' || (m.liga || '').includes('NBA');
+      const isHockey = s.tipo === 'hockey' || (m.liga || '').includes('NHL');
+      const xgL = Number(s.xg_local || 0);
+      const xgV = Number(s.xg_visitante || 0);
+      const p1 = Number(s.prob_1 || 0);
+      const px = Number(s.prob_x || 0);
+      const p2 = Number(s.prob_2 || 0);
+      const conf = Number(s.confianza || 0);
+
+      const list = [
+        { label: `🏆 ${s.pick_recomendado || 'Pick'} (${conf}%)`, name: s.pick_recomendado || 'Pick', prob: conf }
+      ];
+
+      if (isBasket || isHockey) {
+        list.push({ label: `Gana ${m.local} (${p1}%)`, name: `Gana ${m.local}`, prob: p1 });
+        list.push({ label: `Gana ${m.visitante} (${p2}%)`, name: `Gana ${m.visitante}`, prob: p2 });
+      } else {
+        const do1x = Math.min(99, +(p1 + px).toFixed(1));
+        const do12 = Math.min(99, +(p1 + p2).toFixed(1));
+        const dox2 = Math.min(99, +(px + p2).toFixed(1));
+        const bttsSi = Math.round((1 - Math.exp(-xgL)) * (1 - Math.exp(-xgV)) * 1000) / 10;
+        const bttsNo = Math.round((100 - bttsSi) * 10) / 10;
+
+        list.push({ label: `Local 1: ${m.local} (${p1}%)`, name: `Gana ${m.local}`, prob: p1 });
+        list.push({ label: `Empate X (${px}%)`, name: `Empate`, prob: px });
+        list.push({ label: `Visita 2: ${m.visitante} (${p2}%)`, name: `Gana ${m.visitante}`, prob: p2 });
+        list.push({ label: `Doble 1X (${do1x}%)`, name: `1X`, prob: do1x });
+        list.push({ label: `Doble X2 (${dox2}%)`, name: `X2`, prob: dox2 });
+        list.push({ label: `Doble 12 (${do12}%)`, name: `12`, prob: do12 });
+        list.push({ label: `Ambos Marcan: Sí (${bttsSi}%)`, name: `Ambos Marcan: Sí`, prob: bttsSi });
+        list.push({ label: `Ambos Marcan: No (${bttsNo}%)`, name: `Ambos Marcan: No`, prob: bttsNo });
+      }
+      return list;
+    }
+
+    // Calculadora rápida superior
+    function updateQuickCalc() {
+      const prob = parseFloat(document.getElementById('qc-prob').value);
+      const odds = parseFloat(document.getElementById('qc-odds').value);
+      const stake = parseFloat(document.getElementById('qc-stake').value) || 10;
+      const resEl = document.getElementById('qc-result');
+      if (!prob || prob <= 0 || prob >= 100) {
+        resEl.textContent = 'Ingresa el % del bot y la cuota de TriunfoBet para ver si tiene valor.';
+        resEl.style.color = 'var(--muted)';
+        return;
+      }
+      const fairOdds = 100 / prob;
+      if (!odds || odds <= 1) {
+        resEl.textContent = `Cuota justa mínima: ${fairOdds.toFixed(2)} • Ahora escribe la cuota de la casa.`;
+        resEl.style.color = 'var(--gold)';
+        return;
+      }
+      const ev = ((odds * (prob / 100)) - 1) * 100;
+      const payout = (odds * stake).toFixed(2);
+      if (ev > 0) {
+        resEl.textContent = `✅ +EV: +${ev.toFixed(2)}% (Justa: ${fairOdds.toFixed(2)}) • Cobras Bs. ${payout}`;
+        resEl.style.color = 'var(--accent)';
+      } else {
+        resEl.textContent = `❌ EV Negativo: ${ev.toFixed(2)}% (Pide mín. ${fairOdds.toFixed(2)}) • Cobras Bs. ${payout}`;
+        resEl.style.color = 'var(--danger)';
+      }
+    }
+
+    document.getElementById('toggle-calc').addEventListener('click', e => {
+      const box = document.getElementById('quick-calc');
+      box.classList.toggle('open');
+      e.target.classList.toggle('active', box.classList.contains('open'));
+    });
+    ['qc-prob', 'qc-odds', 'qc-stake'].forEach(id => document.getElementById(id).addEventListener('input', updateQuickCalc));
+
+    function onCardMarketChange(id, selectEl) {
+      selectedMarketIdxMap[id] = parseInt(selectEl.value, 10) || 0;
+      recalcCardEV(id);
+    }
+
+    function onCardOddsInput(id, inputEl) {
+      const val = parseFloat(inputEl.value);
+      userOddsMap[id] = isNaN(val) ? '' : val;
+      recalcCardEV(id);
+    }
+
+    function recalcCardEV(id) {
+      const m = allMatches.find(item => String(item.id) === String(id));
+      if (!m) return;
+      const markets = getMatchMarkets(m);
+      const idx = selectedMarketIdxMap[id] || 0;
+      const chosen = markets[idx] || markets[0];
+      const val = parseFloat(userOddsMap[id]);
+      const badge = document.getElementById(`ev-badge-${id}`);
+
+      if (!badge) return;
+      if (!val || val <= 1 || !chosen.prob) {
+        const minF = chosen.prob > 0 ? (100 / chosen.prob).toFixed(2) : '-';
+        badge.className = 'ev-badge';
+        badge.textContent = `Mín: ${minF}`;
+        return;
+      }
+      const ev = ((val * (chosen.prob / 100)) - 1) * 100;
+      if (ev > 0) {
+        badge.className = 'ev-badge pos';
+        badge.textContent = `✅ +${ev.toFixed(1)}% EV`;
+      } else {
+        badge.className = 'ev-badge neg';
+        badge.textContent = `❌ ${ev.toFixed(1)}% EV`;
+      }
+
+      const existing = parleySlip.find(p => String(p.id) === String(id));
+      if (existing) {
+        existing.pickText = chosen.name;
+        existing.odds = val;
+        updateParleyUI();
+      }
+    }
+
+    function toggleParleyItem(id) {
+      const idxSlip = parleySlip.findIndex(p => String(p.id) === String(id));
+      if (idxSlip >= 0) {
+        parleySlip.splice(idxSlip, 1);
+      } else {
+        const m = allMatches.find(item => String(item.id) === String(id));
+        if (!m) return;
+        const markets = getMatchMarkets(m);
+        const mIdx = selectedMarketIdxMap[id] || 0;
+        const chosen = markets[mIdx] || markets[0];
+        const customOdds = parseFloat(userOddsMap[id]);
+        const minDec = chosen.prob > 0 ? +(100 / chosen.prob).toFixed(2) : 1.50;
+        const oddsToUse = (customOdds && customOdds > 1) ? customOdds : minDec;
+        parleySlip.push({
+          id: String(id),
+          matchName: `${m.local} vs ${m.visitante}`,
+          pickText: chosen.name,
+          odds: oddsToUse
+        });
+      }
+      renderMatches();
+      updateParleyUI();
+    }
+
+    function updateParleyUI() {
+      const dock = document.getElementById('parley-dock');
+      if (!parleySlip.length) {
+        dock.classList.remove('visible');
+        return;
+      }
+      dock.classList.add('visible');
+      const totalOdds = parleySlip.reduce((acc, item) => acc * item.odds, 1);
+      const stake = parseFloat(document.getElementById('p-stake').value) || 10;
+      document.getElementById('p-count').textContent = parleySlip.length;
+      document.getElementById('p-odds').textContent = totalOdds.toFixed(2);
+      document.getElementById('p-win').textContent = `Bs. ${(totalOdds * stake).toFixed(2)}`;
+      document.getElementById('parley-list').innerHTML = parleySlip.map(item => `
+        <div class="parley-item">
+          <span><b>${item.matchName}</b>: ${item.pickText} (@${item.odds.toFixed(2)})</span>
+          <button onclick="toggleParleyItem('${item.id}')" style="padding:2px 6px; font-size:0.72rem; color:var(--danger); border:none;">Quitar</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleParleyList() {
+      document.getElementById('parley-list').classList.toggle('open');
+    }
+
+    function clearParley() {
+      parleySlip = [];
+      renderMatches();
+      updateParleyUI();
     }
 
     async function loadPicks() {
@@ -133,20 +338,19 @@
       const container = document.getElementById('matches-container');
       const query = document.getElementById('search').value.toLowerCase();
       const league = document.getElementById('league-filter').value;
-        const filtered = allMatches.filter(m => {
-    const s = m.stats || m;
-    const xgL = Number(s.xg_local || 0);
-    const xgV = Number(s.xg_visitante || 0);
-    const bttsSi = Math.round((1 - Math.exp(-xgL)) * (1 - Math.exp(-xgV)) * 1000) / 10;
-    const bttsNo = Math.round((100 - bttsSi) * 10) / 10;
-    const maxConf = Math.max(Number(s.confianza || 0), bttsSi, bttsNo);
+      const filtered = allMatches.filter(m => {
+        const s = m.stats || m;
+        const xgL = Number(s.xg_local || 0);
+        const xgV = Number(s.xg_visitante || 0);
+        const bttsSi = Math.round((1 - Math.exp(-xgL)) * (1 - Math.exp(-xgV)) * 1000) / 10;
+        const bttsNo = Math.round((100 - bttsSi) * 10) / 10;
+        const maxConf = Math.max(Number(s.confianza || 0), bttsSi, bttsNo);
 
-    return `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
-      (league === 'ALL' || m.liga === league) &&
-      (!onlyFavs || favorites.includes(m.id)) &&
-      (!onlySafe || maxConf >= 70);
-  });
-      
+        return `${m.local} ${m.visitante}`.toLowerCase().includes(query) &&
+          (league === 'ALL' || m.liga === league) &&
+          (!onlyFavs || favorites.includes(m.id)) &&
+          (!onlySafe || maxConf >= 70);
+      });
 
       if (!filtered.length) {
         container.innerHTML = `<div class="empty">No se encontraron partidos con esos filtros.</div>`;
@@ -164,14 +368,6 @@
         const xgV = Number(s.xg_visitante || 0);
         const totalProy = (xgL + xgV).toFixed(isBasket ? 1 : 2);
         const diffProy = Math.abs(xgL - xgV).toFixed(isBasket ? 1 : 2);
-        const tiros = calcTiros(s.rec_local, s.rec_visitante);
-        const tirosHtml = tiros
-          ? `<div style="grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 5px; margin-top: 2px;">🎯 Remates a puerta proy: <b style="color:${tiros.total >= 9.4 ? 'var(--accent)' : 'var(--text)'}">${tiros.total}</b> (${tiros.proyL} / ${tiros.proyV})</div>`
-          : '';
-        const corns = calcCorners(s.rec_local, s.rec_visitante);
-        const cornersHtml = corns
-          ? `<div style="grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 5px; margin-top: 2px;">🚩 Córneres proy: <b style="color:${corns.total >= 9.5 ? 'var(--accent)' : 'var(--text)'}">${corns.total}</b> (${corns.proyL} / ${corns.proyV})</div>`
-          : '';
 
         const p1 = Number(s.prob_1 || 0);
         const px = Number(s.prob_x || 0);
@@ -191,6 +387,9 @@
             <div class="prob-box">Visita (2)<span>${p2}%</span><small>Justa: ${calcCuota(p2)}</small></div>
           </div>`;
 
+        const bttsSi = Math.round((1 - Math.exp(-xgL)) * (1 - Math.exp(-xgV)) * 1000) / 10;
+        const bttsNo = Math.round((100 - bttsSi) * 10) / 10;
+
         const markets = (isBasket || isHockey) ? `
           <div class="markets-grid">
             <div>Proyección Total: <b>${totalProy}</b></div>
@@ -201,15 +400,29 @@
             <div>1X: <b>${do1x}%</b> <span class="odds">${calcCuota(do1x)}</span></div>
             <div>12: <b>${do12}%</b> <span class="odds">${calcCuota(do12)}</span></div>
             <div>X2: <b>${dox2}%</b> <span class="odds">${calcCuota(dox2)}</span></div>
-                    <div style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; margin-top: 4px;">
-          ⚽ Ambos Marcan: <b>Sí ${Math.round((1 - Math.exp(-(Number(s.xg_local || 0)))) * (1 - Math.exp(-(Number(s.xg_visitante || 0)))) * 1000) / 10}%</b> • <b>No ${Math.round((1 - ((1 - Math.exp(-(Number(s.xg_local || 0)))) * (1 - Math.exp(-(Number(s.xg_visitante || 0)))))) * 1000) / 10}%</b>
-        </div>
-      </div>`;
+            <div style="grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; margin-top: 4px;">
+              ⚽ Ambos Marcan: <b>Sí ${bttsSi}%</b> <span class="odds">${calcCuota(bttsSi)}</span> • <b>No ${bttsNo}%</b> <span class="odds">${calcCuota(bttsNo)}</span>
+            </div>
+          </div>`;
 
         const isFinal = Boolean(s.marcador_real);
         const boxLabel = isFinal ? 'Final' : 'Top Ex.';
         const boxVal = isFinal ? s.marcador_real : (s.marcador_exacto || '-');
         const minOdds = calcCuota(Number(s.confianza || 0));
+
+        const cardMarkets = getMatchMarkets(m);
+        const selIdx = selectedMarketIdxMap[m.id] || 0;
+        const chosenMkt = cardMarkets[selIdx] || cardMarkets[0];
+        const savedOdd = userOddsMap[m.id] || '';
+
+        let badgeClass = 'ev-badge';
+        let badgeText = `Mín: ${chosenMkt.prob > 0 ? (100 / chosenMkt.prob).toFixed(2) : '-'}`;
+        if (savedOdd && savedOdd > 1 && chosenMkt.prob > 0) {
+          const evVal = ((savedOdd * (chosenMkt.prob / 100)) - 1) * 100;
+          badgeClass = evVal > 0 ? 'ev-badge pos' : 'ev-badge neg';
+          badgeText = evVal > 0 ? `✅ +${evVal.toFixed(1)}% EV` : `❌ ${evVal.toFixed(1)}% EV`;
+        }
+        const inParley = parleySlip.some(p => String(p.id) === String(m.id));
 
         return `<div class="card">
           <div class="card-header"><span>${m.liga} • ${toVenezuelaTime(m.fecha, m.hora)}</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">${isFav ? '★' : '☆'}</button></div>
@@ -221,6 +434,14 @@
           ${probs}
           ${markets}
           <div class="pick-banner"><span>🏆 ${s.pick_recomendado || '-'}</span><span>${s.confianza ?? '-'}% • mín ${minOdds}</span></div>
+          <div class="ev-bar">
+            <select class="market-select" onchange="onCardMarketChange('${m.id}', this)">
+              ${cardMarkets.map((mk, idx) => `<option value="${idx}" ${idx === selIdx ? 'selected' : ''}>${mk.label}</option>`).join('')}
+            </select>
+            <input type="number" step="0.01" placeholder="Cuota casa" value="${savedOdd}" oninput="onCardOddsInput('${m.id}', this)" />
+            <span class="${badgeClass}" id="ev-badge-${m.id}">${badgeText}</span>
+            <button class="add-parley-btn ${inParley ? 'added' : ''}" onclick="toggleParleyItem('${m.id}')">${inParley ? '✓ En Cupón' : '+ Parley'}</button>
+          </div>
         </div>`;
       }).join('');
     }
