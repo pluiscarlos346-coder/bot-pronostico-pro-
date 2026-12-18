@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-18T04:40:17.711241+00:00",
+  "actualizado": "2026-12-18T08:43:16.090402+00:00",
   "total": 200,
   "partidos": [
     {
@@ -255,32 +255,32 @@
       "visitante": "Holstein Kiel",
       "tipo": "soccer",
       "rec_local": "3-5-7 | Casa GF:1.38 GA:2.0 • Ú5:E-P-P-P-G • Tiros:5.0/7.2 • Córn:7.8/5.8",
-      "rec_visitante": "4-5-6 | Vis GF:0.62 GA:1.25 • Ú5:E-P-G-E-E • Tiros:4.2/4.2 • Córn:5.4/6.0",
+      "rec_visitante": "4-5-6 | Vis GF:1.27 GA:1.13",
       "bajas_local": [],
       "bajas_visitante": [],
-      "xg_local": 1.25,
-      "xg_visitante": 0.79,
-      "tiros_local": 4.6,
-      "tiros_visitante": 5.7,
-      "tiros_total": 10.3,
-      "corn_local": 6.9,
-      "corn_visitante": 5.6,
-      "corn_total": 12.5,
-      "marcador_exacto": "1 - 0",
-      "prob_1": 47.1,
-      "prob_x": 29.4,
-      "prob_2": 23.5,
-      "over_seg": 60.5,
-      "over_lin": 33.4,
-      "under_lin": 66.6,
-      "btts_si": 39.0,
-      "btts_no": 61.0,
-      "am1": 33.4,
-      "am2": 15.0,
+      "xg_local": 1.1,
+      "xg_visitante": 1.65,
+      "tiros_local": null,
+      "tiros_visitante": null,
+      "tiros_total": null,
+      "corn_local": null,
+      "corn_visitante": null,
+      "corn_total": null,
+      "marcador_exacto": "1 - 1",
+      "prob_1": 25.4,
+      "prob_x": 24.5,
+      "prob_2": 50.1,
+      "over_seg": 76.0,
+      "over_lin": 51.9,
+      "under_lin": 48.1,
+      "btts_si": 53.9,
+      "btts_no": 46.1,
+      "am1": 51.9,
+      "am2": 29.7,
       "linea_seg": 1.5,
       "linea_goles": 2.5,
-      "pick_recomendado": "Menos de 2.5 Goles (Under)",
-      "confianza": 66.6
+      "pick_recomendado": "Ambos Marcan: Sí",
+      "confianza": 53.9
     },
     {
       "id": "401891810",
@@ -4165,7 +4165,7 @@
       "rec_local": "16-10 • Ú5:G-P-G-P-G",
       "rec_visitante": "13-12 • Ú5:G-P-G-G-P",
       "bajas_local": [
-        "Aaron Wiggins (Out)",
+        "Aaron Wiggins (Day-To-Day)",
         "Mouhamed Gueye (Out)",
         "CJ McCollum (Out)",
         "Jalen Johnson (Out)",
@@ -4446,9 +4446,9 @@
       "rec_local": "14-11 • Ú5:G-P-G-G-P",
       "rec_visitante": "20-6 • Ú5:G-G-P-G-G",
       "bajas_local": [
-        "Rui Hachimura (Out)",
-        "Derrick Jones Jr. (Out)",
-        "Kris Dunn (Out)",
+        "Derrick Jones Jr. (Day-To-Day)",
+        "Rui Hachimura (Day-To-Day)",
+        "Kris Dunn (Day-To-Day)",
         "Spencer Jones (Out)"
       ],
       "bajas_visitante": [
@@ -6819,7 +6819,7 @@
       "rec_local": "16-10 • Ú5:G-P-G-P-G",
       "rec_visitante": "14-12 • Ú5:P-P-G-G-G",
       "bajas_local": [
-        "Aaron Wiggins (Out)",
+        "Aaron Wiggins (Day-To-Day)",
         "Mouhamed Gueye (Out)",
         "CJ McCollum (Out)",
         "Jalen Johnson (Out)",
@@ -7140,8 +7140,8 @@
         "Jordan Miller (Out)"
       ],
       "bajas_visitante": [
+        "Tyrese Haliburton (Day-To-Day)",
         "Johnny Furphy (Out)",
-        "Tyrese Haliburton (Out)",
         "Quenton Jackson (Out)",
         "Ben Sheppard (Out)"
       ],
