@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-21T04:53:43.401864+00:00",
+  "actualizado": "2026-12-21T08:52:34.915646+00:00",
   "total": 52,
   "partidos": [
     {
@@ -193,18 +193,18 @@
       "local": "Chelsea",
       "visitante": "Aston Villa",
       "tipo": "soccer",
-      "rec_local": "7-2-6 | Casa GF:2.54 GA:1.38 • Ú5:G-G-E-G-P • Tiros:5.5/3.0 • Córn:5.0/1.2",
+      "rec_local": "7-2-6 | Casa GF:2.54 GA:1.38 • Ú5:G-G-E-G-P • Tiros:5.6/3.6 • Córn:4.8/2.2",
       "rec_visitante": "5-7-3 | Vis GF:1.75 GA:1.81 • Ú5:P-P-P-P-P • Tiros:1.8/5.5 • Córn:2.2/4.0",
       "bajas_local": [],
       "bajas_visitante": [],
       "xg_local": 4.38,
       "xg_visitante": 1.24,
       "tiros_local": 5.5,
-      "tiros_visitante": 2.4,
-      "tiros_total": 7.9,
-      "corn_local": 4.5,
-      "corn_visitante": 1.7,
-      "corn_total": 6.2,
+      "tiros_visitante": 2.7,
+      "tiros_total": 8.2,
+      "corn_local": 4.4,
+      "corn_visitante": 2.2,
+      "corn_total": 6.6,
       "marcador_exacto": "4 - 1",
       "prob_1": 87.3,
       "prob_x": 7.4,
@@ -660,7 +660,7 @@
       "visitante": "Indiana Pacers",
       "tipo": "basketball",
       "rec_local": "22-6 • Ú5:P-G-G-G-G",
-      "rec_visitante": "11-16 • Ú5:G-P-G-G-P",
+      "rec_visitante": "12-16 • Ú5:P-G-G-P-G",
       "bajas_local": [
         "Matisse Thybulle (Day-To-Day)",
         "Adou Thiero (Day-To-Day)"
@@ -671,19 +671,19 @@
         "Quenton Jackson (Out)",
         "Ben Sheppard (Out)"
       ],
-      "xg_local": 123.9,
-      "xg_visitante": 101.5,
+      "xg_local": 124.2,
+      "xg_visitante": 102.0,
       "marcador_exacto": "124 - 102",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 225.4,
-      "lin_over": 218.5,
-      "prob_over": 69.5,
-      "lin_under": 231.5,
-      "prob_under": 67.4,
-      "pick_recomendado": "Más de 218.5 Puntos",
-      "confianza": 69.5
+      "total_pts": 226.2,
+      "lin_over": 219.5,
+      "prob_over": 69.0,
+      "lin_under": 232.5,
+      "prob_under": 68.0,
+      "pick_recomendado": "Más de 219.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401892982",
@@ -729,7 +729,7 @@
       "local": "LA Clippers",
       "visitante": "Denver Nuggets",
       "tipo": "basketball",
-      "rec_local": "5-21 • Ú5:P-P-P-P-P",
+      "rec_local": "5-22 • Ú5:P-P-P-P-P",
       "rec_visitante": "14-12 • Ú5:P-G-G-P-P",
       "bajas_local": [
         "Isaiah Jackson (Day-To-Day)",
@@ -741,19 +741,19 @@
       "bajas_visitante": [
         "Trevon Brazile (Out)"
       ],
-      "xg_local": 95.9,
-      "xg_visitante": 125.3,
-      "marcador_exacto": "96 - 125",
+      "xg_local": 96.3,
+      "xg_visitante": 126.0,
+      "marcador_exacto": "96 - 126",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 221.2,
-      "lin_over": 214.5,
-      "prob_over": 69.0,
-      "lin_under": 227.5,
-      "prob_under": 68.0,
-      "pick_recomendado": "Más de 214.5 Puntos",
-      "confianza": 69.0
+      "total_pts": 222.3,
+      "lin_over": 215.5,
+      "prob_over": 69.3,
+      "lin_under": 228.5,
+      "prob_under": 67.7,
+      "pick_recomendado": "Más de 215.5 Puntos",
+      "confianza": 69.3
     },
     {
       "id": "401885363",
@@ -870,8 +870,8 @@
       "rec_local": "20-12-4 • Ú5:G-P-G-G-P",
       "rec_visitante": "19-14-4 • Ú5:P-P-P-G-G",
       "bajas_local": [
+        "Andrei Vasilevskiy (Day-To-Day)",
         "Yanni Gourde (Out)",
-        "Andrei Vasilevskiy (Out)",
         "Emil Lilleberg (Injured Reserve)",
         "Brandon Hagel (Injured Reserve)",
         "Pontus Holmberg (Injured Reserve)"
@@ -1213,7 +1213,7 @@
       "rec_local": "21-12-2 • Ú5:G-P-P-P-G",
       "rec_visitante": "14-19-4 • Ú5:G-P-P-P-P",
       "bajas_local": [
-        "Tyler Myers (Out)",
+        "Tyler Myers (Day-To-Day)",
         "Mikko Rantanen (Injured Reserve)",
         "Tyler Seguin (Injured Reserve)",
         "Radek Faksa (Injured Reserve)",
@@ -1787,7 +1787,7 @@
       "visitante": "Indiana Pacers",
       "tipo": "basketball",
       "rec_local": "14-14 • Ú5:P-G-G-G-G",
-      "rec_visitante": "11-16 • Ú5:G-P-G-G-P",
+      "rec_visitante": "12-16 • Ú5:P-G-G-P-G",
       "bajas_local": [
         "Dillon Brooks (Out)",
         "Koa Peat (Out)",
@@ -1800,19 +1800,19 @@
         "Quenton Jackson (Out)",
         "Ben Sheppard (Out)"
       ],
-      "xg_local": 118.1,
-      "xg_visitante": 102.1,
-      "marcador_exacto": "118 - 102",
-      "prob_1": 82.0,
+      "xg_local": 118.3,
+      "xg_visitante": 102.6,
+      "marcador_exacto": "118 - 103",
+      "prob_1": 81.7,
       "prob_x": 0.0,
-      "prob_2": 18.0,
-      "total_pts": 220.2,
-      "lin_over": 213.5,
-      "prob_over": 69.0,
-      "lin_under": 226.5,
-      "prob_under": 68.0,
-      "pick_recomendado": "Más de 213.5 Puntos",
-      "confianza": 69.0
+      "prob_2": 18.3,
+      "total_pts": 220.9,
+      "lin_over": 214.5,
+      "prob_over": 68.2,
+      "lin_under": 227.5,
+      "prob_under": 68.8,
+      "pick_recomendado": "Menos de 227.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401910184",
@@ -1885,7 +1885,7 @@
       "local": "LA Clippers",
       "visitante": "Golden State Warriors",
       "tipo": "basketball",
-      "rec_local": "5-21 • Ú5:P-P-P-P-P",
+      "rec_local": "5-22 • Ú5:P-P-P-P-P",
       "rec_visitante": "15-13 • Ú5:G-P-P-P-G",
       "bajas_local": [
         "Isaiah Jackson (Day-To-Day)",
@@ -1901,18 +1901,18 @@
         "Jimmy Butler III (Out)",
         "Kristaps Porzingis (Out)"
       ],
-      "xg_local": 97.6,
-      "xg_visitante": 116.4,
-      "marcador_exacto": "98 - 116",
+      "xg_local": 97.9,
+      "xg_visitante": 117.1,
+      "marcador_exacto": "98 - 117",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 214.0,
-      "lin_over": 207.5,
+      "total_pts": 215.0,
+      "lin_over": 208.5,
       "prob_over": 68.5,
-      "lin_under": 220.5,
+      "lin_under": 221.5,
       "prob_under": 68.5,
-      "pick_recomendado": "Más de 207.5 Puntos",
+      "pick_recomendado": "Más de 208.5 Puntos",
       "confianza": 68.5
     }
   ]
