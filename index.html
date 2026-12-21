@@ -1,4 +1,364 @@
-parseOddsInput(rawOdds);
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Pronósticos Pro</title>
+  <style>
+    :root { --bg: #060913; --card: #10172a; --accent: #00f59b; --accent-soft: rgba(0, 245, 155, 0.16); --text: #ffffff; --muted: #94a3b8; --gold: #fbbf24; --danger: #f87171; --border: rgba(0, 245, 155, 0.28); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 95px 14px; max-width: 800px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: 1.45rem; color: var(--accent); margin-bottom: 4px; }
+    .meta { font-size: 0.8rem; color: var(--muted); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    input, select, button { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; }
+    input { flex: 1; min-width: 140px; }
+    button { cursor: pointer; }
+    button.active { background: var(--accent); color: #000; font-weight: bold; border-color: var(--accent); }
+
+    .quick-calc { background: var(--card); border: 1px solid var(--gold); border-radius: 12px; padding: 12px; margin-bottom: 16px; display: none; }
+    .quick-calc.open { display: block; }
+    .quick-calc h3 { font-size: 0.9rem; color: var(--gold); margin-bottom: 8px; }
+    .calc-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .calc-row input { min-width: 95px; padding: 8px; font-size: 0.85rem; }
+    .calc-res { margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+
+    .standings-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+    .standings-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .standings-head h2 { font-size: 0.98rem; color: var(--accent); }
+    .standings-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
+    .standings-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .standings-table th, .standings-table td { padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: center; white-space: nowrap; }
+    .standings-table th { color: var(--muted); font-weight: 700; position: sticky; top: 0; background: var(--card); }
+    .standings-table td:nth-child(2), .standings-table th:nth-child(2) { text-align: left; }
+    .standings-pts { color: var(--gold); font-weight: 800; }
+    .row-playing { background: rgba(0, 245, 155, 0.09); }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+    .header-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge-new { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); padding: 2px 6px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; }
+    .fav-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0 4px; color: var(--muted); }
+    .fav-btn.saved { color: var(--gold); }
+    .teams-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-bottom: 12px; text-align: center; }
+    .team-col { display: flex; flex-direction: column; gap: 3px; }
+    .team-name { font-size: 0.98rem; font-weight: 700; line-height: 1.2; word-break: break-word; }
+    .team-sub { font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
+    .score-box { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border); padding: 5px 9px; border-radius: 8px; text-align: center; }
+    .score-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .score-val { font-size: 0.95rem; font-weight: 800; color: var(--accent); }
+    .probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; text-align: center; }
+    .prob-box { background: rgba(15, 23, 42, 0.6); padding: 7px 6px; border-radius: 8px; font-size: 0.78rem; color: var(--muted); }
+    .prob-box span { display: block; color: var(--text); font-weight: bold; font-size: 0.95rem; margin-top: 2px; }
+    .prob-box small { display: block; color: var(--gold); font-size: 0.7rem; margin-top: 2px; }
+    .pick-banner { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .ev-bar { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.12); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .market-select { flex: 1; min-width: 155px; padding: 7px 8px; font-size: 0.79rem; border-color: rgba(255,255,255,0.2); }
+    .ev-bar input { width: 86px; flex: none; padding: 7px 8px; font-size: 0.82rem; border-color: rgba(251, 191, 36, 0.45); }
+    .ev-badge { font-size: 0.78rem; font-weight: 700; padding: 6px 8px; border-radius: 6px; background: rgba(15, 23, 42, 0.8); color: var(--muted); }
+    .ev-badge.pos { background: rgba(0, 245, 155, 0.18); color: var(--accent); border: 1px solid var(--accent); }
+    .ev-badge.neg { background: rgba(248, 113, 113, 0.16); color: var(--danger); border: 1px solid var(--danger); }
+    .add-parley-btn { margin-left: auto; padding: 7px 10px; font-size: 0.8rem; font-weight: 700; background: rgba(251, 191, 36, 0.15); border-color: var(--gold); color: var(--gold); }
+    .add-parley-btn.added { background: var(--gold); color: #000; }
+
+    .parley-dock { position: fixed; bottom: 0; left: 0; right: 0; background: #0d1324; border-top: 2px solid var(--gold); padding: 10px 14px; z-index: 99; display: none; }
+    .parley-dock.visible { display: block; }
+    .parley-inner { max-width: 800px; margin: 0 auto; }
+    .parley-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.86rem; }
+    .parley-top b { color: var(--gold); }
+    .parley-stake { width: 72px !important; min-width: 72px !important; flex: none !important; padding: 5px 8px !important; font-size: 0.84rem !important; text-align: center; }
+    .parley-list { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1); display: none; font-size: 0.78rem; color: var(--muted); }
+    .parley-list.open { display: block; }
+    .parley-item { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
+    .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚽ Bot Pronósticos Pro</h1>
+    <div class="meta" id="last-update">Cargando datos...</div>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Buscar equipo..." />
+    <select id="league-filter"><option value="ALL">Todas las ligas</option></select>
+    <button id="fav-filter" type="button">★ Favoritos</button>
+    <button id="safe-filter" type="button">🔥 +70% Conf.</button>
+    <button id="toggle-calc" type="button" style="border-color: var(--gold); color: var(--gold);">🧮 Calc. +EV</button>
+  </div>
+
+  <div class="quick-calc" id="quick-calc">
+    <h3>🧮 Calculadora Rápida Manual de +EV</h3>
+    <div class="calc-row">
+      <input type="number" id="qc-prob" placeholder="% Bot (ej: 73.1)" step="0.1" />
+      <input type="number" id="qc-odds" placeholder="Cuota Casa (ej: 2.30)" step="0.01" />
+      <input type="number" id="qc-stake" placeholder="Bs." value="10" step="1" />
+    </div>
+    <div class="calc-res" id="qc-result">Ingresa el % del bot y la cuota de la casa para ver si tiene valor.</div>
+  </div>
+
+  <section class="standings-box" id="standings-section">
+    <div class="standings-head">
+      <h2>📊 Tabla de Clasificación</h2>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <select id="standings-league" style="padding:6px 8px; font-size:0.8rem;"></select>
+        <button id="toggle-standings" type="button" style="padding:6px 10px; font-size:0.8rem;">Ocultar</button>
+      </div>
+    </div>
+    <div class="standings-wrap" id="standings-wrap">
+      <table class="standings-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Equipo</th>
+            <th>PJ</th>
+            <th>G</th>
+            <th>E</th>
+            <th>P</th>
+            <th>GF/PF</th>
+            <th>GC/PC</th>
+            <th>Dif</th>
+            <th>Pts</th>
+          </tr>
+        </thead>
+        <tbody id="standings-body">
+          <tr><td colspan="10" style="color:var(--muted);">Cargando clasificación...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="matches-container"><div class="empty">Cargando pronósticos...</div></div>
+
+  <div class="parley-dock" id="parley-dock">
+    <div class="parley-inner">
+      <div class="parley-top">
+        <span onclick="toggleParleyList()" style="cursor:pointer;">🎫 Cupón (<b id="p-count">0</b>) • Cuota: <b id="p-odds">1.00</b> ▾</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span>Bs.</span>
+          <input type="number" id="p-stake" class="parley-stake" value="10" min="1" oninput="updateParleyUI()" />
+          <span>→ Ganas: <b id="p-win" style="color:var(--accent);">Bs. 0.00</b></span>
+          <button onclick="clearParley()" type="button" style="padding:5px 8px; font-size:0.75rem; border-color:var(--danger); color:var(--danger);">✕</button>
+        </div>
+      </div>
+      <div class="parley-list" id="parley-list"></div>
+    </div>
+  </div>
+
+  <script>
+    let allMatches = [];
+    let favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]');
+    let onlyFavs = false;
+    let onlySafe = false;
+    let userOddsMap = {};
+    let selectedMarketIdxMap = {};
+    let parleySlip = [];
+    let standingsByLeague = {};
+    let playingTeamsSet = new Set();
+
+    function getMatchKey(m) {
+      return String(m.id ?? `${m.local || ''}-${m.visitante || ''}-${m.fecha || ''}`);
+    }
+
+    function toVenezuelaTime(fecha, hora) {
+      let dt = null;
+      if (fecha && fecha.includes('T')) dt = new Date(fecha);
+      else if (fecha && hora && fecha.includes('-') && hora.includes(':')) dt = new Date(`${fecha}T${hora}:00Z`);
+      if (!dt || isNaN(dt)) return `${fecha || ''} (${hora || '-'})`;
+      const fVen = dt.toLocaleDateString('es-VE', { timeZone: 'America/Caracas', day: '2-digit', month: '2-digit' });
+      const hVen = dt.toLocaleTimeString('es-VE', { timeZone: 'America/Caracas', hour: '2-digit', minute: '2-digit', hour12: true });
+      return `${fVen} • ${hVen}`;
+    }
+
+    function calcCuota(prob) {
+      if (!prob || prob <= 0 || prob >= 100) return '-';
+      const dec = (100 / prob).toFixed(2);
+      const am = prob >= 50
+        ? Math.round(-100 * prob / (100 - prob))
+        : `+${Math.round(100 * (100 - prob) / prob)}`;
+      return `${dec} (${am})`;
+    }
+
+    function parseOddsInput(val) {
+      const n = parseFloat(String(val || '').trim());
+      if (isNaN(n)) return null;
+      if (n >= 100) return 1 + (n / 100);
+      if (n <= -100) return 1 + (100 / Math.abs(n));
+      if (n > 1) return n;
+      return null;
+    }
+
+    function getMatchMarkets(m) {
+      const isBasket = m.tipo === 'basketball' || (m.liga || '').includes('NBA');
+      const isHockey = m.tipo === 'hockey' || (m.liga || '').includes('NHL');
+      const xgL = Number(m.xg_local || 0);
+      const xgV = Number(m.xg_visitante || 0);
+      const p1 = Number(m.prob_1 || 0);
+      const px = Number(m.prob_x || 0);
+      const p2 = Number(m.prob_2 || 0);
+      const conf = Number(m.confianza || 0);
+
+      const list = [
+        { label: `🏆 ${m.pick_recomendado || 'Pick'} (${conf}%)`, name: m.pick_recomendado || 'Pick', prob: conf }
+      ];
+
+      if (isBasket || isHockey) {
+        list.push({ label: `Gana ${m.local} (${p1}%)`, name: `Gana ${m.local}`, prob: p1 });
+        list.push({ label: `Gana ${m.visitante} (${p2}%)`, name: `Gana ${m.visitante}`, prob: p2 });
+        if (m.prob_over) list.push({ label: `Más de ${m.lin_over || m.linea_goles} (${m.prob_over}%)`, name: `Over ${m.lin_over || m.linea_goles}`, prob: Number(m.prob_over) });
+        if (m.prob_under) list.push({ label: `Menos de ${m.lin_under || m.linea_goles} (${m.prob_under}%)`, name: `Under ${m.lin_under || m.linea_goles}`, prob: Number(m.prob_under) });
+      } else {
+        const do1x = Math.min(99, +(p1 + px).toFixed(1));
+        const do12 = Math.min(99, +(p1 + p2).toFixed(1));
+        const dox2 = Math.min(99, +(px + p2).toFixed(1));
+        const bttsSi = Number(m.btts_si ?? Math.round((1 - Math.exp(-xgL)) * (1 - Math.exp(-xgV)) * 1000) / 10);
+        const bttsNo = Number(m.btts_no ?? Math.round((100 - bttsSi) * 10) / 10);
+
+        list.push({ label: `Local 1: ${m.local} (${p1}%)`, name: `Gana ${m.local}`, prob: p1 });
+        list.push({ label: `Empate X (${px}%)`, name: `Empate`, prob: px });
+        list.push({ label: `Visita 2: ${m.visitante} (${p2}%)`, name: `Gana ${m.visitante}`, prob: p2 });
+        list.push({ label: `Doble 1X (${do1x}%)`, name: `1X`, prob: do1x });
+        list.push({ label: `Doble X2 (${dox2}%)`, name: `X2`, prob: dox2 });
+        list.push({ label: `Doble 12 (${do12}%)`, name: `12`, prob: do12 });
+        if (m.over_seg) list.push({ label: `Más de ${m.linea_seg} Goles (${m.over_seg}%)`, name: `Over ${m.linea_seg}`, prob: Number(m.over_seg) });
+        if (m.over_lin) list.push({ label: `Más de ${m.linea_goles} Goles (${m.over_lin}%)`, name: `Over ${m.linea_goles}`, prob: Number(m.over_lin) });
+        if (m.under_lin) list.push({ label: `Menos de ${m.linea_goles} Goles (${m.under_lin}%)`, name: `Under ${m.linea_goles}`, prob: Number(m.under_lin) });
+        list.push({ label: `Ambos Marcan: Sí (${bttsSi}%)`, name: `Ambos Marcan: Sí`, prob: bttsSi });
+        list.push({ label: `Ambos Marcan: No (${bttsNo}%)`, name: `Ambos Marcan: No`, prob: bttsNo });
+      }
+      return list;
+    }
+
+    function buildStandings(data) {
+      playingTeamsSet.clear();
+      for (const m of (data.partidos || [])) {
+        if (m.local) playingTeamsSet.add(m.local);
+        if (m.visitante) playingTeamsSet.add(m.visitante);
+      }
+
+      // 1. Si bot.py ya envía la tabla real completa en data.clasificacion, la usa directo
+      if (data.clasificacion && Object.keys(data.clasificacion).length > 0) {
+        return data.clasificacion;
+      }
+
+      // 2. Respaldo: extrae los récords reales desde rec_local y rec_visitante
+      const map = {};
+      for (const m of (data.partidos || [])) {
+        const liga = m.liga || 'General';
+        if (!map[liga]) map[liga] = new Map();
+        const isBasket = m.tipo === 'basketball' || liga.includes('NBA');
+
+        const lados = [
+          { equipo: m.local, rec: m.rec_local || '', xgF: Number(m.xg_local || 0), xgC: Number(m.xg_visitante || 0) },
+          { equipo: m.visitante, rec: m.rec_visitante || '', xgF: Number(m.xg_visitante || 0), xgC: Number(m.xg_local || 0) }
+        ];
+
+        for (const item of lados) {
+          if (!item.equipo) continue;
+          const partes = String(item.rec).match(/^(\d+)\s*-\s*(\d+)(?:\s*-\s*(\d+))?/);
+          const hasRecord = Boolean(partes);
+          const g = hasRecord ? Number(partes[1]) : null;
+          const e = hasRecord ? (isBasket ? 0 : Number(partes[2])) : null;
+          const p = hasRecord ? (isBasket ? Number(partes[2]) : Number(partes[3] ?? 0)) : null;
+          const pj = hasRecord ? g + e + p : null;
+          const pts = hasRecord ? (isBasket ? g * 2 + p : g * 3 + e) : null;
+
+          const mGF = String(item.rec).match(/GF:([\d.]+)/);
+          const mGA = String(item.rec).match(/GA:([\d.]+)/);
+          const gf = mGF ? Number(mGF[1]) : item.xgF;
+          const gc = mGA ? Number(mGA[1]) : item.xgC;
+
+          if (!map[liga].has(item.equipo)) {
+            map[liga].set(item.equipo, {
+              equipo: item.equipo,
+              hasRecord,
+              isBasket,
+              pj, g, e, p, gf, gc, pts
+            });
+          }
+        }
+      }
+
+      const out = {};
+      for (const [liga, equiposMap] of Object.entries(map)) {
+        out[liga] = [...equiposMap.values()].sort((a, b) => {
+          if (a.hasRecord && b.hasRecord && b.pts !== a.pts) return b.pts - a.pts;
+          return (b.gf - b.gc) - (a.gf - a.gc);
+        }).map((row, idx) => ({ pos: idx + 1, ...row }));
+      }
+      return out;
+    }
+
+    function renderStandings() {
+      const sel = document.getElementById('standings-league');
+      const tbody = document.getElementById('standings-body');
+      const leagues = Object.keys(standingsByLeague);
+
+      if (!leagues.length) {
+        sel.innerHTML = '<option value="">Sin ligas</option>';
+        tbody.innerHTML = '<tr><td colspan="10" style="color:var(--muted);">Sin datos de clasificación</td></tr>';
+        return;
+      }
+
+      const current = sel.value && standingsByLeague[sel.value] ? sel.value : leagues[0];
+      sel.innerHTML = leagues.map(l => `<option value="${l}" ${l === current ? 'selected' : ''}>${l}</option>`).join('');
+
+      const rows = standingsByLeague[current] || [];
+      const dash = '<span style="color:var(--muted);">—</span>';
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const hasRec = r.hasRecord !== false && r.pj !== null && r.pj !== undefined;
+        const difNum = r.dif !== undefined ? Number(r.dif) : +(Number(r.gf) - Number(r.gc)).toFixed(1);
+        const difTxt = difNum > 0 ? `+${difNum}` : `${difNum}`;
+        const highlight = playingTeamsSet.has(r.equipo) ? 'class="row-playing"' : '';
+        return `
+          <tr ${highlight}>
+            <td>${r.pos || i + 1}</td>
+            <td><b>${r.equipo}</b></td>
+            <td>${hasRec ? r.pj : dash}</td>
+            <td>${hasRec ? r.g : dash}</td>
+            <td>${hasRec && !r.isBasket ? r.e : dash}</td>
+            <td>${hasRec ? r.p : dash}</td>
+            <td>${r.gf ?? dash}</td>
+            <td>${r.gc ?? dash}</td>
+            <td>${difTxt}</td>
+            <td class="standings-pts">${hasRec ? r.pts : dash}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderMatches() {
+      const container = document.getElementById('matches-container');
+      const search = document.getElementById('search').value.toLowerCase().trim();
+      const league = document.getElementById('league-filter').value;
+
+      const filtered = allMatches.filter(m => {
+        const key = getMatchKey(m);
+        if (onlyFavs && !favorites.includes(key)) return false;
+        if (onlySafe && Number(m.confianza || 0) < 70) return false;
+        if (league !== 'ALL' && m.liga !== league) return false;
+        if (search && !`${m.local} ${m.visitante} ${m.liga}`.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty">No hay partidos con esos filtros.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(m => {
+        const key = getMatchKey(m);
+        const isFav = favorites.includes(key);
+        const isBasket = m.tipo === 'basketball' || (m.liga || '').includes('NBA');
+        const isHockey = m.tipo === 'hockey' || (m.liga || '').includes('NHL');
+        const markets = getMatchMarkets(m);
+        const selIdx = selectedMarketIdxMap[key] || 0;
+        const activeMkt = markets[selIdx] || markets[0];
+        const rawOdds = userOddsMap[key] || '';
+        const decOdds = parseOddsInput(rawOdds);
 
         let evHtml = `<span class="ev-badge">Mín: ${(100 / (activeMkt.prob || 50)).toFixed(2)}</span>`;
         if (decOdds && activeMkt.prob > 0) {
