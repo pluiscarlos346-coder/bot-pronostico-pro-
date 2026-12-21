@@ -6,7 +6,7 @@
   <title>Bot Pronósticos Pro</title>
   <style>
     :root { --bg: #060913; --card: #10172a; --accent: #00f59b; --accent-soft: rgba(0, 245, 155, 0.16); --text: #ffffff; --muted: #94a3b8; --gold: #fbbf24; --danger: #f87171; --border: rgba(0, 245, 155, 0.28); }
-    
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 14px 14px 95px 14px; max-width: 800px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
@@ -26,6 +26,17 @@
     .calc-row input { min-width: 95px; padding: 8px; font-size: 0.85rem; }
     .calc-res { margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: var(--accent); }
 
+    /* Tabla de Clasificación */
+    .standings-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
+    .standings-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .standings-head h2 { font-size: 0.98rem; color: var(--accent); }
+    .standings-wrap { overflow-x: auto; }
+    .standings-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .standings-table th, .standings-table td { padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); text-align: center; white-space: nowrap; }
+    .standings-table th { color: var(--muted); font-weight: 700; }
+    .standings-table td:nth-child(2), .standings-table th:nth-child(2) { text-align: left; }
+    .standings-pts { color: var(--gold); font-weight: 800; }
+
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
     .card-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
     .fav-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; padding: 0 4px; color: var(--muted); }
@@ -38,14 +49,9 @@
     .score-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
     .score-val { font-size: 0.95rem; font-weight: 800; color: var(--accent); }
     .probs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; text-align: center; }
-    .probs.two-cols { grid-template-columns: repeat(2, 1fr); }
     .prob-box { background: rgba(15, 23, 42, 0.6); padding: 7px 6px; border-radius: 8px; font-size: 0.78rem; color: var(--muted); }
     .prob-box span { display: block; color: var(--text); font-weight: bold; font-size: 0.95rem; margin-top: 2px; }
     .prob-box small { display: block; color: var(--gold); font-size: 0.7rem; margin-top: 2px; }
-    .markets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; background: rgba(15, 23, 42, 0.45); padding: 9px 10px; border-radius: 8px; font-size: 0.75rem; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
-    .markets-grid b { color: var(--text); }
-    .markets-grid .odds { color: var(--gold); font-weight: 600; }
-    .full-row { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 7px; margin-top: 3px; }
     .pick-banner { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Selector de mercado y Calculadora EV en tarjeta */
@@ -80,9 +86,9 @@
   <div class="controls">
     <input type="text" id="search" placeholder="Buscar equipo..." />
     <select id="league-filter"><option value="ALL">Todas las ligas</option></select>
-    <button id="fav-filter">★ Favoritos</button>
-    <button id="safe-filter">🔥 +70% Conf.</button>
-    <button id="toggle-calc" style="border-color: var(--gold); color: var(--gold);">🧮 Calc. +EV</button>
+    <button id="fav-filter" type="button">★ Favoritos</button>
+    <button id="safe-filter" type="button">🔥 +70% Conf.</button>
+    <button id="toggle-calc" type="button" style="border-color: var(--gold); color: var(--gold);">🧮 Calc. +EV</button>
   </div>
 
   <!-- Calculadora Rápida Manual -->
@@ -96,6 +102,38 @@
     <div class="calc-res" id="qc-result">Ingresa el % del bot y la cuota de TriunfoBet para ver si tiene valor.</div>
   </div>
 
+  <!-- Tabla de Clasificación -->
+  <section class="standings-box" id="standings-section">
+    <div class="standings-head">
+      <h2>📊 Tabla de Clasificación</h2>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <select id="standings-league" style="padding:6px 8px; font-size:0.8rem;"></select>
+        <button id="toggle-standings" type="button" style="padding:6px 10px; font-size:0.8rem;">Ocultar</button>
+      </div>
+    </div>
+    <div class="standings-wrap" id="standings-wrap">
+      <table class="standings-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Equipo</th>
+            <th>PJ</th>
+            <th>G</th>
+            <th>E</th>
+            <th>P</th>
+            <th>GF/PF</th>
+            <th>GC/PC</th>
+            <th>Dif</th>
+            <th>Pts</th>
+          </tr>
+        </thead>
+        <tbody id="standings-body">
+          <tr><td colspan="10" style="color:var(--muted);">Cargando clasificación...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <div id="matches-container"><div class="empty">Cargando pronósticos...</div></div>
 
   <!-- Cupón Flotante Simulador de Parley -->
@@ -107,7 +145,7 @@
           <span>Bs.</span>
           <input type="number" id="p-stake" class="parley-stake" value="10" min="1" oninput="updateParleyUI()" />
           <span>→ Ganas: <b id="p-win" style="color:var(--accent);">Bs. 0.00</b></span>
-          <button onclick="clearParley()" style="padding:5px 8px; font-size:0.75rem; border-color:var(--danger); color:var(--danger);">✕</button>
+          <button onclick="clearParley()" type="button" style="padding:5px 8px; font-size:0.75rem; border-color:var(--danger); color:var(--danger);">✕</button>
         </div>
       </div>
       <div class="parley-list" id="parley-list"></div>
@@ -117,6 +155,8 @@
   <script>
     let allMatches = [], favorites = JSON.parse(localStorage.getItem('bot_favs') || '[]'), onlyFavs = false, onlySafe = false;
     let userOddsMap = {}, selectedMarketIdxMap = {}, parleySlip = [];
+    let standingsByLeague = {};
+    const STANDINGS_CACHE_KEY = 'bot_standings_v1';
 
     function toVenezuelaTime(fecha, hora) {
       let dt = null;
@@ -137,7 +177,6 @@
       return `${dec} (${am})`;
     }
 
-    // Cálculo Poisson de goles en 1.ª mitad (~45% del xG total)
     function calc1HStats(xgL, xgV) {
       const xgL1H = xgL * 0.45;
       const xgV1H = xgV * 0.45;
@@ -224,6 +263,117 @@
     });
     ['qc-prob', 'qc-odds', 'qc-stake'].forEach(id => document.getElementById(id).addEventListener('input', updateQuickCalc));
 
+    document.getElementById('toggle-standings').addEventListener('click', e => {
+      const wrap = document.getElementById('standings-wrap');
+      const hidden = wrap.style.display === 'none';
+      wrap.style.display = hidden ? '' : 'none';
+      e.target.textContent = hidden ? 'Ocultar' : 'Mostrar';
+    });
+    document.getElementById('standings-league').addEventListener('change', renderStandings);
+
+    function buildStandingsFromMatches(matches) {
+      const map = {};
+
+      for (const m of matches) {
+        const liga = m.liga || 'General';
+        if (!map[liga]) map[liga] = new Map();
+        const s = m.stats || m;
+
+        const lados = [
+          {
+            equipo: m.local,
+            record: s.record_local || s.racha_local || m.record_local,
+            gf: Number(s.gf_local ?? s.casa_gf ?? s.xg_local ?? 0),
+            gc: Number(s.ga_local ?? s.casa_ga ?? s.xg_visitante ?? 0)
+          },
+          {
+            equipo: m.visitante,
+            record: s.record_visitante || s.racha_visitante || m.record_visitante,
+            gf: Number(s.gf_visitante ?? s.vis_gf ?? s.xg_visitante ?? 0),
+            gc: Number(s.ga_visitante ?? s.vis_ga ?? s.xg_local ?? 0)
+          }
+        ];
+
+        for (const item of lados) {
+          if (!item.equipo) continue;
+          const partes = String(item.record || '').match(/(\d+)\s*-\s*(\d+)\s*-\s*(\d+)/);
+          const g = partes ? Number(partes[1]) : 0;
+          const e = partes ? Number(partes[2]) : 0;
+          const p = partes ? Number(partes[3]) : 0;
+          const pj = g + e + p;
+          const pts = g * 3 + e;
+
+          const prev = map[liga].get(item.equipo);
+          if (!prev || pj >= prev.pj) {
+            map[liga].set(item.equipo, {
+              equipo: item.equipo,
+              pj,
+              g,
+              e,
+              p,
+              gf: Number(item.gf || 0),
+              gc: Number(item.gc || 0),
+              pts
+            });
+          }
+        }
+      }
+
+      const out = {};
+      for (const [liga, equiposMap] of Object.entries(map)) {
+        out[liga] = [...equiposMap.values()];
+      }
+      return out;
+    }
+
+    function renderStandings() {
+      const sel = document.getElementById('standings-league');
+      const tbody = document.getElementById('standings-body');
+      const leagues = Object.keys(standingsByLeague);
+
+      if (!leagues.length) {
+        sel.innerHTML = '<option value="">Sin ligas</option>';
+        tbody.innerHTML = '<tr><td colspan="10" style="color:var(--muted);">Sin datos de clasificación en picks.json</td></tr>';
+        return;
+      }
+
+      const current = sel.value && standingsByLeague[sel.value] ? sel.value : leagues[0];
+      sel.innerHTML = leagues.map(l => `<option value="${l}" ${l === current ? 'selected' : ''}>${l}</option>`).join('');
+
+      const rows = [...(standingsByLeague[current] || [])].sort((a, b) => {
+        if ((b.pts ?? 0) !== (a.pts ?? 0)) return (b.pts ?? 0) - (a.pts ?? 0);
+        const difA = (a.gf ?? 0) - (a.gc ?? 0);
+        const difB = (b.gf ?? 0) - (b.gc ?? 0);
+        if (difB !== difA) return difB - difA;
+        return (b.gf ?? 0) - (a.gf ?? 0);
+      });
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="10" style="color:var(--muted);">Sin equipos en esta liga</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const gf = r.gf ?? 0;
+        const gc = r.gc ?? 0;
+        const dif = gf - gc;
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><b>${r.equipo || '-'}</b></td>
+            <td>${r.pj ?? 0}</td>
+            <td>${r.g ?? 0}</td>
+            <td>${r.e ?? 0}</td>
+            <td>${r.p ?? 0}</td>
+            <td>${gf}</td>
+            <td>${gc}</td>
+            <td>${dif > 0 ? `+${dif}` : dif}</td>
+            <td class="standings-pts">${r.pts ?? 0}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function onCardMarketChange(id, selectEl) {
       selectedMarketIdxMap[id] = parseInt(selectEl.value, 10) || 0;
       recalcCardEV(id);
@@ -307,7 +457,7 @@
       document.getElementById('parley-list').innerHTML = parleySlip.map(item => `
         <div class="parley-item">
           <span><b>${item.matchName}</b>: ${item.pickText} (@${item.odds.toFixed(2)})</span>
-          <button onclick="toggleParleyItem('${item.id}')" style="padding:2px 6px; font-size:0.72rem; color:var(--danger); border:none;">Quitar</button>
+          <button onclick="toggleParleyItem('${item.id}')" type="button" style="padding:2px 6px; font-size:0.72rem; color:var(--danger); border:none;">Quitar</button>
         </div>
       `).join('');
     }
@@ -330,9 +480,17 @@
         const actTxt = data.actualizado ? toVenezuelaTime(data.actualizado, '') : 'Reciente';
         document.getElementById('last-update').textContent = `Actualizado: ${actTxt} • ${total} partidos`;
         allMatches = data.partidos || [];
+
+        const fromPicks = buildStandingsFromMatches(allMatches);
+        standingsByLeague = Object.keys(fromPicks).length
+          ? fromPicks
+          : JSON.parse(localStorage.getItem(STANDINGS_CACHE_KEY) || '{}');
+        localStorage.setItem(STANDINGS_CACHE_KEY, JSON.stringify(standingsByLeague));
+        renderStandings();
+
         const select = document.getElementById('league-filter');
         select.innerHTML = '<option value="ALL">Todas las ligas</option>';
-        [...new Set(allMatches.map(m => m.liga))].forEach(l => {
+        [...new Set(allMatches.map(m => m.liga).filter(Boolean))].forEach(l => {
           const opt = document.createElement('option');
           opt.value = l;
           opt.textContent = l;
@@ -354,6 +512,12 @@
       const container = document.getElementById('matches-container');
       const query = document.getElementById('search').value.toLowerCase();
       const league = document.getElementById('league-filter').value;
+
+      if (league !== 'ALL' && standingsByLeague[league]) {
+        document.getElementById('standings-league').value = league;
+        renderStandings();
+      }
+
       const filtered = allMatches.filter(m => {
         const s = m.stats || m;
         const xgL = Number(s.xg_local || 0);
@@ -369,110 +533,83 @@
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty">No se encontraron partidos con esos filtros.</div>`;
+        container.innerHTML = `<div class="empty">No hay partidos con ese filtro.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(m => {
-        const isFav = favorites.includes(m.id);
         const s = m.stats || m;
-        const isBasket = s.tipo === 'basketball' || (m.liga || '').includes('NBA');
-        const isHockey = s.tipo === 'hockey' || (m.liga || '').includes('NHL');
-        const lbl = isBasket ? 'Proy' : 'xG';
-
+        const markets = getMatchMarkets(m);
+        const selIdx = selectedMarketIdxMap[m.id] || 0;
+        const chosen = markets[selIdx] || markets[0];
+        const savedOdds = userOddsMap[m.id] ?? '';
+        const isFav = favorites.includes(m.id);
+        const inParley = parleySlip.some(p => String(p.id) === String(m.id));
         const xgL = Number(s.xg_local || 0);
         const xgV = Number(s.xg_visitante || 0);
-        const totalProy = (xgL + xgV).toFixed(isBasket ? 1 : 2);
-        const diffProy = Math.abs(xgL - xgV).toFixed(isBasket ? 1 : 2);
-
         const p1 = Number(s.prob_1 || 0);
         const px = Number(s.prob_x || 0);
         const p2 = Number(s.prob_2 || 0);
-        const do1x = Math.min(99, +(p1 + px).toFixed(1));
-        const do12 = Math.min(99, +(p1 + p2).toFixed(1));
-        const dox2 = Math.min(99, +(px + p2).toFixed(1));
 
-        const probs = (isBasket || isHockey) ? `
-          <div class="probs two-cols">
-            <div class="prob-box">Local (1)<span>${p1}%</span><small>Justa: ${calcCuota(p1)}</small></div>
-            <div class="prob-box">Visita (2)<span>${p2}%</span><small>Justa: ${calcCuota(p2)}</small></div>
-          </div>` : `
-          <div class="probs">
-            <div class="prob-box">Local (1)<span>${p1}%</span><small>Justa: ${calcCuota(p1)}</small></div>
-            <div class="prob-box">Empate (X)<span>${px}%</span><small>Justa: ${calcCuota(px)}</small></div>
-            <div class="prob-box">Visita (2)<span>${p2}%</span><small>Justa: ${calcCuota(p2)}</small></div>
-          </div>`;
-
-        const bttsSi = Math.round((1 - Math.exp(-xgL)) * (1 - Math.exp(-xgV)) * 1000) / 10;
-        const bttsNo = Math.round((100 - bttsSi) * 10) / 10;
-        const h1 = calc1HStats(xgL, xgV);
-
-        const markets = (isBasket || isHockey) ? `
-          <div class="markets-grid">
-            <div>Proyección Total: <b>${totalProy}</b></div>
-            <div>Diferencia: <b>${diffProy}</b></div>
-          </div>` : `
-          <div class="markets-grid">
-            <div>Total xG: <b>${totalProy}</b></div>
-            <div>1X: <b>${do1x}%</b> <span class="odds">${calcCuota(do1x)}</span></div>
-            <div>12: <b>${do12}%</b> <span class="odds">${calcCuota(do12)}</span></div>
-            <div>X2: <b>${dox2}%</b> <span class="odds">${calcCuota(dox2)}</span></div>
-            <div class="full-row">
-              ⚽ Ambos Marcan: <b>Sí ${bttsSi}%</b> <span class="odds">${calcCuota(bttsSi)}</span> • <b>No ${bttsNo}%</b> <span class="odds">${calcCuota(bttsNo)}</span>
+        return `
+          <article class="card">
+            <div class="card-header">
+              <span>${m.liga || 'Liga'} • ${toVenezuelaTime(m.fecha, m.hora)}</span>
+              <button class="fav-btn ${isFav ? 'saved' : ''}" type="button" onclick="toggleFav('${m.id}')">★</button>
             </div>
-            <div class="full-row">
-              ⏱️ <b>1.ª Mitad Marca:</b><br/>
-              • ${m.local}: <b>Sí ${h1.lMarca1H}%</b> <span class="odds">${calcCuota(h1.lMarca1H)}</span> | <b>No ${h1.lNoMarca1H}%</b> <span class="odds">${calcCuota(h1.lNoMarca1H)}</span><br/>
-              • ${m.visitante}: <b>Sí ${h1.vMarca1H}%</b> <span class="odds">${calcCuota(h1.vMarca1H)}</span> | <b>No ${h1.vNoMarca1H}%</b> <span class="odds">${calcCuota(h1.vNoMarca1H)}</span>
+            <div class="teams-grid">
+              <div class="team-col">
+                <div class="team-name">${m.local}</div>
+                <div class="team-sub">xG: ${xgL.toFixed(2)}</div>
+              </div>
+              <div class="score-box">
+                <div class="score-label">Conf.</div>
+                <div class="score-val">${s.confianza ?? '-'}%</div>
+              </div>
+              <div class="team-col">
+                <div class="team-name">${m.visitante}</div>
+                <div class="team-sub">xG: ${xgV.toFixed(2)}</div>
+              </div>
             </div>
-          </div>`;
-
-        const isFinal = Boolean(s.marcador_real);
-        const boxLabel = isFinal ? 'Final' : 'Top Ex.';
-        const boxVal = isFinal ? s.marcador_real : (s.marcador_exacto || '-');
-        const minOdds = calcCuota(Number(s.confianza || 0));
-
-        const cardMarkets = getMatchMarkets(m);
-        const selIdx = selectedMarketIdxMap[m.id] || 0;
-        const chosenMkt = cardMarkets[selIdx] || cardMarkets[0];
-        const savedOdd = userOddsMap[m.id] || '';
-
-        let badgeClass = 'ev-badge';
-        let badgeText = `Mín: ${chosenMkt.prob > 0 ? (100 / chosenMkt.prob).toFixed(2) : '-'}`;
-        if (savedOdd && savedOdd > 1 && chosenMkt.prob > 0) {
-          const evVal = ((savedOdd * (chosenMkt.prob / 100)) - 1) * 100;
-          badgeClass = evVal > 0 ? 'ev-badge pos' : 'ev-badge neg';
-          badgeText = evVal > 0 ? `✅ +${evVal.toFixed(1)}% EV` : `❌ ${evVal.toFixed(1)}% EV`;
-        }
-        const inParley = parleySlip.some(p => String(p.id) === String(m.id));
-
-        return `<div class="card">
-          <div class="card-header"><span>${m.liga} • ${toVenezuelaTime(m.fecha, m.hora)}</span><button class="fav-btn ${isFav ? 'saved' : ''}" onclick="toggleFav('${m.id}')">${isFav ? '★' : '☆'}</button></div>
-          <div class="teams-grid">
-            <div class="team-col"><div class="team-name">${m.local}</div><div class="team-sub">${lbl}: ${s.xg_local ?? '-'} • (${s.rec_local || '-'})</div></div>
-            <div class="score-box"><div class="score-label">${boxLabel}</div><div class="score-val">${boxVal}</div></div>
-            <div class="team-col"><div class="team-name">${m.visitante}</div><div class="team-sub">${lbl}: ${s.xg_visitante ?? '-'} • (${s.rec_visitante || '-'})</div></div>
-          </div>
-          ${probs}
-          ${markets}
-          <div class="pick-banner"><span>🏆 ${s.pick_recomendado || '-'}</span><span>${s.confianza ?? '-'}% • mín ${minOdds}</span></div>
-          <div class="ev-bar">
-            <select class="market-select" onchange="onCardMarketChange('${m.id}', this)">
-              ${cardMarkets.map((mk, idx) => `<option value="${idx}" ${idx === selIdx ? 'selected' : ''}>${mk.label}</option>`).join('')}
-            </select>
-            <input type="number" step="0.01" placeholder="Cuota casa" value="${savedOdd}" oninput="onCardOddsInput('${m.id}', this)" />
-            <span class="${badgeClass}" id="ev-badge-${m.id}">${badgeText}</span>
-            <button class="add-parley-btn ${inParley ? 'added' : ''}" onclick="toggleParleyItem('${m.id}')">${inParley ? '✓ En Cupón' : '+ Parley'}</button>
-          </div>
-        </div>`;
+            <div class="probs">
+              <div class="prob-box">1 Local<span>${p1}%</span><small>${calcCuota(p1)}</small></div>
+              <div class="prob-box">X Empate<span>${px}%</span><small>${calcCuota(px)}</small></div>
+              <div class="prob-box">2 Visita<span>${p2}%</span><small>${calcCuota(p2)}</small></div>
+            </div>
+            <div class="pick-banner">
+              <span>Pick: ${s.pick_recomendado || '-'}</span>
+              <span>Cuota justa: ${calcCuota(s.confianza)}</span>
+            </div>
+            <div class="ev-bar">
+              <select class="market-select" onchange="onCardMarketChange('${m.id}', this)">
+                ${markets.map((mk, i) => `<option value="${i}" ${i === selIdx ? 'selected' : ''}>${mk.label}</option>`).join('')}
+              </select>
+              <input type="number" step="0.01" placeholder="Cuota" value="${savedOdds}" oninput="onCardOddsInput('${m.id}', this)" />
+              <span class="ev-badge" id="ev-badge-${m.id}">Mín: ${chosen.prob > 0 ? (100 / chosen.prob).toFixed(2) : '-'}</span>
+              <button class="add-parley-btn ${inParley ? 'added' : ''}" type="button" onclick="toggleParleyItem('${m.id}')">${inParley ? '✓ Cupón' : '+ Cupón'}</button>
+            </div>
+          </article>
+        `;
       }).join('');
+
+      filtered.forEach(m => recalcCardEV(m.id));
     }
 
-    document.getElementById('search').addEventListener('input', renderMatches);
-    document.getElementById('league-filter').addEventListener('change', renderMatches);
-    document.getElementById('fav-filter').addEventListener('click', e => { onlyFavs = !onlyFavs; e.target.classList.toggle('active', onlyFavs); renderMatches(); });
-    document.getElementById('safe-filter').addEventListener('click', e => { onlySafe = !onlySafe; e.target.classList.toggle('active', onlySafe); renderMatches(); });
-    
+    ['search', 'league-filter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderMatches);
+      document.getElementById(id).addEventListener('change', renderMatches);
+    });
+    document.getElementById('fav-filter').addEventListener('click', e => {
+      onlyFavs = !onlyFavs;
+      e.target.classList.toggle('active', onlyFavs);
+      renderMatches();
+    });
+    document.getElementById('safe-filter').addEventListener('click', e => {
+      onlySafe = !onlySafe;
+      e.target.classList.toggle('active', onlySafe);
+      renderMatches();
+    });
+
     loadPicks();
   </script>
 </body>
