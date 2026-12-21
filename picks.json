@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-21T12:47:58.783218+00:00",
+  "actualizado": "2026-12-21T16:39:47.184716+00:00",
   "total": 37,
   "clasificacion": {
     "LaLiga (España)": [
@@ -8461,10 +8461,10 @@
       "rec_visitante": "18-15-0 • Ú5:G-G-G-P-P",
       "bajas_local": [
         "Chris Tanev (Injured Reserve)",
-        "Miles Wood (Injured Reserve)",
         "Marshall Rifai (Injured Reserve)",
-        "Max Domi (Injured Reserve)",
-        "Cade Webber (Injured Reserve)"
+        "Cade Webber (Injured Reserve)",
+        "Elvis Merzlikins (Injured Reserve)",
+        "William Villeneuve (Injured Reserve)"
       ],
       "bajas_visitante": [
         "Boone Jenner (Injured Reserve)",
@@ -8709,14 +8709,14 @@
       "rec_local": "14-13 • Ú5:G-G-P-G-P",
       "rec_visitante": "4-23 • Ú5:G-P-P-G-P",
       "bajas_local": [
+        "Paolo Banchero (Out)",
+        "Franz Wagner (Out)",
         "Goga Bitadze (Out)",
         "Noah Penda (Out)",
-        "Jonathan Isaac (Out)",
-        "Paolo Banchero (Out)",
-        "Franz Wagner (Out)"
+        "Jonathan Isaac (Out)"
       ],
       "bajas_visitante": [
-        "Keegan Murray (Out)",
+        "Keegan Murray (Day-To-Day)",
         "Ben Simmons (Out)"
       ],
       "xg_local": 114.2,
@@ -8742,17 +8742,13 @@
       "tipo": "hockey",
       "rec_local": "21-10-5 • Ú5:G-G-P-P-G",
       "rec_visitante": "19-14-4 • Ú5:P-P-P-G-G",
-      "bajas_local": [
-        "Jonah Gadjovich (Injured Reserve)"
-      ],
+      "bajas_local": [],
       "bajas_visitante": [
         "Pavel Buchnevich (Day-To-Day)",
-        "Tyler Tucker (Injured Reserve)",
-        "Dillon Dube (Injured Reserve)",
-        "Torey Krug (Injured Reserve)"
+        "Dillon Dube (Injured Reserve)"
       ],
-      "xg_local": 4.65,
-      "xg_visitante": 2.35,
+      "xg_local": 4.75,
+      "xg_visitante": 2.44,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -8760,20 +8756,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "4 - 2",
-      "prob_1": 80.6,
+      "prob_1": 80.4,
       "prob_x": 0.0,
-      "prob_2": 19.4,
-      "over_seg": 85.3,
-      "over_lin": 69.8,
-      "under_lin": 30.2,
-      "btts_si": 89.5,
-      "btts_no": 10.5,
-      "am1": 96.9,
-      "am2": 91.7,
+      "prob_2": 19.6,
+      "over_seg": 86.8,
+      "over_lin": 72.2,
+      "under_lin": 27.8,
+      "btts_si": 90.4,
+      "btts_no": 9.6,
+      "am1": 97.3,
+      "am2": 92.6,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 69.8
+      "confianza": 72.2
     },
     {
       "id": "401892980",
@@ -8786,11 +8782,10 @@
       "rec_visitante": "16-17-1 • Ú5:P-P-P-G-G",
       "bajas_local": [
         "Owen Tippett (Out)",
-        "Dan Vladar (Injured Reserve)",
-        "Nikita Grebenkin (Injured Reserve)"
+        "Dan Vladar (Injured Reserve)"
       ],
       "bajas_visitante": [],
-      "xg_local": 3.25,
+      "xg_local": 3.33,
       "xg_visitante": 1.91,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -8799,20 +8794,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "3 - 1",
-      "prob_1": 71.9,
+      "prob_1": 72.9,
       "prob_x": 0.0,
-      "prob_2": 28.1,
-      "over_seg": 64.2,
-      "over_lin": 41.2,
-      "under_lin": 58.8,
-      "btts_si": 81.9,
-      "btts_no": 18.1,
-      "am1": 88.8,
-      "am2": 75.7,
+      "prob_2": 27.1,
+      "over_seg": 65.4,
+      "over_lin": 42.6,
+      "under_lin": 57.4,
+      "btts_si": 82.1,
+      "btts_no": 17.9,
+      "am1": 89.4,
+      "am2": 76.7,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Gana Philadelphia Flyers (ML)",
-      "confianza": 71.9
+      "confianza": 72.9
     },
     {
       "id": "401910162",
@@ -8856,7 +8851,7 @@
       "rec_local": "19-9 • Ú5:G-G-P-G-G",
       "rec_visitante": "12-16 • Ú5:G-P-G-G-P",
       "bajas_local": [
-        "Andrew Wiggins (Out)"
+        "Andrew Wiggins (Day-To-Day)"
       ],
       "bajas_visitante": [
         "Noa Essengue (Day-To-Day)",
@@ -8895,7 +8890,7 @@
         "Joan Beringer (Out)"
       ],
       "bajas_visitante": [
-        "Dillon Brooks (Out)",
+        "Dillon Brooks (Day-To-Day)",
         "Koa Peat (Out)",
         "Collin Gillespie (Out)",
         "Mark Williams (Out)"
@@ -8924,10 +8919,9 @@
       "rec_local": "8-22 • Ú5:G-P-P-P-P",
       "rec_visitante": "19-11 • Ú5:G-G-G-P-P",
       "bajas_local": [
-        "Trendon Watford (Out)",
+        "Trendon Watford (Day-To-Day)",
         "Bennedict Mathurin (Out)",
-        "Karlo Matkovic (Out)",
-        "AJ Johnson (Day-To-Day)"
+        "Karlo Matkovic (Out)"
       ],
       "bajas_visitante": [
         "Cameron Boozer (Out)",
@@ -8936,19 +8930,19 @@
         "Lawson Lovering (Day-To-Day)",
         "Ty Jerome (Out)"
       ],
-      "xg_local": 94.3,
+      "xg_local": 95.5,
       "xg_visitante": 121.3,
-      "marcador_exacto": "94 - 121",
+      "marcador_exacto": "96 - 121",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 215.6,
-      "lin_over": 209.5,
-      "prob_over": 67.4,
-      "lin_under": 222.5,
-      "prob_under": 69.5,
-      "pick_recomendado": "Menos de 222.5 Puntos",
-      "confianza": 69.5
+      "total_pts": 216.8,
+      "lin_over": 210.5,
+      "prob_over": 68.0,
+      "lin_under": 223.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 223.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401910166",
@@ -8965,8 +8959,8 @@
         "Keldon Johnson (Out)"
       ],
       "bajas_visitante": [
-        "Tyler Herro (Out)",
-        "Caris LeVert (Out)",
+        "Caris LeVert (Day-To-Day)",
+        "Tyler Herro (Day-To-Day)",
         "Nate Ament (Out)",
         "Jaime Jaquez Jr. (Out)",
         "Myles Turner (Out)"
@@ -9044,7 +9038,7 @@
         "Adou Thiero (Day-To-Day)"
       ],
       "bajas_visitante": [
-        "Braden Smith (Out)",
+        "Braden Smith (Day-To-Day)",
         "Tyrese Haliburton (Out)",
         "Quenton Jackson (Out)",
         "Ben Sheppard (Out)"
@@ -9073,10 +9067,11 @@
       "rec_local": "19-8-9 • Ú5:G-P-P-P-P",
       "rec_visitante": "27-5-3 • Ú5:G-G-G-P-G",
       "bajas_local": [
+        "Victor Olofsson (Day-To-Day)",
         "Brett Howden (Injured Reserve)"
       ],
       "bajas_visitante": [],
-      "xg_local": 2.22,
+      "xg_local": 2.17,
       "xg_visitante": 4.4,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -9085,20 +9080,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "2 - 4",
-      "prob_1": 20.1,
+      "prob_1": 19.4,
       "prob_x": 0.0,
-      "prob_2": 79.9,
-      "over_seg": 82.1,
-      "over_lin": 64.8,
-      "under_lin": 35.2,
-      "btts_si": 88.0,
-      "btts_no": 12.0,
-      "am1": 96.0,
-      "am2": 89.5,
+      "prob_2": 80.6,
+      "over_seg": 81.5,
+      "over_lin": 64.0,
+      "under_lin": 36.0,
+      "btts_si": 87.4,
+      "btts_no": 12.6,
+      "am1": 95.8,
+      "am2": 89.2,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 64.8
+      "confianza": 64.0
     },
     {
       "id": "401910168",
@@ -9213,13 +9208,13 @@
       "rec_local": "10-19 • Ú5:P-P-P-G-P",
       "rec_visitante": "12-16 • Ú5:P-P-P-G-G",
       "bajas_local": [
-        "Tre Johnson (Out)",
+        "Tre Johnson (Day-To-Day)",
         "Tristan Vukcevic (Out)",
         "Justin Champagnie (Out)",
         "Jamir Watkins (Out)"
       ],
       "bajas_visitante": [
-        "Jakob Poeltl (Out)",
+        "Jakob Poeltl (Day-To-Day)",
         "Scottie Barnes (Out)",
         "Kawhi Leonard (Out)",
         "Trayce Jackson-Davis (Out)"
@@ -9256,12 +9251,10 @@
       ],
       "bajas_visitante": [
         "Pavel Buchnevich (Day-To-Day)",
-        "Tyler Tucker (Injured Reserve)",
-        "Dillon Dube (Injured Reserve)",
-        "Torey Krug (Injured Reserve)"
+        "Dillon Dube (Injured Reserve)"
       ],
       "xg_local": 3.28,
-      "xg_visitante": 2.24,
+      "xg_visitante": 2.33,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -9269,20 +9262,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "3 - 2",
-      "prob_1": 66.8,
+      "prob_1": 65.3,
       "prob_x": 0.0,
-      "prob_2": 33.2,
-      "over_seg": 70.0,
-      "over_lin": 47.4,
-      "under_lin": 52.6,
-      "btts_si": 86.0,
-      "btts_no": 14.0,
-      "am1": 91.3,
-      "am2": 80.1,
+      "prob_2": 34.7,
+      "over_seg": 71.3,
+      "over_lin": 49.0,
+      "under_lin": 51.0,
+      "btts_si": 86.9,
+      "btts_no": 13.1,
+      "am1": 91.8,
+      "am2": 81.0,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 4.5 Goles (incl. prórr.)",
-      "confianza": 70.0
+      "confianza": 71.3
     },
     {
       "id": "401892984",
@@ -9341,16 +9334,14 @@
       "rec_visitante": "27-10-0 • Ú5:G-P-G-G-P",
       "bajas_local": [
         "Eeli Tolvanen (Injured Reserve)",
-        "Oliver Bjorkstrand (Injured Reserve)",
         "Alberts Smits (Injured Reserve)",
-        "Joe Veleno (Injured Reserve)",
-        "Igor Shesterkin (Injured Reserve)"
+        "Aidan Thompson (Injured Reserve)"
       ],
       "bajas_visitante": [
         "Brett Pesce (Injured Reserve)",
         "Johnathan Kovacevic (Injured Reserve)"
       ],
-      "xg_local": 3.3,
+      "xg_local": 3.35,
       "xg_visitante": 4.03,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -9359,20 +9350,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "3 - 4",
-      "prob_1": 39.5,
+      "prob_1": 40.2,
       "prob_x": 0.0,
-      "prob_2": 60.5,
-      "over_seg": 88.4,
-      "over_lin": 73.9,
-      "under_lin": 26.1,
-      "btts_si": 94.6,
-      "btts_no": 5.4,
+      "prob_2": 59.8,
+      "over_seg": 88.7,
+      "over_lin": 74.5,
+      "under_lin": 25.5,
+      "btts_si": 94.7,
+      "btts_no": 5.3,
       "am1": 97.7,
-      "am2": 93.4,
+      "am2": 93.6,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 73.9
+      "confianza": 74.5
     },
     {
       "id": "401892986",
@@ -9384,7 +9375,7 @@
       "rec_local": "15-18-3 • Ú5:P-G-G-P-G",
       "rec_visitante": "18-13-5 • Ú5:G-G-G-G-G",
       "bajas_local": [
-        "Evgeni Malkin (Out)",
+        "Evgeni Malkin (Day-To-Day)",
         "Rickard Rakell (Injured Reserve)",
         "Blake Lizotte (Injured Reserve)",
         "Owen Pickering (Out)",
@@ -9476,10 +9467,10 @@
       ],
       "bajas_visitante": [
         "Chris Tanev (Injured Reserve)",
-        "Miles Wood (Injured Reserve)",
         "Marshall Rifai (Injured Reserve)",
-        "Max Domi (Injured Reserve)",
-        "Cade Webber (Injured Reserve)"
+        "Cade Webber (Injured Reserve)",
+        "Elvis Merzlikins (Injured Reserve)",
+        "William Villeneuve (Injured Reserve)"
       ],
       "xg_local": 3.13,
       "xg_visitante": 2.46,
@@ -9515,14 +9506,14 @@
       "rec_local": "15-13 • Ú5:G-G-G-P-G",
       "rec_visitante": "16-12 • Ú5:P-P-P-G-P",
       "bajas_local": [
-        "Jaylin Williams (Out)",
-        "Alex Caruso (Out)",
+        "Jaylin Williams (Day-To-Day)",
+        "Alex Caruso (Day-To-Day)",
         "Ajay Mitchell (Out)",
         "Jalen Williams (Out)",
         "Thomas Sorber (Out)"
       ],
       "bajas_visitante": [
-        "Jalen Duren (Out)",
+        "Jalen Duren (Day-To-Day)",
         "Cade Cunningham (Out)",
         "Taurean Prince (Out)"
       ],
@@ -9554,8 +9545,7 @@
         "Elias Salomonsson (Day-To-Day)",
         "Kyle Connor (Day-To-Day)",
         "Nico Daws (Out)",
-        "Dylan DeMelo (Injured Reserve)",
-        "Nick Bjugstad (Injured Reserve)"
+        "Dylan DeMelo (Injured Reserve)"
       ],
       "xg_local": 3.92,
       "xg_visitante": 2.37,
@@ -9681,10 +9671,11 @@
         "Tim Washe (Injured Reserve)"
       ],
       "bajas_visitante": [
+        "Victor Olofsson (Day-To-Day)",
         "Brett Howden (Injured Reserve)"
       ],
       "xg_local": 4.09,
-      "xg_visitante": 3.23,
+      "xg_visitante": 3.16,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -9692,20 +9683,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "4 - 3",
-      "prob_1": 62.2,
+      "prob_1": 63.4,
       "prob_x": 0.0,
-      "prob_2": 37.8,
-      "over_seg": 88.3,
-      "over_lin": 73.8,
-      "under_lin": 26.2,
-      "btts_si": 94.4,
-      "btts_no": 5.6,
-      "am1": 97.6,
-      "am2": 93.3,
+      "prob_2": 36.6,
+      "over_seg": 87.8,
+      "over_lin": 73.0,
+      "under_lin": 27.0,
+      "btts_si": 94.1,
+      "btts_no": 5.9,
+      "am1": 97.5,
+      "am2": 93.0,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 73.8
+      "confianza": 73.0
     },
     {
       "id": "401892992",
@@ -9759,18 +9750,18 @@
       "rec_local": "15-13 • Ú5:G-P-P-P-G",
       "rec_visitante": "16-11 • Ú5:G-G-G-P-G",
       "bajas_local": [
+        "Draymond Green (Day-To-Day)",
         "De'Anthony Melton (Out)",
-        "Draymond Green (Out)",
         "Moses Moody (Out)",
         "Jimmy Butler III (Out)",
         "Kristaps Porzingis (Out)"
       ],
       "bajas_visitante": [
+        "Dereck Lively II (Out)",
         "Kyrie Irving (Day-To-Day)",
         "Sergio de Larrea (Out)",
         "Tarik Biberovic (Out)",
-        "Jett Howard (Out)",
-        "P.J. Washington (Out)"
+        "Jett Howard (Out)"
       ],
       "xg_local": 99.2,
       "xg_visitante": 113.2,
