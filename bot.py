@@ -10,7 +10,7 @@ COMPETICIONES = [
     ("soccer", "ita.1", "Serie A (Italia)"),
     ("soccer", "ger.1", "Bundesliga (Alemania)"),
     ("soccer", "fra.1", "Ligue 1 (Francia)"),
-    # Segundas y Otras Ligas Europa (con tiros y córners)
+    # Segundas y Otras Ligas Europa
     ("soccer", "eng.2", "Championship (Inglaterra 2ª)"),
     ("soccer", "esp.2", "LaLiga 2 (España)"),
     ("soccer", "ita.2", "Serie B (Italia)"),
@@ -21,7 +21,7 @@ COMPETICIONES = [
     ("soccer", "tur.1", "Süper Lig (Turquía)"),
     ("soccer", "bel.1", "Pro League (Bélgica)"),
     ("soccer", "sco.1", "Premiership (Escocia)"),
-    # Copas Nacionales e Internacionales (activas entre semana)
+    # Copas Nacionales e Internacionales
     ("soccer", "esp.copa_del_rey", "Copa del Rey (España)"),
     ("soccer", "eng.league_cup", "Carabao Cup (Inglaterra)"),
     ("soccer", "eng.fa", "FA Cup (Inglaterra)"),
@@ -31,8 +31,7 @@ COMPETICIONES = [
     ("soccer", "uefa.champions", "UEFA Champions League"),
     ("soccer", "uefa.europa", "UEFA Europa League"),
     ("soccer", "uefa.europa.conf", "UEFA Conference League"),
-        ("soccer", "uefa.wchampions", "Champions League Femenina"),
-    
+    ("soccer", "uefa.wchampions", "Champions League Femenina"),
     # América y Resto del Mundo
     ("soccer", "bra.1", "Brasileirão (Brasil)"),
     ("soccer", "arg.1", "Liga Profesional (Argentina)"),
@@ -47,8 +46,6 @@ COMPETICIONES = [
     ("hockey", "nhl", "NHL (Hockey)")
 ]
 
-
-
 HOST = "https://site.api.espn.com"
 HDR = {"User-Agent": "Mozilla/5.0"}
 
@@ -62,19 +59,25 @@ def leer_json(url, t=10):
 
 def obtener_tabla(dep, slug):
     tabla = {}
+    lista_tabla = []
     url = f"{HOST}/apis/v2/sports/{dep}/{slug}/standings"
 
     def recorrer(nodo):
         for ent in (nodo.get("standings") or {}).get("entries", []):
-            tid = str(ent.get("team", {}).get("id", ""))
+            tm = ent.get("team", {})
+            tid = str(tm.get("id", ""))
+            nombre = tm.get("displayName", "")
             sm = {}
             for s in ent.get("stats", []):
                 val = s.get("value")
                 if isinstance(val, (int, float)):
                     sm[s.get("name", "")] = float(val)
-            pj = sm.get("gamesPlayed") or (sm.get("wins", 0) + sm.get("losses", 0) + sm.get("ties", 0))
+            pj = int(sm.get("gamesPlayed") or (sm.get("wins", 0) + sm.get("losses", 0) + sm.get("ties", 0)))
             if not tid or pj <= 0:
                 continue
+            g = int(sm.get("wins", 0))
+            e = int(sm.get("ties", 0))
+            p = int(sm.get("losses", 0))
             gf = sm.get("pointsFor", sm.get("goalsFor"))
             ga = sm.get("pointsAgainst", sm.get("goalsAgainst"))
             if gf is None and "avgPointsFor" in sm:
@@ -82,22 +85,44 @@ def obtener_tabla(dep, slug):
             if ga is None and "avgPointsAgainst" in sm:
                 ga = sm["avgPointsAgainst"] * pj
             if gf is not None and ga is not None:
+                gf_i = int(round(gf))
+                ga_i = int(round(ga))
+                dif_i = int(round(sm.get("pointDifferential", gf_i - ga_i)))
+                pts_i = int(round(sm.get("points", g * 2 + p if dep == "basketball" else g * 3 + e)))
+                pos_i = int(round(sm.get("rank", 0)))
+
                 tabla[tid] = {"pj": pj, "gf": gf, "ga": ga}
+                lista_tabla.append({
+                    "pos": pos_i,
+                    "equipo": nombre,
+                    "isBasket": dep == "basketball",
+                    "pj": pj,
+                    "g": g,
+                    "e": e,
+                    "p": p,
+                    "gf": gf_i,
+                    "gc": ga_i,
+                    "dif": dif_i,
+                    "pts": pts_i
+                })
         for hijo in nodo.get("children", []):
             recorrer(hijo)
 
     try:
         recorrer(leer_json(url))
+        lista_tabla.sort(key=lambda x: (-x["pts"], -x["dif"], -x["gf"]) if x["pos"] <= 0 else x["pos"])
+        for idx, item in enumerate(lista_tabla, 1):
+            if item["pos"] <= 0:
+                item["pos"] = idx
     except Exception:
         pass
-    return tabla
+    return tabla, lista_tabla
 
 def obtener_remates_partido(dep, slug, eid, tid):
     if dep != "soccer" or not eid or not tid:
         return None
     url = f"{HOST}/apis/site/v2/sports/soccer/all/summary?event={eid}"
     try:
-        
         data = leer_json(url, 6)
         teams = data.get("boxscore", {}).get("teams", [])
         sot_yo, sot_rv = None, None
@@ -144,8 +169,6 @@ def obtener_ultimos5(dep, slug, tid, cache_u5):
     slug_hist = "all" if dep == "soccer" else slug
     url = f"{HOST}/apis/site/v2/sports/{dep}/{slug_hist}/teams/{tid}/schedule"
     try:
-        
-    
         data = leer_json(url, 8)
         evs = data.get("events", [])
         terminados = []
@@ -265,6 +288,7 @@ def obtener_bajas(dep, slug, eid, lid, vid):
         except Exception:
             pass
     return bl, bv
+
 def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
     lid = str(l_obj.get("team", {}).get("id", ""))
     vid = str(v_obj.get("team", {}).get("id", ""))
@@ -321,7 +345,6 @@ def calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v):
     elif dep == "hockey":
         return 3.10, 2.85, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
     return 113.5, 111.0, f"{rec_l}{tag_u5_l}", f"{rec_v}{tag_u5_v}"
-
 
 def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
     xg_l, xg_v, rec_l, rec_v = calcular_fuerzas(l_obj, v_obj, tabla, dep, bl, bv, u5_l, u5_v)
@@ -432,7 +455,7 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
             "tiros_total": tiros_tot,
             "corn_local": corn_l,
             "corn_visitante": corn_v,
-            "corn_total": corn_tot,
+                       "corn_total": corn_tot,
             "marcador_exacto": marc,
             "prob_1": p1,
             "prob_x": px,
@@ -466,10 +489,11 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
         (f"Más de {lin_over} Puntos", prob_over),
         (f"Menos de {lin_under} Puntos", prob_under)
     ]
-    rango_nba = [o for o in ops_nba if 54.0 <= o[1] <= 76.0]
+    rango_nba = [o for o in ops_nba if 53.0 <= o[1] <= 75.0]
     pick, conf = max(rango_nba or ops_nba, key=lambda x: x[1])
+
     return {
-        "tipo": dep,
+        "tipo": "basketball",
         "rec_local": rec_l,
         "rec_visitante": rec_v,
         "bajas_local": bl,
@@ -491,111 +515,74 @@ def calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v):
 
 def main():
     ahora = datetime.now(timezone.utc)
-    fechas = [(ahora + timedelta(days=d)).strftime("%Y%m%d") for d in range(3)]
+    fechas = [
+        ahora.strftime("%Y%m%d"),
+        (ahora + timedelta(days=1)).strftime("%Y%m%d")
+    ]
     partidos = []
+    clasificaciones = {}
     vistos = set()
 
-    PESO_LIGAS = {
-        "esp.1": 1.00, "eng.1": 1.00, "ita.1": 1.00, "ger.1": 1.00, "fra.1": 1.00,
-        "por.1": 0.78, "ned.1": 0.75, "bra.1": 0.78, "mex.1": 0.72, "arg.1": 0.70,
-        "usa.1": 0.68, "bel.1": 0.70, "tur.1": 0.70,
-        "esp.2": 0.65, "eng.2": 0.68, "ita.2": 0.60, "ger.2": 0.62, "fra.2": 0.58,
-        "esp.3": 0.40, "eng.3": 0.45, "eng.4": 0.30,
-            "esp.w.1": 1.00, "eng.w.1": 1.00, "fra.w.1": 1.00, "ger.w.1": 0.95, "ita.w.1": 0.85,
-        "por.w.1": 0.65, "swe.w.1": 0.72, "ned.w.1": 0.65, "aut.w.1": 0.45, "bel.w.1": 0.45, "sui.w.1": 0.45, 
-        }
-
-    
-    cache_ligas = {}
-
-    for dep, slug, liga_nom in COMPETICIONES:
-        tabla = obtener_tabla(dep, slug)
+    for dep, slug, liga in COMPETICIONES:
+        tabla, lista_tabla = obtener_tabla(dep, slug)
+        if lista_tabla:
+            clasificaciones[liga] = lista_tabla
         cache_u5 = {}
+
         for f_str in fechas:
             url = f"{HOST}/apis/site/v2/sports/{dep}/{slug}/scoreboard?dates={f_str}"
             try:
-                data = leer_json(url, 12)
-                for ev in data.get("events", []):
-                    eid = str(ev.get("id", ""))
-                    if not eid or eid in vistos:
-                        continue
-                    estado = ev.get("status", {}).get("type", {}).get("state", "")
-                    if estado == "post":
-                        continue
-                    comps = (ev.get("competitions") or [{}])[0].get("competitors", [])
-                    if len(comps) < 2:
-                        continue
-                    vistos.add(eid)
-                    l_obj = next((c for c in comps if c.get("homeAway") == "home"), comps[0])
-                    v_obj = next((c for c in comps if c.get("homeAway") == "away"), comps[1])
-                    local = l_obj.get("team", {}).get("displayName", "Local")
-                    visit = v_obj.get("team", {}).get("displayName", "Visitante")
-                    lid = str(l_obj.get("team", {}).get("id", ""))
-                    vid = str(v_obj.get("team", {}).get("id", ""))
-
-                    u5_l = obtener_ultimos5(dep, slug, lid, cache_u5)
-                    u5_v = obtener_ultimos5(dep, slug, vid, cache_u5)
-                    bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
-
-                    if dep == "soccer":
-                        for u5_eq in (u5_l, u5_v):
-                            pj_eq = u5_eq.get("pj", 5)
-                            if pj_eq < 5:
-                                w = pj_eq / 5.0
-                                u5_eq["mult_atq"] = (u5_eq.get("mult_atq", 1.0) * w) + (1.0 * (1.0 - w))
-                                u5_eq["mult_def"] = (u5_eq.get("mult_def", 1.0) * w) + (1.0 * (1.0 - w))
-
-                        tiene_tabla = (lid in tabla and vid in tabla and tabla[lid]["pj"] >= 3 and tabla[vid]["pj"] >= 3)
-                        if not tiene_tabla:
-                            pesos_eq = []
-                            for eq_id in (lid, vid):
-                                if eq_id in cache_ligas:
-                                    pesos_eq.append(cache_ligas[eq_id])
-                                    continue
-                                try:
-                                    info_eq = leer_json(f"{HOST}/apis/site/v2/sports/soccer/all/teams/{eq_id}", 6)
-                                    slug_real = info_eq.get("team", {}).get("defaultLeague", {}).get("slug", "")
-                                    peso_real = PESO_LIGAS.get(slug_real, 0.25)
-                                except Exception:
-                                    peso_real = 0.25
-                                cache_ligas[eq_id] = peso_real
-                                pesos_eq.append(peso_real)
-
-                            peso_l, peso_v = pesos_eq[0], pesos_eq[1]
-                            fac_l = max(0.30, min((peso_l / peso_v) ** 0.75, 1.85))
-                            fac_v = max(0.30, min((peso_v / peso_l) ** 0.75, 1.85))
-
-                            if abs(peso_l - peso_v) >= 0.35:
-                                if peso_l > peso_v:
-                                    fac_l *= 0.88
-                                else:
-                                    fac_v *= 0.88
-
-                            u5_l["mult_atq"] = u5_l.get("mult_atq", 1.0) * fac_l
-                            u5_v["mult_atq"] = u5_v.get("mult_atq", 1.0) * fac_v
-
-                    datos = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v)
-
-                    partidos.append({
-                        "id": eid,
-                        "liga": liga_nom,
-                        "fecha": ev.get("date", ""),
-                        "local": local,
-                        "visitante": visit,
-                        **datos
-                    })
+                data = leer_json(url, 10)
             except Exception:
                 continue
+
+            for ev in data.get("events", []):
+                eid = str(ev.get("id", ""))
+                if not eid or eid in vistos:
+                    continue
+                comp = (ev.get("competitions") or [{}])[0]
+                estado = comp.get("status", {}).get("type", {}).get("state", "")
+                if estado == "post":
+                    continue
+
+                comps = comp.get("competitors", [])
+                l_obj = next((c for c in comps if c.get("homeAway") == "home"), None)
+                v_obj = next((c for c in comps if c.get("homeAway") == "away"), None)
+                if not l_obj or not v_obj:
+                    continue
+
+                vistos.add(eid)
+                local = l_obj.get("team", {}).get("displayName", "Local")
+                visit = v_obj.get("team", {}).get("displayName", "Visitante")
+                lid = str(l_obj.get("team", {}).get("id", ""))
+                vid = str(v_obj.get("team", {}).get("id", ""))
+
+                bl, bv = obtener_bajas(dep, slug, eid, lid, vid)
+                u5_l = obtener_ultimos5(dep, slug, lid, cache_u5)
+                u5_v = obtener_ultimos5(dep, slug, vid, cache_u5)
+                stats = calcular(l_obj, v_obj, local, visit, dep, bl, bv, tabla, u5_l, u5_v)
+
+                item = {
+                    "id": eid,
+                    "liga": liga,
+                    "fecha": ev.get("date", ""),
+                    "local": local,
+                    "visitante": visit
+                }
+                item.update(stats)
+                partidos.append(item)
 
     partidos.sort(key=lambda x: x.get("fecha", ""))
     salida = {
         "actualizado": ahora.isoformat(),
         "total": len(partidos),
+        "clasificacion": clasificaciones,
         "partidos": partidos
     }
     with open("picks.json", "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, indent=2)
+    print(f"Listo: {len(partidos)} partidos y {len(clasificaciones)} tablas guardadas.")
 
 if __name__ == "__main__":
     main()
-    
+    "
