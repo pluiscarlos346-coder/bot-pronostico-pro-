@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T04:43:44.658915+00:00",
+  "actualizado": "2026-12-22T08:47:08.911508+00:00",
   "total": 31,
   "clasificacion": {
     "LaLiga (España)": [
@@ -7586,13 +7586,13 @@
         "pos": 2,
         "equipo": "Los Angeles Lakers",
         "isBasket": true,
-        "pj": 28,
-        "g": 22,
+        "pj": 29,
+        "g": 23,
         "e": 0,
         "p": 6,
-        "gf": 3295,
-        "gc": 3132,
-        "dif": 163,
+        "gf": 3404,
+        "gc": 3240,
+        "dif": 164,
         "pts": 8
       },
       {
@@ -7727,6 +7727,19 @@
       },
       {
         "pos": 13,
+        "equipo": "Denver Nuggets",
+        "isBasket": true,
+        "pj": 27,
+        "g": 15,
+        "e": 0,
+        "p": 12,
+        "gf": 3119,
+        "gc": 3106,
+        "dif": 13,
+        "pts": 2
+      },
+      {
+        "pos": 14,
         "equipo": "Oklahoma City Thunder",
         "isBasket": true,
         "pj": 28,
@@ -7739,7 +7752,7 @@
         "pts": 1
       },
       {
-        "pos": 14,
+        "pos": 15,
         "equipo": "Orlando Magic",
         "isBasket": true,
         "pj": 28,
@@ -7752,7 +7765,7 @@
         "pts": 1
       },
       {
-        "pos": 15,
+        "pos": 16,
         "equipo": "Golden State Warriors",
         "isBasket": true,
         "pj": 28,
@@ -7762,19 +7775,6 @@
         "gf": 3170,
         "gc": 3170,
         "dif": 0,
-        "pts": 1
-      },
-      {
-        "pos": 16,
-        "equipo": "Denver Nuggets",
-        "isBasket": true,
-        "pj": 26,
-        "g": 14,
-        "e": 0,
-        "p": 12,
-        "gf": 2993,
-        "gc": 3018,
-        "dif": -25,
         "pts": 1
       },
       {
@@ -7820,13 +7820,13 @@
         "pos": 20,
         "equipo": "Indiana Pacers",
         "isBasket": true,
-        "pj": 28,
+        "pj": 29,
         "g": 12,
         "e": 0,
-        "p": 16,
-        "gf": 3194,
-        "gc": 3190,
-        "dif": 4,
+        "p": 17,
+        "gf": 3302,
+        "gc": 3299,
+        "dif": 3,
         "pts": -2
       },
       {
@@ -7896,19 +7896,6 @@
       },
       {
         "pos": 26,
-        "equipo": "LA Clippers",
-        "isBasket": true,
-        "pj": 27,
-        "g": 5,
-        "e": 0,
-        "p": 22,
-        "gf": 2940,
-        "gc": 3124,
-        "dif": -184,
-        "pts": -8
-      },
-      {
-        "pos": 27,
         "equipo": "New Orleans Pelicans",
         "isBasket": true,
         "pj": 31,
@@ -7921,7 +7908,7 @@
         "pts": -8
       },
       {
-        "pos": 28,
+        "pos": 27,
         "equipo": "Utah Jazz",
         "isBasket": true,
         "pj": 30,
@@ -7932,6 +7919,19 @@
         "gc": 3523,
         "dif": -198,
         "pts": -8
+      },
+      {
+        "pos": 28,
+        "equipo": "LA Clippers",
+        "isBasket": true,
+        "pj": 28,
+        "g": 5,
+        "e": 0,
+        "p": 23,
+        "gf": 3028,
+        "gc": 3250,
+        "dif": -222,
+        "pts": -9
       },
       {
         "pos": 29,
@@ -7978,13 +7978,13 @@
         "pos": 2,
         "equipo": "Carolina Hurricanes",
         "isBasket": false,
-        "pj": 35,
+        "pj": 36,
         "g": 27,
         "e": 0,
-        "p": 5,
-        "gf": 142,
-        "gc": 73,
-        "dif": 69,
+        "p": 6,
+        "gf": 143,
+        "gc": 77,
+        "dif": 66,
         "pts": 57
       },
       {
@@ -8041,6 +8041,19 @@
       },
       {
         "pos": 7,
+        "equipo": "Vegas Golden Knights",
+        "isBasket": false,
+        "pj": 37,
+        "g": 20,
+        "e": 0,
+        "p": 8,
+        "gf": 128,
+        "gc": 111,
+        "dif": 17,
+        "pts": 49
+      },
+      {
+        "pos": 8,
         "equipo": "Florida Panthers",
         "isBasket": false,
         "pj": 37,
@@ -8050,19 +8063,6 @@
         "gf": 124,
         "gc": 109,
         "dif": 15,
-        "pts": 47
-      },
-      {
-        "pos": 8,
-        "equipo": "Vegas Golden Knights",
-        "isBasket": false,
-        "pj": 36,
-        "g": 19,
-        "e": 0,
-        "p": 8,
-        "gf": 124,
-        "gc": 110,
-        "dif": 14,
         "pts": 47
       },
       {
@@ -8082,13 +8082,13 @@
         "pos": 10,
         "equipo": "Utah Mammoth",
         "isBasket": false,
-        "pj": 38,
+        "pj": 39,
         "g": 20,
         "e": 0,
-        "p": 13,
-        "gf": 123,
-        "gc": 125,
-        "dif": -2,
+        "p": 14,
+        "gf": 124,
+        "gc": 130,
+        "dif": -6,
         "pts": 45
       },
       {
@@ -8368,14 +8368,14 @@
         "pos": 32,
         "equipo": "Vancouver Canucks",
         "isBasket": false,
-        "pj": 38,
-        "g": 7,
+        "pj": 39,
+        "g": 8,
         "e": 0,
         "p": 29,
-        "gf": 97,
-        "gc": 164,
-        "dif": -67,
-        "pts": 16
+        "gf": 102,
+        "gc": 165,
+        "dif": -63,
+        "pts": 18
       }
     ]
   },
@@ -8593,8 +8593,8 @@
         "Brett Pesce (Injured Reserve)",
         "Johnathan Kovacevic (Injured Reserve)"
       ],
-      "xg_local": 3.34,
-      "xg_visitante": 4.02,
+      "xg_local": 3.35,
+      "xg_visitante": 4.03,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -8602,20 +8602,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "3 - 4",
-      "prob_1": 40.3,
+      "prob_1": 40.2,
       "prob_x": 0.0,
-      "prob_2": 59.7,
-      "over_seg": 88.6,
-      "over_lin": 74.3,
-      "under_lin": 25.7,
+      "prob_2": 59.8,
+      "over_seg": 88.7,
+      "over_lin": 74.5,
+      "under_lin": 25.5,
       "btts_si": 94.7,
       "btts_no": 5.3,
       "am1": 97.7,
-      "am2": 93.5,
+      "am2": 93.6,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 74.3
+      "confianza": 74.5
     },
     {
       "id": "401892986",
@@ -8641,7 +8641,7 @@
         "Noah Ostlund (Injured Reserve)"
       ],
       "xg_local": 2.86,
-      "xg_visitante": 3.87,
+      "xg_visitante": 3.88,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -8649,12 +8649,12 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "2 - 3",
-      "prob_1": 35.1,
+      "prob_1": 35.0,
       "prob_x": 0.0,
-      "prob_2": 64.9,
-      "over_seg": 83.7,
-      "over_lin": 66.3,
-      "under_lin": 33.7,
+      "prob_2": 65.0,
+      "over_seg": 83.8,
+      "over_lin": 66.5,
+      "under_lin": 33.5,
       "btts_si": 92.3,
       "btts_no": 7.7,
       "am1": 96.4,
@@ -8662,7 +8662,7 @@
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 66.3
+      "confianza": 66.5
     },
     {
       "id": "401892987",
@@ -8680,7 +8680,7 @@
         "Chris Kreider (Injured Reserve)"
       ],
       "xg_local": 2.63,
-      "xg_visitante": 2.95,
+      "xg_visitante": 2.96,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -8688,20 +8688,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "2 - 2",
-      "prob_1": 44.7,
+      "prob_1": 44.5,
       "prob_x": 0.0,
-      "prob_2": 55.3,
-      "over_seg": 71.2,
-      "over_lin": 48.5,
-      "under_lin": 51.5,
-      "btts_si": 87.9,
-      "btts_no": 12.1,
-      "am1": 91.6,
-      "am2": 80.7,
+      "prob_2": 55.5,
+      "over_seg": 71.3,
+      "over_lin": 48.6,
+      "under_lin": 51.4,
+      "btts_si": 88.0,
+      "btts_no": 12.0,
+      "am1": 91.7,
+      "am2": 80.8,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 4.5 Goles (incl. prórr.)",
-      "confianza": 71.2
+      "confianza": 71.3
     },
     {
       "id": "401892988",
@@ -8915,7 +8915,7 @@
       "visitante": "Vegas Golden Knights",
       "tipo": "hockey",
       "rec_local": "17-18-3 • Ú5:P-G-G-P-P",
-      "rec_visitante": "19-8-9 • Ú5:G-P-P-P-P",
+      "rec_visitante": "20-8-9 • Ú5:P-P-P-P-G",
       "bajas_local": [
         "Ryan Poehling (Day-To-Day)",
         "Jeff Malott (Injured Reserve)",
@@ -8967,7 +8967,7 @@
         "Igor Chernyshov (Injured Reserve)",
         "Quentin Musty (Injured Reserve)"
       ],
-      "xg_local": 3.52,
+      "xg_local": 3.53,
       "xg_visitante": 3.01,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -8976,20 +8976,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "3 - 3",
-      "prob_1": 57.8,
+      "prob_1": 57.9,
       "prob_x": 0.0,
-      "prob_2": 42.2,
+      "prob_2": 42.1,
       "over_seg": 82.1,
-      "over_lin": 63.5,
-      "under_lin": 36.5,
-      "btts_si": 92.2,
-      "btts_no": 7.8,
+      "over_lin": 63.7,
+      "under_lin": 36.3,
+      "btts_si": 92.3,
+      "btts_no": 7.7,
       "am1": 95.8,
-      "am2": 89.0,
+      "am2": 89.1,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 63.5
+      "confianza": 63.7
     },
     {
       "id": "401910171",
@@ -9303,7 +9303,7 @@
       "rec_local": "20-11 • Ú5:G-G-P-P-G",
       "rec_visitante": "12-16 • Ú5:P-P-P-G-G",
       "bajas_local": [
-        "Jaylen Wells (Out)",
+        "Jaylen Wells (Day-To-Day)",
         "Karim Lopez (Out)",
         "Quinten Post (Out)",
         "Lawson Lovering (Day-To-Day)",
@@ -9407,7 +9407,7 @@
       "visitante": "Indiana Pacers",
       "tipo": "basketball",
       "rec_local": "15-14 • Ú5:G-G-G-G-G",
-      "rec_visitante": "12-16 • Ú5:P-G-G-P-G",
+      "rec_visitante": "12-17 • Ú5:G-G-P-G-P",
       "bajas_local": [
         "Collin Gillespie (Out)",
         "Koa Peat (Out)",
@@ -9421,18 +9421,18 @@
         "Quenton Jackson (Out)",
         "Ben Sheppard (Out)"
       ],
-      "xg_local": 124.8,
-      "xg_visitante": 94.5,
-      "marcador_exacto": "125 - 94",
+      "xg_local": 124.5,
+      "xg_visitante": 94.2,
+      "marcador_exacto": "124 - 94",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 219.3,
+      "total_pts": 218.7,
       "lin_over": 212.5,
-      "prob_over": 69.3,
+      "prob_over": 67.7,
       "lin_under": 225.5,
-      "prob_under": 67.7,
-      "pick_recomendado": "Más de 212.5 Puntos",
+      "prob_under": 69.3,
+      "pick_recomendado": "Menos de 225.5 Puntos",
       "confianza": 69.3
     },
     {
@@ -9442,27 +9442,27 @@
       "local": "Los Angeles Lakers",
       "visitante": "Denver Nuggets",
       "tipo": "basketball",
-      "rec_local": "22-6 • Ú5:P-G-G-G-G",
-      "rec_visitante": "14-12 • Ú5:P-G-G-P-P",
+      "rec_local": "23-6 • Ú5:G-G-G-G-G",
+      "rec_visitante": "15-12 • Ú5:G-G-P-P-G",
       "bajas_local": [
         "Adou Thiero (Out)"
       ],
       "bajas_visitante": [
         "Trevon Brazile (Out)"
       ],
-      "xg_local": 131.7,
-      "xg_visitante": 98.0,
-      "marcador_exacto": "132 - 98",
+      "xg_local": 129.5,
+      "xg_visitante": 97.3,
+      "marcador_exacto": "130 - 97",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 229.7,
-      "lin_over": 223.5,
-      "prob_over": 67.7,
-      "lin_under": 236.5,
-      "prob_under": 69.3,
-      "pick_recomendado": "Menos de 236.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 226.8,
+      "lin_over": 220.5,
+      "prob_over": 68.0,
+      "lin_under": 233.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 233.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401910185",
@@ -9505,7 +9505,7 @@
       "local": "LA Clippers",
       "visitante": "Golden State Warriors",
       "tipo": "basketball",
-      "rec_local": "5-22 • Ú5:P-P-P-P-P",
+      "rec_local": "5-23 • Ú5:P-P-P-P-P",
       "rec_visitante": "15-13 • Ú5:G-P-P-P-G",
       "bajas_local": [
         "Isaiah Jackson (Out)",
@@ -9520,19 +9520,19 @@
         "Draymond Green (Day-To-Day)",
         "Moses Moody (Out)"
       ],
-      "xg_local": 99.2,
-      "xg_visitante": 117.1,
-      "marcador_exacto": "99 - 117",
+      "xg_local": 98.3,
+      "xg_visitante": 117.5,
+      "marcador_exacto": "98 - 118",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 216.3,
+      "total_pts": 215.8,
       "lin_over": 209.5,
-      "prob_over": 69.3,
+      "prob_over": 68.0,
       "lin_under": 222.5,
-      "prob_under": 67.7,
-      "pick_recomendado": "Más de 209.5 Puntos",
-      "confianza": 69.3
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 222.5 Puntos",
+      "confianza": 69.0
     }
   ]
 }
