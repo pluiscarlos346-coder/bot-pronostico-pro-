@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T08:47:08.911508+00:00",
+  "actualizado": "2026-12-22T12:45:32.606899+00:00",
   "total": 31,
   "clasificacion": {
     "LaLiga (España)": [
@@ -8503,10 +8503,11 @@
         "Pontus Holmberg (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "Dillon Dube (Injured Reserve)"
+        "Dillon Dube (Injured Reserve)",
+        "Torey Krug (Injured Reserve)"
       ],
       "xg_local": 3.16,
-      "xg_visitante": 2.7,
+      "xg_visitante": 2.64,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -8514,20 +8515,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "3 - 2",
-      "prob_1": 57.4,
+      "prob_1": 58.4,
       "prob_x": 0.0,
-      "prob_2": 42.6,
-      "over_seg": 74.8,
-      "over_lin": 53.2,
-      "under_lin": 46.8,
-      "btts_si": 89.3,
-      "btts_no": 10.7,
-      "am1": 93.1,
-      "am2": 83.6,
+      "prob_2": 41.6,
+      "over_seg": 74.0,
+      "over_lin": 52.2,
+      "under_lin": 47.8,
+      "btts_si": 88.9,
+      "btts_no": 11.1,
+      "am1": 92.8,
+      "am2": 83.0,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 4.5 Goles (incl. prórr.)",
-      "confianza": 74.8
+      "confianza": 74.0
     },
     {
       "id": "401892984",
@@ -8586,14 +8587,16 @@
       "rec_visitante": "27-10-0 • Ú5:G-P-G-G-P",
       "bajas_local": [
         "Eeli Tolvanen (Injured Reserve)",
+        "Oliver Bjorkstrand (Injured Reserve)",
         "Alberts Smits (Injured Reserve)",
-        "Aidan Thompson (Injured Reserve)"
+        "Joe Veleno (Injured Reserve)",
+        "Igor Shesterkin (Injured Reserve)"
       ],
       "bajas_visitante": [
         "Brett Pesce (Injured Reserve)",
         "Johnathan Kovacevic (Injured Reserve)"
       ],
-      "xg_local": 3.35,
+      "xg_local": 3.3,
       "xg_visitante": 4.03,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -8602,20 +8605,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "3 - 4",
-      "prob_1": 40.2,
+      "prob_1": 39.5,
       "prob_x": 0.0,
-      "prob_2": 59.8,
-      "over_seg": 88.7,
-      "over_lin": 74.5,
-      "under_lin": 25.5,
-      "btts_si": 94.7,
-      "btts_no": 5.3,
+      "prob_2": 60.5,
+      "over_seg": 88.4,
+      "over_lin": 73.9,
+      "under_lin": 26.1,
+      "btts_si": 94.6,
+      "btts_no": 5.4,
       "am1": 97.7,
-      "am2": 93.6,
+      "am2": 93.4,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 74.5
+      "confianza": 73.9
     },
     {
       "id": "401892986",
@@ -8719,10 +8722,10 @@
       ],
       "bajas_visitante": [
         "Chris Tanev (Injured Reserve)",
+        "Miles Wood (Injured Reserve)",
         "Marshall Rifai (Injured Reserve)",
-        "Cade Webber (Injured Reserve)",
-        "Elvis Merzlikins (Injured Reserve)",
-        "William Villeneuve (Injured Reserve)"
+        "Max Domi (Injured Reserve)",
+        "Cade Webber (Injured Reserve)"
       ],
       "xg_local": 3.3,
       "xg_visitante": 2.3,
@@ -8797,7 +8800,8 @@
         "Elias Salomonsson (Day-To-Day)",
         "Kyle Connor (Day-To-Day)",
         "Nico Daws (Out)",
-        "Dylan DeMelo (Injured Reserve)"
+        "Dylan DeMelo (Injured Reserve)",
+        "Nick Bjugstad (Injured Reserve)"
       ],
       "xg_local": 3.92,
       "xg_visitante": 2.37,
