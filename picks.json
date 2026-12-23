@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T16:41:20.148966+00:00",
+  "actualizado": "2026-12-23T20:31:15.630503+00:00",
   "total": 15,
   "clasificacion": {
     "LaLiga (España)": [
@@ -8425,11 +8425,11 @@
       "rec_local": "15-13 • Ú5:G-P-G-P-G",
       "rec_visitante": "10-18 • Ú5:G-G-G-P-G",
       "bajas_local": [
+        "Jase Richardson (Out)",
         "Franz Wagner (Out)",
         "Paolo Banchero (Out)",
         "Goga Bitadze (Out)",
-        "Noah Penda (Out)",
-        "Jonathan Isaac (Out)"
+        "Noah Penda (Out)"
       ],
       "bajas_visitante": [
         "Moussa Diabate (Out)",
@@ -8459,28 +8459,29 @@
       "rec_local": "11-19 • Ú5:P-P-G-P-G",
       "rec_visitante": "13-17 • Ú5:P-G-P-G-G",
       "bajas_local": [
+        "Anthony Davis (Day-To-Day)",
         "Tristan Vukcevic (Out)",
         "Justin Champagnie (Out)",
         "Jamir Watkins (Out)"
       ],
       "bajas_visitante": [
+        "Jaylon Tyson (Out)",
         "Peyton Watson (Day-To-Day)",
-        "Jaylon Tyson (Day-To-Day)",
         "Nae'Qwan Tomlin (Out)"
       ],
-      "xg_local": 105.7,
+      "xg_local": 104.4,
       "xg_visitante": 115.0,
-      "marcador_exacto": "106 - 115",
-      "prob_1": 29.2,
+      "marcador_exacto": "104 - 115",
+      "prob_1": 26.7,
       "prob_x": 0.0,
-      "prob_2": 70.8,
-      "total_pts": 220.7,
-      "lin_over": 214.5,
-      "prob_over": 67.7,
-      "lin_under": 227.5,
-      "prob_under": 69.3,
+      "prob_2": 73.3,
+      "total_pts": 219.4,
+      "lin_over": 212.5,
+      "prob_over": 69.5,
+      "lin_under": 225.5,
+      "prob_under": 67.4,
       "pick_recomendado": "Gana Cleveland Cavaliers (ML)",
-      "confianza": 70.8
+      "confianza": 73.3
     },
     {
       "id": "401910175",
@@ -8496,8 +8497,8 @@
         "Neemias Queta (Day-To-Day)"
       ],
       "bajas_visitante": [
+        "Ja Morant (Out)",
         "Robert Williams III (Day-To-Day)",
-        "Ja Morant (Day-To-Day)",
         "Damian Lillard (Out)",
         "Vit Krejci (Out)",
         "Shaedon Sharpe (Out)"
@@ -8560,8 +8561,8 @@
       "bajas_local": [],
       "bajas_visitante": [
         "Patrick Williams (Day-To-Day)",
-        "Noa Essengue (Day-To-Day)",
         "Caleb Wilson (Out)",
+        "Noa Essengue (Day-To-Day)",
         "Jalen Smith (Out)"
       ],
       "xg_local": 138.5,
@@ -8622,8 +8623,8 @@
       "rec_local": "19-10 • Ú5:P-P-P-G-P",
       "rec_visitante": "21-8 • Ú5:P-P-G-G-P",
       "bajas_local": [
-        "LeBron James (Out)",
         "Rayan Rupert (Day-To-Day)",
+        "LeBron James (Out)",
         "Joel Embiid (Out)",
         "Ariel Hukporti (Out)"
       ],
@@ -8663,24 +8664,25 @@
         "Lawson Lovering (Day-To-Day)"
       ],
       "bajas_visitante": [
+        "Jamison Battle (Day-To-Day)",
         "Jakob Poeltl (Day-To-Day)",
         "Trayce Jackson-Davis (Out)",
         "Scottie Barnes (Out)",
         "Kawhi Leonard (Out)"
       ],
       "xg_local": 117.2,
-      "xg_visitante": 98.8,
-      "marcador_exacto": "117 - 99",
+      "xg_visitante": 97.5,
+      "marcador_exacto": "117 - 98",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 216.0,
-      "lin_over": 209.5,
-      "prob_over": 68.5,
-      "lin_under": 222.5,
-      "prob_under": 68.5,
-      "pick_recomendado": "Más de 209.5 Puntos",
-      "confianza": 68.5
+      "total_pts": 214.7,
+      "lin_over": 208.5,
+      "prob_over": 67.7,
+      "lin_under": 221.5,
+      "prob_under": 69.3,
+      "pick_recomendado": "Menos de 221.5 Puntos",
+      "confianza": 69.3
     },
     {
       "id": "401910181",
@@ -8699,7 +8701,7 @@
         "Myles Turner (Out)"
       ],
       "bajas_visitante": [
-        "Terrence Shannon Jr. (Day-To-Day)",
+        "Terrence Shannon Jr. (Out)",
         "Bones Hyland (Day-To-Day)",
         "Anthony Edwards (Out)",
         "Donte DiVincenzo (Out)",
@@ -8729,29 +8731,30 @@
       "rec_local": "8-23 • Ú5:P-P-P-P-P",
       "rec_visitante": "15-14 • Ú5:G-G-P-G-P",
       "bajas_local": [
+        "Zion Williamson (Out)",
         "Karlo Matkovic (Out)",
         "Bennedict Mathurin (Out)"
       ],
       "bajas_visitante": [
-        "Jaylin Williams (Day-To-Day)",
+        "Jaylin Williams (Out)",
         "Alex Caruso (Out)",
         "Ajay Mitchell (Out)",
         "Jalen Williams (Out)",
         "Thomas Sorber (Out)"
       ],
-      "xg_local": 92.5,
+      "xg_local": 91.4,
       "xg_visitante": 126.8,
-      "marcador_exacto": "92 - 127",
+      "marcador_exacto": "91 - 127",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 219.3,
-      "lin_over": 212.5,
-      "prob_over": 69.3,
-      "lin_under": 225.5,
-      "prob_under": 67.7,
-      "pick_recomendado": "Más de 212.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 218.2,
+      "lin_over": 211.5,
+      "prob_over": 69.0,
+      "lin_under": 224.5,
+      "prob_under": 68.0,
+      "pick_recomendado": "Más de 211.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401910183",
@@ -8763,31 +8766,32 @@
       "rec_local": "15-14 • Ú5:G-G-G-G-G",
       "rec_visitante": "12-17 • Ú5:G-G-P-G-P",
       "bajas_local": [
+        "Miles Bridges (Day-To-Day)",
         "Dillon Brooks (Out)",
         "Koa Peat (Out)",
         "Collin Gillespie (Out)",
         "Mark Williams (Out)"
       ],
       "bajas_visitante": [
+        "Kelly Oubre Jr. (Day-To-Day)",
         "T.J. McConnell (Day-To-Day)",
         "Johnny Furphy (Day-To-Day)",
         "Braden Smith (Day-To-Day)",
-        "Ivica Zubac (Day-To-Day)",
-        "Tyrese Haliburton (Out)"
+        "Ivica Zubac (Day-To-Day)"
       ],
-      "xg_local": 124.5,
+      "xg_local": 122.9,
       "xg_visitante": 94.2,
-      "marcador_exacto": "124 - 94",
+      "marcador_exacto": "123 - 94",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 218.7,
-      "lin_over": 212.5,
-      "prob_over": 67.7,
-      "lin_under": 225.5,
-      "prob_under": 69.3,
-      "pick_recomendado": "Menos de 225.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 217.1,
+      "lin_over": 210.5,
+      "prob_over": 68.8,
+      "lin_under": 223.5,
+      "prob_under": 68.2,
+      "pick_recomendado": "Más de 210.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401910184",
