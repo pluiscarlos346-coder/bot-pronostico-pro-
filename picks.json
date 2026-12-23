@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T12:46:00.221679+00:00",
+  "actualizado": "2026-12-23T16:41:20.148966+00:00",
   "total": 15,
   "clasificacion": {
     "LaLiga (España)": [
@@ -8425,8 +8425,8 @@
       "rec_local": "15-13 • Ú5:G-P-G-P-G",
       "rec_visitante": "10-18 • Ú5:G-G-G-P-G",
       "bajas_local": [
-        "Paolo Banchero (Out)",
         "Franz Wagner (Out)",
+        "Paolo Banchero (Out)",
         "Goga Bitadze (Out)",
         "Noah Penda (Out)",
         "Jonathan Isaac (Out)"
@@ -8492,6 +8492,7 @@
       "rec_local": "21-8 • Ú5:G-G-G-G-G",
       "rec_visitante": "17-12 • Ú5:P-P-G-G-P",
       "bajas_local": [
+        "Amari Williams (Out)",
         "Neemias Queta (Day-To-Day)"
       ],
       "bajas_visitante": [
@@ -8501,19 +8502,19 @@
         "Vit Krejci (Out)",
         "Shaedon Sharpe (Out)"
       ],
-      "xg_local": 135.3,
+      "xg_local": 133.7,
       "xg_visitante": 83.8,
-      "marcador_exacto": "135 - 84",
+      "marcador_exacto": "134 - 84",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 219.1,
-      "lin_over": 212.5,
-      "prob_over": 68.8,
-      "lin_under": 225.5,
-      "prob_under": 68.2,
-      "pick_recomendado": "Más de 212.5 Puntos",
-      "confianza": 68.8
+      "total_pts": 217.5,
+      "lin_over": 211.5,
+      "prob_over": 67.2,
+      "lin_under": 223.5,
+      "prob_under": 67.2,
+      "pick_recomendado": "Más de 211.5 Puntos",
+      "confianza": 67.2
     },
     {
       "id": "401910176",
@@ -8525,7 +8526,6 @@
       "rec_local": "11-18 • Ú5:G-P-P-G-G",
       "rec_visitante": "25-6 • Ú5:G-G-P-G-G",
       "bajas_local": [
-        "Day'Ron Sharpe (Day-To-Day)",
         "Nolan Traore (Out)"
       ],
       "bajas_visitante": [
@@ -8534,19 +8534,19 @@
         "De'Aaron Fox (Out)",
         "Keldon Johnson (Out)"
       ],
-      "xg_local": 100.3,
+      "xg_local": 101.6,
       "xg_visitante": 114.7,
-      "marcador_exacto": "100 - 115",
-      "prob_1": 20.2,
+      "marcador_exacto": "102 - 115",
+      "prob_1": 22.3,
       "prob_x": 0.0,
-      "prob_2": 79.8,
-      "total_pts": 215.0,
-      "lin_over": 208.5,
-      "prob_over": 68.5,
-      "lin_under": 221.5,
-      "prob_under": 68.5,
-      "pick_recomendado": "Más de 208.5 Puntos",
-      "confianza": 68.5
+      "prob_2": 77.7,
+      "total_pts": 216.3,
+      "lin_over": 209.5,
+      "prob_over": 69.3,
+      "lin_under": 222.5,
+      "prob_under": 67.7,
+      "pick_recomendado": "Más de 209.5 Puntos",
+      "confianza": 69.3
     },
     {
       "id": "401910177",
@@ -8559,23 +8559,24 @@
       "rec_visitante": "12-17 • Ú5:P-G-G-P-P",
       "bajas_local": [],
       "bajas_visitante": [
+        "Patrick Williams (Day-To-Day)",
         "Noa Essengue (Day-To-Day)",
         "Caleb Wilson (Out)",
         "Jalen Smith (Out)"
       ],
       "xg_local": 138.5,
-      "xg_visitante": 94.8,
-      "marcador_exacto": "138 - 95",
+      "xg_visitante": 93.6,
+      "marcador_exacto": "138 - 94",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 233.3,
-      "lin_over": 226.5,
-      "prob_over": 69.3,
-      "lin_under": 239.5,
-      "prob_under": 67.7,
-      "pick_recomendado": "Más de 226.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 232.1,
+      "lin_over": 225.5,
+      "prob_over": 68.8,
+      "lin_under": 238.5,
+      "prob_under": 68.2,
+      "pick_recomendado": "Más de 225.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401910178",
@@ -8662,7 +8663,7 @@
         "Lawson Lovering (Day-To-Day)"
       ],
       "bajas_visitante": [
-        "Jakob Poeltl (Out)",
+        "Jakob Poeltl (Day-To-Day)",
         "Trayce Jackson-Davis (Out)",
         "Scottie Barnes (Out)",
         "Kawhi Leonard (Out)"
@@ -8732,7 +8733,7 @@
         "Bennedict Mathurin (Out)"
       ],
       "bajas_visitante": [
-        "Jaylin Williams (Out)",
+        "Jaylin Williams (Day-To-Day)",
         "Alex Caruso (Out)",
         "Ajay Mitchell (Out)",
         "Jalen Williams (Out)",
@@ -8870,10 +8871,10 @@
         "Jordan Miller (Out)"
       ],
       "bajas_visitante": [
+        "Al Horford (Day-To-Day)",
+        "Stephen Curry (Day-To-Day)",
         "De'Anthony Melton (Out)",
-        "Al Horford (Out)",
         "Draymond Green (Out)",
-        "Stephen Curry (Out)",
         "Moses Moody (Out)"
       ],
       "xg_local": 103.9,
