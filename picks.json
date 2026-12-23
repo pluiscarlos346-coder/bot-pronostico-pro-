@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T04:45:43.165216+00:00",
+  "actualizado": "2026-12-23T08:47:42.958421+00:00",
   "total": 15,
   "clasificacion": {
     "LaLiga (España)": [
@@ -7675,6 +7675,19 @@
       },
       {
         "pos": 9,
+        "equipo": "Dallas Mavericks",
+        "isBasket": true,
+        "pj": 28,
+        "g": 17,
+        "e": 0,
+        "p": 11,
+        "gf": 3199,
+        "gc": 3133,
+        "dif": 66,
+        "pts": 3
+      },
+      {
+        "pos": 10,
         "equipo": "Atlanta Hawks",
         "isBasket": true,
         "pj": 28,
@@ -7687,7 +7700,7 @@
         "pts": 3
       },
       {
-        "pos": 10,
+        "pos": 11,
         "equipo": "Detroit Pistons",
         "isBasket": true,
         "pj": 29,
@@ -7700,7 +7713,7 @@
         "pts": 2
       },
       {
-        "pos": 11,
+        "pos": 12,
         "equipo": "Portland Trail Blazers",
         "isBasket": true,
         "pj": 29,
@@ -7710,19 +7723,6 @@
         "gf": 3282,
         "gc": 3204,
         "dif": 78,
-        "pts": 2
-      },
-      {
-        "pos": 12,
-        "equipo": "Dallas Mavericks",
-        "isBasket": true,
-        "pj": 27,
-        "g": 16,
-        "e": 0,
-        "p": 11,
-        "gf": 3071,
-        "gc": 3015,
-        "dif": 56,
         "pts": 2
       },
       {
@@ -7753,19 +7753,6 @@
       },
       {
         "pos": 15,
-        "equipo": "Golden State Warriors",
-        "isBasket": true,
-        "pj": 28,
-        "g": 15,
-        "e": 0,
-        "p": 13,
-        "gf": 3170,
-        "gc": 3170,
-        "dif": 0,
-        "pts": 1
-      },
-      {
-        "pos": 16,
         "equipo": "New York Knicks",
         "isBasket": true,
         "pj": 29,
@@ -7778,7 +7765,7 @@
         "pts": 0
       },
       {
-        "pos": 17,
+        "pos": 16,
         "equipo": "Oklahoma City Thunder",
         "isBasket": true,
         "pj": 29,
@@ -7788,6 +7775,19 @@
         "gf": 3289,
         "gc": 3227,
         "dif": 62,
+        "pts": 0
+      },
+      {
+        "pos": 17,
+        "equipo": "Golden State Warriors",
+        "isBasket": true,
+        "pj": 29,
+        "g": 15,
+        "e": 0,
+        "p": 14,
+        "gf": 3288,
+        "gc": 3298,
+        "dif": -10,
         "pts": 0
       },
       {
@@ -8043,13 +8043,13 @@
         "pos": 7,
         "equipo": "Vegas Golden Knights",
         "isBasket": false,
-        "pj": 37,
+        "pj": 38,
         "g": 20,
         "e": 0,
-        "p": 8,
-        "gf": 128,
-        "gc": 111,
-        "dif": 17,
+        "p": 9,
+        "gf": 129,
+        "gc": 114,
+        "dif": 15,
         "pts": 49
       },
       {
@@ -8197,6 +8197,19 @@
       },
       {
         "pos": 19,
+        "equipo": "San Jose Sharks",
+        "isBasket": false,
+        "pj": 40,
+        "g": 19,
+        "e": 0,
+        "p": 18,
+        "gf": 117,
+        "gc": 148,
+        "dif": -31,
+        "pts": 41
+      },
+      {
+        "pos": 20,
         "equipo": "Boston Bruins",
         "isBasket": false,
         "pj": 37,
@@ -8209,20 +8222,20 @@
         "pts": 39
       },
       {
-        "pos": 20,
-        "equipo": "San Jose Sharks",
+        "pos": 21,
+        "equipo": "Anaheim Ducks",
         "isBasket": false,
         "pj": 39,
         "g": 18,
         "e": 0,
         "p": 18,
-        "gf": 112,
-        "gc": 146,
-        "dif": -34,
+        "gf": 140,
+        "gc": 141,
+        "dif": -1,
         "pts": 39
       },
       {
-        "pos": 21,
+        "pos": 22,
         "equipo": "Washington Capitals",
         "isBasket": false,
         "pj": 34,
@@ -8235,29 +8248,16 @@
         "pts": 38
       },
       {
-        "pos": 22,
-        "equipo": "Anaheim Ducks",
-        "isBasket": false,
-        "pj": 38,
-        "g": 17,
-        "e": 0,
-        "p": 18,
-        "gf": 137,
-        "gc": 140,
-        "dif": -3,
-        "pts": 37
-      },
-      {
         "pos": 23,
         "equipo": "Seattle Kraken",
         "isBasket": false,
-        "pj": 35,
+        "pj": 36,
         "g": 15,
         "e": 0,
-        "p": 13,
-        "gf": 120,
-        "gc": 128,
-        "dif": -8,
+        "p": 14,
+        "gf": 122,
+        "gc": 133,
+        "dif": -11,
         "pts": 37
       },
       {
@@ -8825,7 +8825,7 @@
       "visitante": "Dallas Mavericks",
       "tipo": "basketball",
       "rec_local": "4-24 • Ú5:P-P-G-P-P",
-      "rec_visitante": "16-11 • Ú5:G-G-G-P-G",
+      "rec_visitante": "17-11 • Ú5:G-G-P-G-G",
       "bajas_local": [
         "Leaky Black (Day-To-Day)",
         "Domantas Sabonis (Day-To-Day)",
@@ -8840,19 +8840,19 @@
         "Dereck Lively II (Out)",
         "P.J. Washington (Out)"
       ],
-      "xg_local": 88.5,
-      "xg_visitante": 126.5,
-      "marcador_exacto": "88 - 126",
+      "xg_local": 88.6,
+      "xg_visitante": 127.2,
+      "marcador_exacto": "89 - 127",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 215.0,
-      "lin_over": 208.5,
-      "prob_over": 68.5,
-      "lin_under": 221.5,
-      "prob_under": 68.5,
-      "pick_recomendado": "Más de 208.5 Puntos",
-      "confianza": 68.5
+      "total_pts": 215.8,
+      "lin_over": 209.5,
+      "prob_over": 68.0,
+      "lin_under": 222.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 222.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401910186",
@@ -8862,7 +8862,7 @@
       "visitante": "Golden State Warriors",
       "tipo": "basketball",
       "rec_local": "5-23 • Ú5:P-P-P-P-P",
-      "rec_visitante": "15-13 • Ú5:G-P-P-P-G",
+      "rec_visitante": "15-14 • Ú5:P-P-P-G-P",
       "bajas_local": [
         "Isaiah Jackson (Out)",
         "Keaton Wagler (Out)",
@@ -8876,19 +8876,19 @@
         "Stephen Curry (Out)",
         "Moses Moody (Out)"
       ],
-      "xg_local": 98.3,
-      "xg_visitante": 117.5,
-      "marcador_exacto": "98 - 118",
-      "prob_1": 18.0,
+      "xg_local": 103.9,
+      "xg_visitante": 110.1,
+      "marcador_exacto": "104 - 110",
+      "prob_1": 35.7,
       "prob_x": 0.0,
-      "prob_2": 82.0,
-      "total_pts": 215.8,
-      "lin_over": 209.5,
-      "prob_over": 68.0,
-      "lin_under": 222.5,
-      "prob_under": 69.0,
-      "pick_recomendado": "Menos de 222.5 Puntos",
-      "confianza": 69.0
+      "prob_2": 64.3,
+      "total_pts": 214.0,
+      "lin_over": 207.5,
+      "prob_over": 68.5,
+      "lin_under": 220.5,
+      "prob_under": 68.5,
+      "pick_recomendado": "Más de 207.5 Puntos",
+      "confianza": 68.5
     }
   ]
 }
