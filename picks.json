@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T12:45:49.225880+00:00",
+  "actualizado": "2026-12-24T16:39:57.407852+00:00",
   "total": 5,
   "clasificacion": {
     "LaLiga (España)": [
@@ -8485,7 +8485,6 @@
       "bajas_local": [
         "Terrence Shannon Jr. (Out)",
         "Anthony Edwards (Out)",
-        "Donte DiVincenzo (Out)",
         "Joan Beringer (Out)"
       ],
       "bajas_visitante": [
@@ -8495,19 +8494,19 @@
         "Jalen Williams (Out)",
         "Thomas Sorber (Out)"
       ],
-      "xg_local": 103.3,
+      "xg_local": 104.6,
       "xg_visitante": 108.4,
-      "marcador_exacto": "103 - 108",
-      "prob_1": 38.1,
+      "marcador_exacto": "105 - 108",
+      "prob_1": 41.0,
       "prob_x": 0.0,
-      "prob_2": 61.9,
-      "total_pts": 211.7,
-      "lin_over": 205.5,
-      "prob_over": 67.7,
-      "lin_under": 218.5,
-      "prob_under": 69.3,
-      "pick_recomendado": "Menos de 218.5 Puntos",
-      "confianza": 69.3
+      "prob_2": 59.0,
+      "total_pts": 213.0,
+      "lin_over": 206.5,
+      "prob_over": 68.5,
+      "lin_under": 219.5,
+      "prob_under": 68.5,
+      "pick_recomendado": "Más de 206.5 Puntos",
+      "confianza": 68.5
     },
     {
       "id": "401909101",
