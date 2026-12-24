@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T04:46:34.263463+00:00",
+  "actualizado": "2026-12-24T08:49:19.174734+00:00",
   "total": 5,
   "clasificacion": {
     "LaLiga (España)": [
@@ -7586,13 +7586,13 @@
         "pos": 2,
         "equipo": "Los Angeles Lakers",
         "isBasket": true,
-        "pj": 29,
+        "pj": 30,
         "g": 23,
         "e": 0,
-        "p": 6,
-        "gf": 3404,
-        "gc": 3240,
-        "dif": 164,
+        "p": 7,
+        "gf": 3514,
+        "gc": 3372,
+        "dif": 142,
         "pts": 8
       },
       {
@@ -7675,6 +7675,19 @@
       },
       {
         "pos": 9,
+        "equipo": "Dallas Mavericks",
+        "isBasket": true,
+        "pj": 29,
+        "g": 18,
+        "e": 0,
+        "p": 11,
+        "gf": 3316,
+        "gc": 3244,
+        "dif": 72,
+        "pts": 4
+      },
+      {
+        "pos": 10,
         "equipo": "Philadelphia 76ers",
         "isBasket": true,
         "pj": 30,
@@ -7685,19 +7698,6 @@
         "gc": 3371,
         "dif": -63,
         "pts": 4
-      },
-      {
-        "pos": 10,
-        "equipo": "Dallas Mavericks",
-        "isBasket": true,
-        "pj": 28,
-        "g": 17,
-        "e": 0,
-        "p": 11,
-        "gf": 3199,
-        "gc": 3133,
-        "dif": 66,
-        "pts": 3
       },
       {
         "pos": 11,
@@ -7729,13 +7729,13 @@
         "pos": 13,
         "equipo": "Denver Nuggets",
         "isBasket": true,
-        "pj": 27,
-        "g": 15,
+        "pj": 28,
+        "g": 16,
         "e": 0,
         "p": 12,
-        "gf": 3119,
-        "gc": 3106,
-        "dif": 13,
+        "gf": 3251,
+        "gc": 3216,
+        "dif": 35,
         "pts": 2
       },
       {
@@ -7781,13 +7781,13 @@
         "pos": 17,
         "equipo": "Golden State Warriors",
         "isBasket": true,
-        "pj": 29,
+        "pj": 30,
         "g": 15,
         "e": 0,
-        "p": 14,
-        "gf": 3288,
-        "gc": 3298,
-        "dif": -10,
+        "p": 15,
+        "gf": 3397,
+        "gc": 3412,
+        "dif": -15,
         "pts": 0
       },
       {
@@ -7924,26 +7924,26 @@
         "pos": 28,
         "equipo": "LA Clippers",
         "isBasket": true,
-        "pj": 28,
-        "g": 5,
+        "pj": 29,
+        "g": 6,
         "e": 0,
         "p": 23,
-        "gf": 3028,
-        "gc": 3250,
-        "dif": -222,
-        "pts": -9
+        "gf": 3142,
+        "gc": 3359,
+        "dif": -217,
+        "pts": -8
       },
       {
         "pos": 29,
         "equipo": "Sacramento Kings",
         "isBasket": true,
-        "pj": 28,
+        "pj": 29,
         "g": 4,
         "e": 0,
-        "p": 24,
-        "gf": 2986,
-        "gc": 3326,
-        "dif": -340,
+        "p": 25,
+        "gf": 3097,
+        "gc": 3443,
+        "dif": -346,
         "pts": -10
       },
       {
@@ -8449,27 +8449,29 @@
       "local": "Los Angeles Lakers",
       "visitante": "Philadelphia 76ers",
       "tipo": "basketball",
-      "rec_local": "23-6 • Ú5:G-G-G-G-G",
+      "rec_local": "23-7 • Ú5:G-G-G-G-P",
       "rec_visitante": "19-11 • Ú5:P-P-G-P-P",
-      "bajas_local": [],
+      "bajas_local": [
+        "Luka Doncic (Day-To-Day)"
+      ],
       "bajas_visitante": [
         "LeBron James (Out)",
         "Joel Embiid (Out)",
         "Ariel Hukporti (Out)"
       ],
-      "xg_local": 145.0,
-      "xg_visitante": 82.0,
-      "marcador_exacto": "145 - 82",
+      "xg_local": 137.1,
+      "xg_visitante": 87.7,
+      "marcador_exacto": "137 - 88",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 227.0,
-      "lin_over": 220.5,
-      "prob_over": 68.5,
-      "lin_under": 233.5,
-      "prob_under": 68.5,
-      "pick_recomendado": "Más de 220.5 Puntos",
-      "confianza": 68.5
+      "total_pts": 224.8,
+      "lin_over": 218.5,
+      "prob_over": 68.0,
+      "lin_under": 231.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 231.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401909100",
@@ -8514,8 +8516,8 @@
       "local": "Golden State Warriors",
       "visitante": "Denver Nuggets",
       "tipo": "basketball",
-      "rec_local": "15-14 • Ú5:P-P-P-G-P",
-      "rec_visitante": "15-12 • Ú5:G-G-P-P-G",
+      "rec_local": "15-15 • Ú5:P-P-G-P-P",
+      "rec_visitante": "16-12 • Ú5:G-P-P-G-G",
       "bajas_local": [
         "De'Anthony Melton (Out)",
         "Moses Moody (Out)",
@@ -8525,19 +8527,19 @@
       "bajas_visitante": [
         "Trevon Brazile (Out)"
       ],
-      "xg_local": 99.0,
-      "xg_visitante": 122.0,
-      "marcador_exacto": "99 - 122",
+      "xg_local": 98.9,
+      "xg_visitante": 122.6,
+      "marcador_exacto": "99 - 123",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 221.0,
-      "lin_over": 214.5,
-      "prob_over": 68.5,
+      "total_pts": 221.5,
+      "lin_over": 215.5,
+      "prob_over": 67.2,
       "lin_under": 227.5,
-      "prob_under": 68.5,
-      "pick_recomendado": "Más de 214.5 Puntos",
-      "confianza": 68.5
+      "prob_under": 67.2,
+      "pick_recomendado": "Más de 215.5 Puntos",
+      "confianza": 67.2
     }
   ]
 }
