@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T16:39:57.407852+00:00",
+  "actualizado": "2026-12-24T20:31:38.800361+00:00",
   "total": 5,
   "clasificacion": {
     "LaLiga (España)": [
@@ -8455,7 +8455,7 @@
         "Luka Doncic (Day-To-Day)"
       ],
       "bajas_visitante": [
-        "LeBron James (Out)",
+        "LeBron James (Day-To-Day)",
         "Joel Embiid (Out)",
         "Ariel Hukporti (Out)"
       ],
@@ -8483,8 +8483,8 @@
       "rec_local": "21-10 • Ú5:G-P-P-P-G",
       "rec_visitante": "16-14 • Ú5:G-P-G-P-G",
       "bajas_local": [
-        "Terrence Shannon Jr. (Out)",
         "Anthony Edwards (Out)",
+        "Terrence Shannon Jr. (Day-To-Day)",
         "Joan Beringer (Out)"
       ],
       "bajas_visitante": [
