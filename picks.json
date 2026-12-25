@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-25T16:36:53.436069+00:00",
-  "total": 54,
+  "actualizado": "2026-12-25T20:29:59.798835+00:00",
+  "total": 53,
   "clasificacion": {
     "LaLiga (España)": [
       {
@@ -7573,13 +7573,13 @@
         "pos": 1,
         "equipo": "San Antonio Spurs",
         "isBasket": true,
-        "pj": 32,
-        "g": 26,
+        "pj": 33,
+        "g": 27,
         "e": 0,
         "p": 6,
-        "gf": 3698,
-        "gc": 3381,
-        "dif": 317,
+        "gf": 3791,
+        "gc": 3472,
+        "dif": 319,
         "pts": 10
       },
       {
@@ -7755,13 +7755,13 @@
         "pos": 15,
         "equipo": "New York Knicks",
         "isBasket": true,
-        "pj": 30,
+        "pj": 31,
         "g": 15,
         "e": 0,
-        "p": 15,
-        "gf": 3276,
-        "gc": 3218,
-        "dif": 58,
+        "p": 16,
+        "gf": 3367,
+        "gc": 3311,
+        "dif": 56,
         "pts": 0
       },
       {
@@ -8381,40 +8381,6 @@
   },
   "partidos": [
     {
-      "id": "401909097",
-      "liga": "NBA (Baloncesto)",
-      "fecha": "2026-12-25T17:00Z",
-      "local": "New York Knicks",
-      "visitante": "San Antonio Spurs",
-      "tipo": "basketball",
-      "rec_local": "15-15 • Ú5:G-G-P-P-P",
-      "rec_visitante": "26-6 • Ú5:G-P-G-G-G",
-      "bajas_local": [
-        "Miles McBride (Out)",
-        "Landry Shamet (Out)",
-        "Mohamed Diawara (Out)"
-      ],
-      "bajas_visitante": [
-        "Maliq Brown (Day-To-Day)",
-        "Jayden Quaintance (Out)",
-        "De'Aaron Fox (Out)",
-        "Keldon Johnson (Out)"
-      ],
-      "xg_local": 93.8,
-      "xg_visitante": 116.9,
-      "marcador_exacto": "94 - 117",
-      "prob_1": 18.0,
-      "prob_x": 0.0,
-      "prob_2": 82.0,
-      "total_pts": 210.7,
-      "lin_over": 204.5,
-      "prob_over": 67.7,
-      "lin_under": 217.5,
-      "prob_under": 69.3,
-      "pick_recomendado": "Menos de 217.5 Puntos",
-      "confianza": 69.3
-    },
-    {
       "id": "401909098",
       "liga": "NBA (Baloncesto)",
       "fecha": "2026-12-25T19:30Z",
@@ -8455,23 +8421,22 @@
       ],
       "bajas_visitante": [
         "Joel Embiid (Out)",
-        "Adem Bona (Day-To-Day)",
         "LeBron James (Day-To-Day)",
         "Ariel Hukporti (Out)"
       ],
       "xg_local": 137.1,
-      "xg_visitante": 86.6,
-      "marcador_exacto": "137 - 87",
+      "xg_visitante": 87.7,
+      "marcador_exacto": "137 - 88",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 223.7,
-      "lin_over": 217.5,
-      "prob_over": 67.7,
-      "lin_under": 230.5,
-      "prob_under": 69.3,
-      "pick_recomendado": "Menos de 230.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 224.8,
+      "lin_over": 218.5,
+      "prob_over": 68.0,
+      "lin_under": 231.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 231.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401909100",
@@ -8483,11 +8448,11 @@
       "rec_local": "21-10 • Ú5:G-P-P-P-G",
       "rec_visitante": "16-14 • Ú5:G-P-G-P-G",
       "bajas_local": [
+        "Jonathan Kuminga (Out)",
         "Donte DiVincenzo (Out)",
         "Terrence Shannon Jr. (Out)",
         "Bones Hyland (Out)",
-        "Joan Beringer (Out)",
-        "Jonathan Kuminga (Day-To-Day)"
+        "Joan Beringer (Out)"
       ],
       "bajas_visitante": [
         "Jaylin Williams (Out)",
@@ -9739,9 +9704,7 @@
       "tipo": "hockey",
       "rec_local": "21-11-5 • Ú5:G-P-P-G-P",
       "rec_visitante": "20-12-5 • Ú5:P-G-G-P-P",
-      "bajas_local": [
-        "Jonah Gadjovich (Injured Reserve)"
-      ],
+      "bajas_local": [],
       "bajas_visitante": [
         "Brandon Hagel (Injured Reserve)",
         "Yanni Gourde (Out)",
@@ -9749,7 +9712,7 @@
         "Pontus Holmberg (Injured Reserve)",
         "Conor Geekie (Injured Reserve)"
       ],
-      "xg_local": 4.35,
+      "xg_local": 4.44,
       "xg_visitante": 2.92,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -9758,20 +9721,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "4 - 2",
-      "prob_1": 69.9,
+      "prob_1": 71.0,
       "prob_x": 0.0,
-      "prob_2": 30.1,
-      "over_seg": 87.8,
-      "over_lin": 73.2,
-      "under_lin": 26.8,
-      "btts_si": 93.3,
-      "btts_no": 6.7,
-      "am1": 97.5,
-      "am2": 93.1,
+      "prob_2": 29.0,
+      "over_seg": 88.3,
+      "over_lin": 74.2,
+      "under_lin": 25.8,
+      "btts_si": 93.4,
+      "btts_no": 6.6,
+      "am1": 97.7,
+      "am2": 93.4,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 73.2
+      "confianza": 74.2
     },
     {
       "id": "401910191",
@@ -9915,10 +9878,9 @@
       ],
       "bajas_visitante": [
         "Chris Tanev (Injured Reserve)",
-        "Miles Wood (Injured Reserve)",
         "Marshall Rifai (Injured Reserve)",
-        "Max Domi (Injured Reserve)",
-        "Elvis Merzlikins (Injured Reserve)"
+        "Elvis Merzlikins (Injured Reserve)",
+        "William Villeneuve (Injured Reserve)"
       ],
       "xg_local": 3.66,
       "xg_visitante": 2.48,
@@ -10040,8 +10002,7 @@
         "Nico Daws (Day-To-Day)",
         "Elias Salomonsson (Day-To-Day)",
         "Tyrel Bauer (Injured Reserve)",
-        "Dylan DeMelo (Injured Reserve)",
-        "Nick Bjugstad (Injured Reserve)"
+        "Dylan DeMelo (Injured Reserve)"
       ],
       "xg_local": 3.54,
       "xg_visitante": 2.52,
