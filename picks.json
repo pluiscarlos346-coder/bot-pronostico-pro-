@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T04:47:56.426893+00:00",
+  "actualizado": "2026-12-25T08:46:25.451526+00:00",
   "total": 54,
   "clasificacion": {
     "LaLiga (España)": [
@@ -9740,9 +9740,7 @@
       "tipo": "hockey",
       "rec_local": "21-11-5 • Ú5:G-P-P-G-P",
       "rec_visitante": "20-12-5 • Ú5:P-G-G-P-P",
-      "bajas_local": [
-        "Jonah Gadjovich (Injured Reserve)"
-      ],
+      "bajas_local": [],
       "bajas_visitante": [
         "Brandon Hagel (Injured Reserve)",
         "Yanni Gourde (Out)",
@@ -9750,7 +9748,7 @@
         "Pontus Holmberg (Injured Reserve)",
         "Conor Geekie (Injured Reserve)"
       ],
-      "xg_local": 4.35,
+      "xg_local": 4.44,
       "xg_visitante": 2.92,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -9759,20 +9757,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "4 - 2",
-      "prob_1": 69.9,
+      "prob_1": 71.0,
       "prob_x": 0.0,
-      "prob_2": 30.1,
-      "over_seg": 87.8,
-      "over_lin": 73.2,
-      "under_lin": 26.8,
-      "btts_si": 93.3,
-      "btts_no": 6.7,
-      "am1": 97.5,
-      "am2": 93.1,
+      "prob_2": 29.0,
+      "over_seg": 88.3,
+      "over_lin": 74.2,
+      "under_lin": 25.8,
+      "btts_si": 93.4,
+      "btts_no": 6.6,
+      "am1": 97.7,
+      "am2": 93.4,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 73.2
+      "confianza": 74.2
     },
     {
       "id": "401910191",
@@ -9916,10 +9914,9 @@
       ],
       "bajas_visitante": [
         "Chris Tanev (Injured Reserve)",
-        "Miles Wood (Injured Reserve)",
         "Marshall Rifai (Injured Reserve)",
-        "Max Domi (Injured Reserve)",
-        "Elvis Merzlikins (Injured Reserve)"
+        "Elvis Merzlikins (Injured Reserve)",
+        "William Villeneuve (Injured Reserve)"
       ],
       "xg_local": 3.66,
       "xg_visitante": 2.48,
@@ -10041,8 +10038,7 @@
         "Nico Daws (Day-To-Day)",
         "Elias Salomonsson (Day-To-Day)",
         "Tyrel Bauer (Injured Reserve)",
-        "Dylan DeMelo (Injured Reserve)",
-        "Nick Bjugstad (Injured Reserve)"
+        "Dylan DeMelo (Injured Reserve)"
       ],
       "xg_local": 3.54,
       "xg_visitante": 2.52,
