@@ -1,6 +1,6 @@
 {
-  "actualizado": "2026-12-25T20:29:59.798835+00:00",
-  "total": 53,
+  "actualizado": "2026-12-25T22:13:50.001646+00:00",
+  "total": 52,
   "clasificacion": {
     "LaLiga (España)": [
       {
@@ -7584,6 +7584,19 @@
       },
       {
         "pos": 2,
+        "equipo": "Boston Celtics",
+        "isBasket": true,
+        "pj": 31,
+        "g": 23,
+        "e": 0,
+        "p": 8,
+        "gf": 3539,
+        "gc": 3220,
+        "dif": 319,
+        "pts": 8
+      },
+      {
+        "pos": 3,
         "equipo": "Los Angeles Lakers",
         "isBasket": true,
         "pj": 30,
@@ -7596,7 +7609,7 @@
         "pts": 8
       },
       {
-        "pos": 3,
+        "pos": 4,
         "equipo": "Houston Rockets",
         "isBasket": true,
         "pj": 30,
@@ -7606,19 +7619,6 @@
         "gf": 3547,
         "gc": 3271,
         "dif": 276,
-        "pts": 7
-      },
-      {
-        "pos": 4,
-        "equipo": "Boston Celtics",
-        "isBasket": true,
-        "pj": 30,
-        "g": 22,
-        "e": 0,
-        "p": 8,
-        "gf": 3408,
-        "gc": 3135,
-        "dif": 273,
         "pts": 7
       },
       {
@@ -7649,19 +7649,6 @@
       },
       {
         "pos": 7,
-        "equipo": "Miami Heat",
-        "isBasket": true,
-        "pj": 30,
-        "g": 20,
-        "e": 0,
-        "p": 10,
-        "gf": 3555,
-        "gc": 3503,
-        "dif": 52,
-        "pts": 5
-      },
-      {
-        "pos": 8,
         "equipo": "Atlanta Hawks",
         "isBasket": true,
         "pj": 29,
@@ -7674,7 +7661,7 @@
         "pts": 4
       },
       {
-        "pos": 9,
+        "pos": 8,
         "equipo": "Dallas Mavericks",
         "isBasket": true,
         "pj": 29,
@@ -7684,6 +7671,19 @@
         "gf": 3316,
         "gc": 3244,
         "dif": 72,
+        "pts": 4
+      },
+      {
+        "pos": 9,
+        "equipo": "Miami Heat",
+        "isBasket": true,
+        "pj": 31,
+        "g": 20,
+        "e": 0,
+        "p": 11,
+        "gf": 3640,
+        "gc": 3634,
+        "dif": 6,
         "pts": 4
       },
       {
@@ -8381,33 +8381,6 @@
   },
   "partidos": [
     {
-      "id": "401909098",
-      "liga": "NBA (Baloncesto)",
-      "fecha": "2026-12-25T19:30Z",
-      "local": "Boston Celtics",
-      "visitante": "Miami Heat",
-      "tipo": "basketball",
-      "rec_local": "22-8 • Ú5:G-G-G-G-G",
-      "rec_visitante": "20-10 • Ú5:P-G-G-G-P",
-      "bajas_local": [
-        "Amari Williams (Out)"
-      ],
-      "bajas_visitante": [],
-      "xg_local": 130.6,
-      "xg_visitante": 94.5,
-      "marcador_exacto": "131 - 94",
-      "prob_1": 82.0,
-      "prob_x": 0.0,
-      "prob_2": 18.0,
-      "total_pts": 225.1,
-      "lin_over": 218.5,
-      "prob_over": 68.8,
-      "lin_under": 231.5,
-      "prob_under": 68.2,
-      "pick_recomendado": "Más de 218.5 Puntos",
-      "confianza": 68.8
-    },
-    {
       "id": "401909099",
       "liga": "NBA (Baloncesto)",
       "fecha": "2026-12-25T22:00Z",
@@ -8421,22 +8394,21 @@
       ],
       "bajas_visitante": [
         "Joel Embiid (Out)",
-        "LeBron James (Day-To-Day)",
         "Ariel Hukporti (Out)"
       ],
       "xg_local": 137.1,
-      "xg_visitante": 87.7,
-      "marcador_exacto": "137 - 88",
+      "xg_visitante": 88.8,
+      "marcador_exacto": "137 - 89",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 224.8,
-      "lin_over": 218.5,
-      "prob_over": 68.0,
-      "lin_under": 231.5,
-      "prob_under": 69.0,
-      "pick_recomendado": "Menos de 231.5 Puntos",
-      "confianza": 69.0
+      "total_pts": 225.9,
+      "lin_over": 219.5,
+      "prob_over": 68.2,
+      "lin_under": 232.5,
+      "prob_under": 68.8,
+      "pick_recomendado": "Menos de 232.5 Puntos",
+      "confianza": 68.8
     },
     {
       "id": "401909100",
@@ -8492,23 +8464,24 @@
         "Jimmy Butler III (Out)"
       ],
       "bajas_visitante": [
+        "Rui Hachimura (Out)",
         "Spencer Jones (Out)",
         "Trevon Brazile (Out)",
         "DeMar DeRozan (Out)"
       ],
       "xg_local": 97.7,
-      "xg_visitante": 119.6,
-      "marcador_exacto": "98 - 120",
+      "xg_visitante": 118.1,
+      "marcador_exacto": "98 - 118",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 217.3,
-      "lin_over": 210.5,
-      "prob_over": 69.3,
-      "lin_under": 223.5,
-      "prob_under": 67.7,
-      "pick_recomendado": "Más de 210.5 Puntos",
-      "confianza": 69.3
+      "total_pts": 215.8,
+      "lin_over": 209.5,
+      "prob_over": 68.0,
+      "lin_under": 222.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 222.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401878737",
@@ -9466,6 +9439,7 @@
       "rec_visitante": "17-13 • Ú5:P-G-G-P-P",
       "bajas_local": [
         "Anthony Davis (Day-To-Day)",
+        "Kyshawn George (Day-To-Day)",
         "Tristan Vukcevic (Out)",
         "Justin Champagnie (Out)",
         "Jamir Watkins (Out)"
@@ -9476,19 +9450,19 @@
         "Vit Krejci (Out)",
         "Shaedon Sharpe (Out)"
       ],
-      "xg_local": 107.2,
+      "xg_local": 105.9,
       "xg_visitante": 107.5,
-      "marcador_exacto": "107 - 108",
-      "prob_1": 49.3,
+      "marcador_exacto": "106 - 108",
+      "prob_1": 46.2,
       "prob_x": 0.0,
-      "prob_2": 50.7,
-      "total_pts": 214.7,
-      "lin_over": 208.5,
-      "prob_over": 67.7,
-      "lin_under": 221.5,
-      "prob_under": 69.3,
-      "pick_recomendado": "Menos de 221.5 Puntos",
-      "confianza": 69.3
+      "prob_2": 53.8,
+      "total_pts": 213.4,
+      "lin_over": 206.5,
+      "prob_over": 69.5,
+      "lin_under": 219.5,
+      "prob_under": 67.4,
+      "pick_recomendado": "Más de 206.5 Puntos",
+      "confianza": 69.5
     },
     {
       "id": "401878899",
@@ -9704,7 +9678,9 @@
       "tipo": "hockey",
       "rec_local": "21-11-5 • Ú5:G-P-P-G-P",
       "rec_visitante": "20-12-5 • Ú5:P-G-G-P-P",
-      "bajas_local": [],
+      "bajas_local": [
+        "Jonah Gadjovich (Injured Reserve)"
+      ],
       "bajas_visitante": [
         "Brandon Hagel (Injured Reserve)",
         "Yanni Gourde (Out)",
@@ -9712,7 +9688,7 @@
         "Pontus Holmberg (Injured Reserve)",
         "Conor Geekie (Injured Reserve)"
       ],
-      "xg_local": 4.44,
+      "xg_local": 4.35,
       "xg_visitante": 2.92,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -9721,20 +9697,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "4 - 2",
-      "prob_1": 71.0,
+      "prob_1": 69.9,
       "prob_x": 0.0,
-      "prob_2": 29.0,
-      "over_seg": 88.3,
-      "over_lin": 74.2,
-      "under_lin": 25.8,
-      "btts_si": 93.4,
-      "btts_no": 6.6,
-      "am1": 97.7,
-      "am2": 93.4,
+      "prob_2": 30.1,
+      "over_seg": 87.8,
+      "over_lin": 73.2,
+      "under_lin": 26.8,
+      "btts_si": 93.3,
+      "btts_no": 6.7,
+      "am1": 97.5,
+      "am2": 93.1,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 74.2
+      "confianza": 73.2
     },
     {
       "id": "401910191",
@@ -9878,9 +9854,10 @@
       ],
       "bajas_visitante": [
         "Chris Tanev (Injured Reserve)",
+        "Miles Wood (Injured Reserve)",
         "Marshall Rifai (Injured Reserve)",
-        "Elvis Merzlikins (Injured Reserve)",
-        "William Villeneuve (Injured Reserve)"
+        "Max Domi (Injured Reserve)",
+        "Elvis Merzlikins (Injured Reserve)"
       ],
       "xg_local": 3.66,
       "xg_visitante": 2.48,
@@ -10002,7 +9979,8 @@
         "Nico Daws (Day-To-Day)",
         "Elias Salomonsson (Day-To-Day)",
         "Tyrel Bauer (Injured Reserve)",
-        "Dylan DeMelo (Injured Reserve)"
+        "Dylan DeMelo (Injured Reserve)",
+        "Nick Bjugstad (Injured Reserve)"
       ],
       "xg_local": 3.54,
       "xg_visitante": 2.52,
