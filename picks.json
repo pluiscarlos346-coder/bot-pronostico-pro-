@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25T00:43:25.008484+00:00",
+  "actualizado": "2026-12-25T04:47:56.426893+00:00",
   "total": 54,
   "clasificacion": {
     "LaLiga (España)": [
@@ -8452,26 +8452,27 @@
       "rec_local": "23-7 • Ú5:G-G-G-G-P",
       "rec_visitante": "19-11 • Ú5:P-P-G-P-P",
       "bajas_local": [
-        "Luka Doncic (Day-To-Day)"
+        "Luka Doncic (Out)"
       ],
       "bajas_visitante": [
+        "Adem Bona (Day-To-Day)",
         "LeBron James (Day-To-Day)",
         "Joel Embiid (Out)",
         "Ariel Hukporti (Out)"
       ],
       "xg_local": 137.1,
-      "xg_visitante": 87.7,
-      "marcador_exacto": "137 - 88",
+      "xg_visitante": 86.6,
+      "marcador_exacto": "137 - 87",
       "prob_1": 82.0,
       "prob_x": 0.0,
       "prob_2": 18.0,
-      "total_pts": 224.8,
-      "lin_over": 218.5,
-      "prob_over": 68.0,
-      "lin_under": 231.5,
-      "prob_under": 69.0,
-      "pick_recomendado": "Menos de 231.5 Puntos",
-      "confianza": 69.0
+      "total_pts": 223.7,
+      "lin_over": 217.5,
+      "prob_over": 67.7,
+      "lin_under": 230.5,
+      "prob_under": 69.3,
+      "pick_recomendado": "Menos de 230.5 Puntos",
+      "confianza": 69.3
     },
     {
       "id": "401909100",
@@ -8520,29 +8521,30 @@
       "rec_local": "15-15 • Ú5:P-P-G-P-P",
       "rec_visitante": "16-12 • Ú5:G-P-P-G-G",
       "bajas_local": [
+        "De'Anthony Melton (Out)",
         "Draymond Green (Out)",
         "Stephen Curry (Day-To-Day)",
-        "De'Anthony Melton (Out)",
         "Moses Moody (Out)",
         "Jimmy Butler III (Out)"
       ],
       "bajas_visitante": [
-        "DeMar DeRozan (Out)",
-        "Trevon Brazile (Out)"
+        "Spencer Jones (Out)",
+        "Trevon Brazile (Out)",
+        "DeMar DeRozan (Out)"
       ],
       "xg_local": 97.7,
-      "xg_visitante": 121.1,
-      "marcador_exacto": "98 - 121",
+      "xg_visitante": 119.6,
+      "marcador_exacto": "98 - 120",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 218.8,
-      "lin_over": 212.5,
-      "prob_over": 68.0,
-      "lin_under": 225.5,
-      "prob_under": 69.0,
-      "pick_recomendado": "Menos de 225.5 Puntos",
-      "confianza": 69.0
+      "total_pts": 217.3,
+      "lin_over": 210.5,
+      "prob_over": 69.3,
+      "lin_under": 223.5,
+      "prob_under": 67.7,
+      "pick_recomendado": "Más de 210.5 Puntos",
+      "confianza": 69.3
     },
     {
       "id": "401878737",
