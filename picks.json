@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-26T04:39:42.099314+00:00",
+  "actualizado": "2026-12-26T08:36:07.598279+00:00",
   "total": 86,
   "clasificacion": {
     "LaLiga (España)": [
@@ -7742,13 +7742,13 @@
         "pos": 14,
         "equipo": "Denver Nuggets",
         "isBasket": true,
-        "pj": 28,
-        "g": 16,
+        "pj": 29,
+        "g": 17,
         "e": 0,
         "p": 12,
-        "gf": 3251,
-        "gc": 3216,
-        "dif": 35,
+        "gf": 3367,
+        "gc": 3324,
+        "dif": 43,
         "pts": 2
       },
       {
@@ -7781,13 +7781,13 @@
         "pos": 17,
         "equipo": "Golden State Warriors",
         "isBasket": true,
-        "pj": 30,
+        "pj": 31,
         "g": 15,
         "e": 0,
-        "p": 15,
-        "gf": 3397,
-        "gc": 3412,
-        "dif": -15,
+        "p": 16,
+        "gf": 3505,
+        "gc": 3528,
+        "dif": -23,
         "pts": 0
       },
       {
@@ -9574,7 +9574,9 @@
       "tipo": "hockey",
       "rec_local": "21-11-5 • Ú5:G-P-P-G-P",
       "rec_visitante": "20-12-5 • Ú5:P-G-G-P-P",
-      "bajas_local": [],
+      "bajas_local": [
+        "Jonah Gadjovich (Injured Reserve)"
+      ],
       "bajas_visitante": [
         "Brandon Hagel (Injured Reserve)",
         "Yanni Gourde (Out)",
@@ -9582,7 +9584,7 @@
         "Pontus Holmberg (Injured Reserve)",
         "Conor Geekie (Injured Reserve)"
       ],
-      "xg_local": 4.44,
+      "xg_local": 4.35,
       "xg_visitante": 2.92,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -9591,20 +9593,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "4 - 2",
-      "prob_1": 71.0,
+      "prob_1": 69.9,
       "prob_x": 0.0,
-      "prob_2": 29.0,
-      "over_seg": 88.3,
-      "over_lin": 74.2,
-      "under_lin": 25.8,
-      "btts_si": 93.4,
-      "btts_no": 6.6,
-      "am1": 97.7,
-      "am2": 93.4,
+      "prob_2": 30.1,
+      "over_seg": 87.8,
+      "over_lin": 73.2,
+      "under_lin": 26.8,
+      "btts_si": 93.3,
+      "btts_no": 6.7,
+      "am1": 97.5,
+      "am2": 93.1,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 74.2
+      "confianza": 73.2
     },
     {
       "id": "401910191",
@@ -9748,9 +9750,10 @@
       ],
       "bajas_visitante": [
         "Chris Tanev (Injured Reserve)",
+        "Miles Wood (Injured Reserve)",
         "Marshall Rifai (Injured Reserve)",
-        "Elvis Merzlikins (Injured Reserve)",
-        "William Villeneuve (Injured Reserve)"
+        "Max Domi (Injured Reserve)",
+        "Elvis Merzlikins (Injured Reserve)"
       ],
       "xg_local": 3.66,
       "xg_visitante": 2.48,
@@ -9872,7 +9875,8 @@
         "Nico Daws (Injured Reserve)",
         "Gabriel Vilardi (Injured Reserve)",
         "Elias Salomonsson (Day-To-Day)",
-        "Dylan DeMelo (Injured Reserve)"
+        "Dylan DeMelo (Injured Reserve)",
+        "Nick Bjugstad (Injured Reserve)"
       ],
       "xg_local": 3.54,
       "xg_visitante": 2.52,
@@ -10824,10 +10828,11 @@
       "bajas_visitante": [
         "Owen Tippett (Injured Reserve)",
         "Matvei Michkov (Day-To-Day)",
-        "Dan Vladar (Injured Reserve)"
+        "Dan Vladar (Injured Reserve)",
+        "Nikita Grebenkin (Injured Reserve)"
       ],
       "xg_local": 2.13,
-      "xg_visitante": 2.93,
+      "xg_visitante": 2.89,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -10835,20 +10840,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "2 - 2",
-      "prob_1": 36.4,
+      "prob_1": 37.0,
       "prob_x": 0.0,
-      "prob_2": 63.6,
-      "over_seg": 63.2,
-      "over_lin": 39.5,
-      "under_lin": 60.5,
-      "btts_si": 83.4,
-      "btts_no": 16.6,
-      "am1": 88.0,
-      "am2": 74.3,
+      "prob_2": 63.0,
+      "over_seg": 62.6,
+      "over_lin": 38.8,
+      "under_lin": 61.2,
+      "btts_si": 83.2,
+      "btts_no": 16.8,
+      "am1": 87.7,
+      "am2": 73.8,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Menos de 6.5 Goles (incl. prórr.)",
-      "confianza": 71.1
+      "confianza": 71.6
     },
     {
       "id": "401910195",
@@ -10893,15 +10898,18 @@
       "rec_local": "21-14-4 • Ú5:P-G-G-G-G",
       "rec_visitante": "19-16-3 • Ú5:G-P-P-P-G",
       "bajas_local": [
-        "Dillon Dube (Injured Reserve)"
+        "Dillon Dube (Injured Reserve)",
+        "Torey Krug (Injured Reserve)"
       ],
       "bajas_visitante": [
         "Eeli Tolvanen (Injured Reserve)",
+        "Oliver Bjorkstrand (Injured Reserve)",
         "Alberts Smits (Injured Reserve)",
-        "Aidan Thompson (Injured Reserve)"
+        "Joe Veleno (Injured Reserve)",
+        "Igor Shesterkin (Injured Reserve)"
       ],
-      "xg_local": 4.28,
-      "xg_visitante": 1.73,
+      "xg_local": 4.19,
+      "xg_visitante": 1.7,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -10909,20 +10917,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "4 - 1",
-      "prob_1": 85.0,
+      "prob_1": 84.7,
       "prob_x": 0.0,
-      "prob_2": 15.0,
-      "over_seg": 74.9,
-      "over_lin": 55.5,
-      "under_lin": 44.5,
-      "btts_si": 81.1,
-      "btts_no": 18.9,
-      "am1": 93.8,
-      "am2": 84.9,
+      "prob_2": 15.3,
+      "over_seg": 73.5,
+      "over_lin": 53.6,
+      "under_lin": 46.4,
+      "btts_si": 80.5,
+      "btts_no": 19.5,
+      "am1": 93.3,
+      "am2": 83.8,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 4.5 Goles (incl. prórr.)",
-      "confianza": 74.9
+      "confianza": 73.5
     },
     {
       "id": "401910196",
@@ -11341,7 +11349,7 @@
       "local": "Denver Nuggets",
       "visitante": "Indiana Pacers",
       "tipo": "basketball",
-      "rec_local": "16-12 • Ú5:G-P-P-G-G",
+      "rec_local": "17-12 • Ú5:P-P-G-G-G",
       "rec_visitante": "13-17 • Ú5:G-P-G-P-G",
       "bajas_local": [
         "Rui Hachimura (Out)",
@@ -11419,10 +11427,9 @@
       "local": "Golden State Warriors",
       "visitante": "Minnesota Timberwolves",
       "tipo": "basketball",
-      "rec_local": "15-15 • Ú5:P-P-G-P-P",
+      "rec_local": "15-16 • Ú5:P-G-P-P-P",
       "rec_visitante": "21-11 • Ú5:P-P-P-G-P",
       "bajas_local": [
-        "Draymond Green (Out)",
         "De'Anthony Melton (Out)",
         "Moses Moody (Out)",
         "Jimmy Butler III (Out)",
@@ -11435,19 +11442,19 @@
         "Bones Hyland (Day-To-Day)",
         "Joan Beringer (Out)"
       ],
-      "xg_local": 107.9,
-      "xg_visitante": 103.2,
-      "marcador_exacto": "108 - 103",
-      "prob_1": 61.0,
+      "xg_local": 108.9,
+      "xg_visitante": 103.5,
+      "marcador_exacto": "109 - 104",
+      "prob_1": 62.6,
       "prob_x": 0.0,
-      "prob_2": 39.0,
-      "total_pts": 211.1,
-      "lin_over": 204.5,
-      "prob_over": 68.8,
-      "lin_under": 217.5,
-      "prob_under": 68.2,
-      "pick_recomendado": "Más de 204.5 Puntos",
-      "confianza": 68.8
+      "prob_2": 37.4,
+      "total_pts": 212.4,
+      "lin_over": 205.5,
+      "prob_over": 69.5,
+      "lin_under": 218.5,
+      "prob_under": 67.4,
+      "pick_recomendado": "Más de 205.5 Puntos",
+      "confianza": 69.5
     },
     {
       "id": "401910205",
