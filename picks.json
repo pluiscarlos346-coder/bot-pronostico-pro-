@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T05:15:21.070335+00:00",
+  "actualizado": "2026-12-30T15:49:50.233767+00:00",
   "total": 42,
   "clasificacion": {
     "LaLiga (España)": [
@@ -7599,30 +7599,43 @@
         "pos": 3,
         "equipo": "Los Angeles Lakers",
         "isBasket": true,
-        "pj": 32,
-        "g": 24,
+        "pj": 33,
+        "g": 25,
         "e": 0,
         "p": 8,
-        "gf": 3728,
-        "gc": 3596,
-        "dif": 132,
+        "gf": 3859,
+        "gc": 3709,
+        "dif": 150,
         "pts": 8
       },
       {
         "pos": 4,
         "equipo": "Houston Rockets",
         "isBasket": true,
-        "pj": 31,
+        "pj": 32,
         "g": 22,
         "e": 0,
-        "p": 9,
-        "gf": 3649,
-        "gc": 3390,
-        "dif": 259,
+        "p": 10,
+        "gf": 3762,
+        "gc": 3521,
+        "dif": 241,
         "pts": 6
       },
       {
         "pos": 5,
+        "equipo": "Philadelphia 76ers",
+        "isBasket": true,
+        "pj": 33,
+        "g": 22,
+        "e": 0,
+        "p": 11,
+        "gf": 3681,
+        "gc": 3677,
+        "dif": 4,
+        "pts": 6
+      },
+      {
+        "pos": 6,
         "equipo": "Minnesota Timberwolves",
         "isBasket": true,
         "pj": 34,
@@ -7632,19 +7645,6 @@
         "gf": 3906,
         "gc": 3682,
         "dif": 224,
-        "pts": 5
-      },
-      {
-        "pos": 6,
-        "equipo": "Philadelphia 76ers",
-        "isBasket": true,
-        "pj": 32,
-        "g": 21,
-        "e": 0,
-        "p": 11,
-        "gf": 3553,
-        "gc": 3592,
-        "dif": -39,
         "pts": 5
       },
       {
@@ -7727,6 +7727,19 @@
       },
       {
         "pos": 13,
+        "equipo": "Portland Trail Blazers",
+        "isBasket": true,
+        "pj": 33,
+        "g": 18,
+        "e": 0,
+        "p": 15,
+        "gf": 3728,
+        "gc": 3656,
+        "dif": 72,
+        "pts": 2
+      },
+      {
+        "pos": 14,
         "equipo": "Denver Nuggets",
         "isBasket": true,
         "pj": 31,
@@ -7737,19 +7750,6 @@
         "gc": 3539,
         "dif": 54,
         "pts": 2
-      },
-      {
-        "pos": 14,
-        "equipo": "Portland Trail Blazers",
-        "isBasket": true,
-        "pj": 32,
-        "g": 17,
-        "e": 0,
-        "p": 15,
-        "gf": 3596,
-        "gc": 3538,
-        "dif": 58,
-        "pts": 1
       },
       {
         "pos": 15,
@@ -7872,13 +7872,13 @@
         "pos": 24,
         "equipo": "Brooklyn Nets",
         "isBasket": true,
-        "pj": 32,
+        "pj": 33,
         "g": 12,
         "e": 0,
-        "p": 20,
-        "gf": 3514,
-        "gc": 3650,
-        "dif": -136,
+        "p": 21,
+        "gf": 3632,
+        "gc": 3782,
+        "dif": -150,
         "pts": -4
       },
       {
@@ -7935,19 +7935,6 @@
       },
       {
         "pos": 29,
-        "equipo": "Sacramento Kings",
-        "isBasket": true,
-        "pj": 30,
-        "g": 4,
-        "e": 0,
-        "p": 26,
-        "gf": 3214,
-        "gc": 3565,
-        "dif": -351,
-        "pts": -11
-      },
-      {
-        "pos": 30,
         "equipo": "Milwaukee Bucks",
         "isBasket": true,
         "pj": 34,
@@ -7957,6 +7944,19 @@
         "gf": 3690,
         "gc": 4065,
         "dif": -375,
+        "pts": -12
+      },
+      {
+        "pos": 30,
+        "equipo": "Sacramento Kings",
+        "isBasket": true,
+        "pj": 31,
+        "g": 4,
+        "e": 0,
+        "p": 27,
+        "gf": 3299,
+        "gc": 3693,
+        "dif": -394,
         "pts": -12
       }
     ],
@@ -8238,13 +8238,13 @@
         "pos": 22,
         "equipo": "Anaheim Ducks",
         "isBasket": false,
-        "pj": 40,
+        "pj": 41,
         "g": 19,
         "e": 0,
-        "p": 18,
-        "gf": 144,
-        "gc": 144,
-        "dif": 0,
+        "p": 19,
+        "gf": 146,
+        "gc": 149,
+        "dif": -3,
         "pts": 41
       },
       {
@@ -8262,6 +8262,19 @@
       },
       {
         "pos": 24,
+        "equipo": "Seattle Kraken",
+        "isBasket": false,
+        "pj": 37,
+        "g": 16,
+        "e": 0,
+        "p": 14,
+        "gf": 125,
+        "gc": 134,
+        "dif": -9,
+        "pts": 39
+      },
+      {
+        "pos": 25,
         "equipo": "Los Angeles Kings",
         "isBasket": false,
         "pj": 37,
@@ -8274,29 +8287,16 @@
         "pts": 37
       },
       {
-        "pos": 25,
-        "equipo": "Seattle Kraken",
-        "isBasket": false,
-        "pj": 36,
-        "g": 15,
-        "e": 0,
-        "p": 14,
-        "gf": 122,
-        "gc": 133,
-        "dif": -11,
-        "pts": 37
-      },
-      {
         "pos": 26,
         "equipo": "Philadelphia Flyers",
         "isBasket": false,
-        "pj": 40,
+        "pj": 41,
         "g": 15,
         "e": 0,
-        "p": 18,
-        "gf": 109,
-        "gc": 126,
-        "dif": -17,
+        "p": 19,
+        "gf": 110,
+        "gc": 129,
+        "dif": -19,
         "pts": 37
       },
       {
@@ -8342,14 +8342,14 @@
         "pos": 30,
         "equipo": "Toronto Maple Leafs",
         "isBasket": false,
-        "pj": 40,
-        "g": 12,
+        "pj": 41,
+        "g": 13,
         "e": 0,
         "p": 21,
-        "gf": 110,
-        "gc": 136,
-        "dif": -26,
-        "pts": 31
+        "gf": 115,
+        "gc": 138,
+        "dif": -23,
+        "pts": 33
       },
       {
         "pos": 31,
@@ -8883,8 +8883,7 @@
         "Bo Horvat (Injured Reserve)",
         "Mitchell Chaffee (Out)",
         "Anthony Duclair (Injured Reserve)",
-        "Kyle Palmieri (Injured Reserve)",
-        "Alexander Romanov (Injured Reserve)"
+        "Kyle Palmieri (Injured Reserve)"
       ],
       "bajas_visitante": [
         "Jordan Kyrou (Day-To-Day)",
@@ -8956,17 +8955,14 @@
       "tipo": "hockey",
       "rec_local": "23-11-5 • Ú5:P-G-P-G-G",
       "rec_visitante": "20-14-5 • Ú5:G-G-G-G-P",
-      "bajas_local": [
-        "Jonah Gadjovich (Injured Reserve)"
-      ],
+      "bajas_local": [],
       "bajas_visitante": [
         "Josh Norris (Out)",
         "Mattias Samuelsson (Injured Reserve)",
         "Jason Zucker (Injured Reserve)",
-        "Noah Ostlund (Injured Reserve)",
-        "Matt Grzelcyk (Injured Reserve)"
+        "Noah Ostlund (Injured Reserve)"
       ],
-      "xg_local": 3.97,
+      "xg_local": 4.07,
       "xg_visitante": 3.08,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -8974,21 +8970,21 @@
       "corn_local": null,
       "corn_visitante": null,
       "corn_total": null,
-      "marcador_exacto": "3 - 3",
-      "prob_1": 62.9,
+      "marcador_exacto": "4 - 3",
+      "prob_1": 64.2,
       "prob_x": 0.0,
-      "prob_2": 37.1,
-      "over_seg": 86.4,
-      "over_lin": 70.5,
-      "under_lin": 29.5,
-      "btts_si": 93.6,
-      "btts_no": 6.4,
-      "am1": 97.1,
-      "am2": 92.1,
+      "prob_2": 35.8,
+      "over_seg": 87.1,
+      "over_lin": 71.8,
+      "under_lin": 28.2,
+      "btts_si": 93.7,
+      "btts_no": 6.3,
+      "am1": 97.3,
+      "am2": 92.5,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 70.5
+      "confianza": 71.8
     },
     {
       "id": "401910221",
@@ -9043,7 +9039,7 @@
         "Elias Lindholm (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "Shakir Mukhamadullin (Day-To-Day)",
+        "Shakir Mukhamadullin (Injured Reserve)",
         "Trent Frederic (Injured Reserve)",
         "Frederik Andersen (Injured Reserve)",
         "Zach Hyman (Injured Reserve)",
@@ -9110,29 +9106,29 @@
       "visitante": "Philadelphia 76ers",
       "tipo": "basketball",
       "rec_local": "16-16 • Ú5:G-G-P-P-G",
-      "rec_visitante": "21-11 • Ú5:G-P-P-G-G",
+      "rec_visitante": "22-11 • Ú5:P-P-G-G-G",
       "bajas_local": [
         "Dillon Brooks (Out)",
         "Koa Peat (Out)",
         "Mark Williams (Out)"
       ],
       "bajas_visitante": [
-        "Jaylen Brown (Out)",
+        "Jaylen Brown (Day-To-Day)",
         "Ariel Hukporti (Out)"
       ],
-      "xg_local": 109.7,
-      "xg_visitante": 108.2,
-      "marcador_exacto": "110 - 108",
-      "prob_1": 53.6,
+      "xg_local": 108.9,
+      "xg_visitante": 108.7,
+      "marcador_exacto": "109 - 109",
+      "prob_1": 50.5,
       "prob_x": 0.0,
-      "prob_2": 46.4,
-      "total_pts": 217.9,
+      "prob_2": 49.5,
+      "total_pts": 217.6,
       "lin_over": 211.5,
-      "prob_over": 68.2,
+      "prob_over": 67.4,
       "lin_under": 224.5,
-      "prob_under": 68.8,
+      "prob_under": 69.5,
       "pick_recomendado": "Menos de 224.5 Puntos",
-      "confianza": 68.8
+      "confianza": 69.5
     },
     {
       "id": "401910224",
@@ -9176,7 +9172,7 @@
       "visitante": "Seattle Kraken",
       "tipo": "hockey",
       "rec_local": "8-31-2 • Ú5:P-P-G-P-P",
-      "rec_visitante": "15-14-7 • Ú5:G-P-P-P-P",
+      "rec_visitante": "16-14-7 • Ú5:P-P-P-P-G",
       "bajas_local": [
         "Arshdeep Bains (Day-To-Day)",
         "Cole Reinhardt (Injured Reserve)",
@@ -9220,7 +9216,7 @@
       "visitante": "Houston Rockets",
       "tipo": "basketball",
       "rec_local": "16-17 • Ú5:P-P-P-G-P",
-      "rec_visitante": "22-9 • Ú5:G-G-P-G-P",
+      "rec_visitante": "22-10 • Ú5:G-P-G-P-P",
       "bajas_local": [
         "Will Richard (Day-To-Day)",
         "De'Anthony Melton (Out)",
@@ -9229,21 +9225,21 @@
         "Jimmy Butler III (Out)"
       ],
       "bajas_visitante": [
-        "Tari Eason (Out)"
+        "Tari Eason (Day-To-Day)"
       ],
-      "xg_local": 96.5,
-      "xg_visitante": 124.5,
-      "marcador_exacto": "96 - 124",
-      "prob_1": 18.0,
+      "xg_local": 102.9,
+      "xg_visitante": 116.9,
+      "marcador_exacto": "103 - 117",
+      "prob_1": 20.9,
       "prob_x": 0.0,
-      "prob_2": 82.0,
-      "total_pts": 221.0,
-      "lin_over": 214.5,
-      "prob_over": 68.5,
-      "lin_under": 227.5,
-      "prob_under": 68.5,
-      "pick_recomendado": "Más de 214.5 Puntos",
-      "confianza": 68.5
+      "prob_2": 79.1,
+      "total_pts": 219.8,
+      "lin_over": 213.5,
+      "prob_over": 68.0,
+      "lin_under": 226.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 226.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401893034",
@@ -9253,20 +9249,18 @@
       "visitante": "Toronto Maple Leafs",
       "tipo": "hockey",
       "rec_local": "17-17-3 • Ú5:P-P-G-G-G",
-      "rec_visitante": "12-21-7 • Ú5:P-P-P-P-P",
+      "rec_visitante": "13-21-7 • Ú5:P-P-P-P-G",
       "bajas_local": [
         "Mikey Anderson (Injured Reserve)",
         "Darcy Kuemper (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "Miles Wood (Injured Reserve)",
         "Marshall Rifai (Injured Reserve)",
-        "Max Domi (Injured Reserve)",
         "Elvis Merzlikins (Injured Reserve)",
         "William Villeneuve (Injured Reserve)"
       ],
-      "xg_local": 3.91,
-      "xg_visitante": 2.4,
+      "xg_local": 3.63,
+      "xg_visitante": 2.69,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -9274,20 +9268,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "3 - 2",
-      "prob_1": 72.3,
+      "prob_1": 64.3,
       "prob_x": 0.0,
-      "prob_2": 27.7,
-      "over_seg": 79.4,
-      "over_lin": 60.3,
-      "under_lin": 39.7,
-      "btts_si": 89.1,
-      "btts_no": 10.9,
-      "am1": 95.0,
-      "am2": 87.4,
+      "prob_2": 35.7,
+      "over_seg": 79.8,
+      "over_lin": 60.4,
+      "under_lin": 39.6,
+      "btts_si": 90.7,
+      "btts_no": 9.3,
+      "am1": 95.1,
+      "am2": 87.5,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Gana Los Angeles Kings (ML)",
-      "confianza": 72.3
+      "confianza": 64.3
     },
     {
       "id": "401910226",
@@ -9381,7 +9375,7 @@
         "Mason Appleton (Injured Reserve)"
       ],
       "bajas_visitante": [],
-      "xg_local": 2.03,
+      "xg_local": 2.04,
       "xg_visitante": 3.84,
       "tiros_local": null,
       "tiros_visitante": null,
@@ -9390,20 +9384,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "2 - 3",
-      "prob_1": 23.0,
+      "prob_1": 23.1,
       "prob_x": 0.0,
-      "prob_2": 77.0,
-      "over_seg": 74.0,
-      "over_lin": 53.3,
-      "under_lin": 46.7,
-      "btts_si": 85.0,
-      "btts_no": 15.0,
+      "prob_2": 76.9,
+      "over_seg": 74.1,
+      "over_lin": 53.5,
+      "under_lin": 46.5,
+      "btts_si": 85.1,
+      "btts_no": 14.9,
       "am1": 93.2,
-      "am2": 83.7,
+      "am2": 83.8,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 4.5 Goles (incl. prórr.)",
-      "confianza": 74.0
+      "confianza": 74.1
     },
     {
       "id": "401893037",
@@ -9574,11 +9568,11 @@
         "Ben Sheppard (Out)"
       ],
       "bajas_visitante": [
+        "Noah Penda (Out)",
         "Jonathan Isaac (Out)",
         "Paolo Banchero (Out)",
         "Franz Wagner (Out)",
-        "Goga Bitadze (Out)",
-        "Noah Penda (Out)"
+        "Goga Bitadze (Out)"
       ],
       "xg_local": 106.3,
       "xg_visitante": 101.2,
@@ -9607,32 +9601,31 @@
         "Brett Howden (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "Dillon Dube (Injured Reserve)",
-        "Torey Krug (Injured Reserve)"
+        "Dillon Dube (Injured Reserve)"
       ],
       "xg_local": 3.92,
-      "xg_visitante": 2.95,
+      "xg_visitante": 3.02,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
       "corn_local": null,
       "corn_visitante": null,
       "corn_total": null,
-      "marcador_exacto": "3 - 2",
-      "prob_1": 64.2,
+      "marcador_exacto": "3 - 3",
+      "prob_1": 63.1,
       "prob_x": 0.0,
-      "prob_2": 35.8,
-      "over_seg": 84.9,
-      "over_lin": 68.2,
-      "under_lin": 31.8,
-      "btts_si": 92.9,
-      "btts_no": 7.1,
-      "am1": 96.7,
-      "am2": 91.1,
+      "prob_2": 36.9,
+      "over_seg": 85.5,
+      "over_lin": 69.1,
+      "under_lin": 30.9,
+      "btts_si": 93.2,
+      "btts_no": 6.8,
+      "am1": 96.9,
+      "am2": 91.5,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 68.2
+      "confianza": 69.1
     },
     {
       "id": "401910230",
@@ -9677,9 +9670,10 @@
       "local": "Sacramento Kings",
       "visitante": "Brooklyn Nets",
       "tipo": "basketball",
-      "rec_local": "4-26 • Ú5:G-P-P-P-P",
-      "rec_visitante": "12-20 • Ú5:G-G-P-G-P",
+      "rec_local": "4-27 • Ú5:P-P-P-P-P",
+      "rec_visitante": "12-21 • Ú5:G-P-G-P-P",
       "bajas_local": [
+        "Gabe Vincent (Day-To-Day)",
         "Leaky Black (Out)",
         "Keegan Murray (Out)",
         "Ben Simmons (Out)"
@@ -9687,19 +9681,19 @@
       "bajas_visitante": [
         "Nolan Traore (Out)"
       ],
-      "xg_local": 96.3,
-      "xg_visitante": 125.8,
-      "marcador_exacto": "96 - 126",
+      "xg_local": 94.3,
+      "xg_visitante": 125.5,
+      "marcador_exacto": "94 - 126",
       "prob_1": 18.0,
       "prob_x": 0.0,
       "prob_2": 82.0,
-      "total_pts": 222.1,
-      "lin_over": 215.5,
-      "prob_over": 68.8,
-      "lin_under": 228.5,
-      "prob_under": 68.2,
-      "pick_recomendado": "Más de 215.5 Puntos",
-      "confianza": 68.8
+      "total_pts": 219.8,
+      "lin_over": 213.5,
+      "prob_over": 68.0,
+      "lin_under": 226.5,
+      "prob_under": 69.0,
+      "pick_recomendado": "Menos de 226.5 Puntos",
+      "confianza": 69.0
     },
     {
       "id": "401891812",
@@ -9719,7 +9713,7 @@
         "Trent Miner (Out)"
       ],
       "xg_local": 3.17,
-      "xg_visitante": 2.74,
+      "xg_visitante": 2.75,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -9727,20 +9721,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "3 - 2",
-      "prob_1": 56.9,
+      "prob_1": 56.7,
       "prob_x": 0.0,
-      "prob_2": 43.1,
-      "over_seg": 75.4,
-      "over_lin": 54.0,
-      "under_lin": 46.0,
-      "btts_si": 89.6,
-      "btts_no": 10.4,
+      "prob_2": 43.3,
+      "over_seg": 75.5,
+      "over_lin": 54.1,
+      "under_lin": 45.9,
+      "btts_si": 89.7,
+      "btts_no": 10.3,
       "am1": 93.4,
       "am2": 84.1,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Menos de 6.5 Goles (incl. prórr.)",
-      "confianza": 57.1
+      "confianza": 57.0
     },
     {
       "id": "401910232",
@@ -9750,12 +9744,12 @@
       "visitante": "Los Angeles Lakers",
       "tipo": "basketball",
       "rec_local": "8-26 • Ú5:P-P-P-P-P",
-      "rec_visitante": "24-8 • Ú5:G-G-P-P-G",
+      "rec_visitante": "25-8 • Ú5:G-P-P-G-G",
       "bajas_local": [
         "Saddiq Bey (Day-To-Day)"
       ],
       "bajas_visitante": [
-        "Cameron Carr (Out)"
+        "Cameron Carr (Day-To-Day)"
       ],
       "xg_local": 92.2,
       "xg_visitante": 135.0,
@@ -9815,11 +9809,10 @@
         "Kevin Bahl (Injured Reserve)"
       ],
       "bajas_visitante": [
-        "Gabriel Vilardi (Injured Reserve)",
-        "Nick Bjugstad (Injured Reserve)"
+        "Gabriel Vilardi (Injured Reserve)"
       ],
       "xg_local": 2.98,
-      "xg_visitante": 3.28,
+      "xg_visitante": 3.36,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -9827,20 +9820,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "2 - 3",
-      "prob_1": 45.3,
+      "prob_1": 44.1,
       "prob_x": 0.0,
-      "prob_2": 54.7,
-      "over_seg": 79.4,
-      "over_lin": 59.5,
-      "under_lin": 40.5,
-      "btts_si": 91.3,
-      "btts_no": 8.7,
-      "am1": 94.9,
-      "am2": 87.0,
+      "prob_2": 55.9,
+      "over_seg": 80.2,
+      "over_lin": 60.7,
+      "under_lin": 39.3,
+      "btts_si": 91.6,
+      "btts_no": 8.4,
+      "am1": 95.2,
+      "am2": 87.7,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Más de 5.5 Goles (incl. prórr.)",
-      "confianza": 59.5
+      "confianza": 60.7
     },
     {
       "id": "401910234",
@@ -9894,13 +9887,11 @@
       ],
       "bajas_visitante": [
         "Eeli Tolvanen (Injured Reserve)",
-        "Oliver Bjorkstrand (Injured Reserve)",
         "Alberts Smits (Injured Reserve)",
-        "Joe Veleno (Injured Reserve)",
-        "Igor Shesterkin (Injured Reserve)"
+        "Aidan Thompson (Injured Reserve)"
       ],
       "xg_local": 2.97,
-      "xg_visitante": 1.79,
+      "xg_visitante": 1.82,
       "tiros_local": null,
       "tiros_visitante": null,
       "tiros_total": null,
@@ -9908,20 +9899,20 @@
       "corn_visitante": null,
       "corn_total": null,
       "marcador_exacto": "2 - 1",
-      "prob_1": 70.2,
+      "prob_1": 69.7,
       "prob_x": 0.0,
-      "prob_2": 29.8,
-      "over_seg": 57.7,
-      "over_lin": 34.2,
-      "under_lin": 65.8,
-      "btts_si": 79.0,
-      "btts_no": 21.0,
-      "am1": 85.4,
-      "am2": 70.0,
+      "prob_2": 30.3,
+      "over_seg": 58.3,
+      "over_lin": 34.7,
+      "under_lin": 65.3,
+      "btts_si": 79.5,
+      "btts_no": 20.5,
+      "am1": 85.6,
+      "am2": 70.4,
       "linea_seg": 4.5,
       "linea_goles": 5.5,
       "pick_recomendado": "Gana Dallas Stars (ML)",
-      "confianza": 70.2
+      "confianza": 69.7
     }
   ]
 }
